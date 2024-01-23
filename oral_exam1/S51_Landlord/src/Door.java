@@ -11,9 +11,9 @@ public class Door {
         setColor(color);
     }
 
-    public void setColor(String chosen_color)
+    public void setColor(String chosenColor)
     {
-        color = chosen_color;
+        color = chosenColor;
     }
 
     public String getColor()
