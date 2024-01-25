@@ -19,5 +19,6 @@ public class SupermarketSimulationDriver {
         // Create a new SupermarketSimulation that has a dayLength 720 minutes,
         // max of 4 minute service times and max of 4 minutes between customers.
         SupermarketSimulation myMarket1 = new SupermarketSimulation(360);
+        myMarket1.runSimulation();
     }
 }
