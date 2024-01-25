@@ -19,7 +19,7 @@ public class SupermarketSimulation {
      */
     public SupermarketSimulation(int dayLength) {
         // Store the length of the day.
-        this.dayLength = 1;
+        this.dayLength = dayLength;
     } // End of SupermarketSimulation constructor.
 
     /**
