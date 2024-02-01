@@ -16,13 +16,18 @@ public class House {
      */
     private int area;
     /**
+     *
+     */
+    private Person resident;
+    /**
      * Default constructor, calls default constructor for
      * houseDoor (brown color), and sets house area to a default
      * value of 1500 sq ft.
      */
     public House()
-    {
+    {   this.resident = new Person();
         this.houseDoor = new Door();
+
         setArea(1500);
     }
     /**

@@ -1,6 +1,6 @@
 /**
  *
- * @author KJ Foster-Middletom
+ * @author KJ Foster-Middleton
  */
 public class Landlord extends Person{
 
