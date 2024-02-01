@@ -16,7 +16,7 @@ public class House {
      */
     private int area;
     /**
-     *
+     * Person who lives in the house.
      */
     private Person resident;
     /**
@@ -38,8 +38,9 @@ public class House {
      *                  of the house.
      */
     public House(int houseArea){
-        setArea(houseArea);
+        this.resident = new Person();
         this.houseDoor = new Door();
+        setArea(houseArea);
     }
     /**
      * Two argument constructor. Validates that door is NOT
@@ -52,6 +53,8 @@ public class House {
      * @param doorColor A string with the color of the front door.
      */
     public House(int houseArea, String doorColor){
+        this.resident = new Person();
+
         setArea(houseArea);
 
         if (doorColor.toLowerCase() == "transparent")
@@ -62,6 +65,22 @@ public class House {
         {
             this.houseDoor = new Door(doorColor);
         }
+
+    }
+    public House(int houseArea, String doorColor, String name){
+        setArea(houseArea);
+
+        if (doorColor.toLowerCase() == "transparent")
+        {
+            this.houseDoor = new Door();
+        }
+        else
+        {
+            this.houseDoor = new Door(doorColor);
+        }
+
+        this.resident = new Person(name);
+
     }
 
     /**

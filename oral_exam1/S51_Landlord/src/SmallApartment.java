@@ -3,6 +3,9 @@
  * @author KJ Foster-Middleton
  */
 public class SmallApartment extends House {
+    /**
+     * Floor that the apartment is on.
+     */
     private int floorNumber;
     public SmallApartment(){
         super(500);
@@ -14,6 +17,14 @@ public class SmallApartment extends House {
         super(500);
         setFloor(floorNum);
 
+    }
+    public SmallApartment(int floorNum, String residentName){
+        super(500,"brown",residentName);
+        setFloor(floorNum);
+    }
+    public SmallApartment(int floorNum, String residentName, String doorColor){
+        super(500,doorColor,residentName);
+        setFloor(floorNum);
     }
     public void setFloor(int floorNum){
         this.floorNumber = floorNum;
