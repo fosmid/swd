@@ -67,10 +67,18 @@ public class House {
         return ("I am a house, and my area is " + area + " sq ft.");
     }
 
+    /**
+     * Getter for the private member var area.
+     * @return the integer value of the house area.
+     */
     public int getArea(){
         return this.area;
     }
 
+    /**
+     * Sets the private member var area to the passed in integer.
+     * @param area An integer representing house area in sq ft.
+     */
     public void setArea(int area)
     {
         this.area = area;
