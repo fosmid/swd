@@ -1,5 +1,5 @@
 /**
- * The Door public class represents an interior or exterior door,
+ * The public Door class represents an interior or exterior door,
  * with a color private member. It has default and one argument constructors
  * and three public methods.
  *
