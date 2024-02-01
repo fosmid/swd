@@ -3,7 +3,8 @@
  * with private members for the total area and a front door.
  * It has default, one, and two argument constructors, and
  * three public methods.
- * @author KJ Foster-Middletom
+ *
+ * @author KJ Foster-Middleton
  */
 public class House {
     /**
