@@ -33,4 +33,11 @@ public class SmallApartment extends House {
     public int getFloor(){
         return floorNumber;
     }
+
+    public String toString()
+    {
+        return ("I am an apartment on floor " +
+                floorNumber + ", and my area is 500 sq ft.");
+
+    }
 }
