@@ -1,3 +1,5 @@
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -27,23 +29,23 @@ public class unit {
      */
     private String unitAbbrev;
 
-    //unit type checking, storing abbreviaitons and unit types
+    //unit type checking, storing abbreviations and unit types
     //metric units and abbreviations
 
-    private List<String> metricLength = {};
-    private List<String> metricLenAbbrev = {};
-    private List<String> metricWeight = {};
-    private List<String> metricWeightAbbrev = {};
-    private List<String> metricVol = {};
-    private List<String> metricVolAbbrev = {};
+    private static final List<String> metricLength = Arrays.asList("millimeter", "centimeter", "meter", "kilometer");
+    private static final List<String> metricLenAbbrev = Arrays.asList("mm", "cm", "m", "km");
+    private static final List<String> metricWeight = Arrays.asList("milligram", "centigram", "gram", "kilogram", "tonne");
+    private static final List<String> metricWeightAbbrev = Arrays.asList("mg", "cg", "g", "kg", "t");
+    private static final List<String> metricVol = Arrays.asList("milliliter", "centiliter", "liter", "kiloliter");
+    private static final List<String> metricVolAbbrev = Arrays.asList("ml", "cl", "l", "kl");
 
     //imperial units and abbreviations
-    private List<String> impLength = {};
-    private List<String> impLenAbbrev = {};
-    private List<String> impWeight = {};
-    private List<String> impWeightAbbrev = {};
-    private List<String> impVol = {};
-    private List<String> impVolAbbrev = {};
+    private static final List<String> impLength = Arrays.asList("inch", "foot", "mile");
+    private static final List<String> impLenAbbrev = Arrays.asList("in", "ft", "mi");
+    private static final List<String> impWeight = Arrays.asList("pound", "ounce");
+    private static final List<String> impWeightAbbrev = Arrays.asList("lb", "oz");
+    private static final List<String> impVol = Arrays.asList("quart", "gallon");
+    private static final List<String> impVolAbbrev = Arrays.asList("qt", "gal");
 
     //
     private boolean validateUnit(String unitName)
@@ -102,7 +104,9 @@ public class unit {
     }
     private void setUnitType(String unitCat)
     {unitType = unitCat;}
-    private void setUnitName()
+    private void setUnitName(){
+
+    }
     private boolean validateConversion(unit fromUnit, unit toUnit)
     {
 
