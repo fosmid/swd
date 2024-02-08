@@ -1,9 +1,10 @@
+import java.util.Objects;
 
 public class Conversion {
     private Unit fromUnit;
     private Unit toUnit;
     public Conversion(Unit fromUnit, Unit toUnit) throws ConversionException{
-        if (fromUnit.getUnitType()==toUnit.getUnitType())
+        if (Objects.equals(fromUnit.getUnitType(), toUnit.getUnitType()))
         {
             throw new ConversionException("Unable to convert. Check unit types.");
         }
@@ -12,6 +13,7 @@ public class Conversion {
             this.fromUnit = fromUnit;
             this.toUnit = toUnit;
         }
+
     }
 
 
