@@ -5,30 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class unit {
-   //CONSTRUCTORS
-    /**
-     *
-     * @param userUnit
-     */
-    public unit(String userUnit) {
-
-    }
-
-    /**
-     *
-     * @param userUnit
-     * @param quant
-     */
-    public unit(String userUnit, double quant) throws InvalidAttributeValueException {
-        if (validUnit(userUnit)){
-            setUnitDetails(userUnit);
-        }
-        else {
-            throw new InvalidAttributeValueException("Invalid unit name");
-        }
-    }
-
-   //OBJECT DESCRIPTION MEMBER VARS
+    //OBJECT DESCRIPTION MEMBER VARS
     /**
      * States whether or not unit is a metric unit. If false, it is an imperial unit.
      */
@@ -47,6 +24,39 @@ public class unit {
      * objects metricLenAbbrev, metricWeightAbbrev, metricVolAbbrev, impLenAbbrev, impWeightAbbrev, and impVolAbbrev.
      */
     private String unitAbbrev;
+    /**
+     * Quantity of the unit. Allows decimals due to double type.
+     */
+    private double quantity = 0;
+
+    //CONSTRUCTORS
+    /**
+     *
+     * @param userUnit
+     */
+    public unit(String userUnit) throws InvalidAttributeValueException {
+        if (validUnit(userUnit))
+        {
+            setUnitDetails(userUnit);
+        }
+        else {
+            throw new InvalidAttributeValueException("Invalid unit name");
+        }
+    }
+    /**
+     *
+     * @param userUnit
+     * @param quant
+     */
+    public unit(String userUnit, double quant) throws InvalidAttributeValueException {
+        if (validUnit(userUnit)){
+            setUnitDetails(userUnit);
+        }
+        else {
+            throw new InvalidAttributeValueException("Invalid unit name");
+        }
+
+    }
 
     //unit type checking, storing abbreviations and unit types
     //metric units and abbreviations
@@ -55,7 +65,6 @@ public class unit {
      * Unit names and abbreviations are stored at the same index in the related strings.
      */
     private static final List<String> metricLength = Arrays.asList("millimeter", "centimeter", "meter", "kilometer");
-
     /**
      * Array list of strings containing the <strong>abbreviation</strong> of <strong>metric length</strong> units.
      * Unit names and abbreviations are stored at the same index in the related strings.
@@ -114,6 +123,10 @@ public class unit {
      */
     private static final List<String> impVolAbbrev = Arrays.asList("qt", "gal");
 
+    //  list of all allowed units, for validation
+    /**
+     * Array list of strings containing ALL allowed unit names and abbreviations.
+     */
     private static final List<String> allAllowedUnits = Arrays.asList("qt", "gal", "quart", "gallon", "lb", "oz",
             "pound", "ounce", "in", "ft", "mi", "inch", "foot", "mile", "ml", "cl", "l", "kl", "milliliter",
             "centiliter", "liter", "kiloliter", "mg", "cg", "g", "kg", "t", "milligram", "centigram", "gram",
@@ -138,16 +151,15 @@ public class unit {
         }
         unitName = unitName.toLowerCase(); //just in case there's funky capitalization
         //see if it exists in all the names and abbreviations
-        if (!allAllowedUnits.contains(unitName)) {
-            return false;
-        }
-        else{
-            return true;
-        }
+        //if it doesn't exist, say it's not valid
+        if (!allAllowedUnits.contains(unitName)){return false;}
+
+        //if it is alphabetical and exists in list, its valid
+        else{return true;}
     }
 
     /**
-     * Sets the related details of the unit, including whether or not it is metric, the unit type, name, and abbreviation.
+     * Sets the related details of the unit, including whether it is metric (boolean), the unit type, name, and abbreviation.
      * Calls setters for the unit type, name, and abbreviation.
      * @param unitName String containing the (validated) user-provided unit, either the name or abbreviation.
      */
@@ -180,8 +192,7 @@ public class unit {
                 setUnitAbbrev(metricWeightAbbrev.get(index));
             }
         }
-        else if (metricVol.contains(unitName)||metricVolAbbrev.contains(unitName))
-        {
+        else if (metricVol.contains(unitName)||metricVolAbbrev.contains(unitName)) {
             isMetric = true;
             setUnitType("volume");
             if (metricVol.contains(unitName)){
@@ -197,16 +208,15 @@ public class unit {
         }
         else if (impLength.contains(unitName)||impLenAbbrev.contains(unitName)) {
             setUnitType("length");
-
             if (impLength.contains(unitName)){
                 int index = impLength.indexOf(unitName);
                 setUnitName(impLength.get(index));
                 setUnitAbbrev(impLenAbbrev.get(index));
             }
-            else if (metricLenAbbrev.contains(unitName)) {
-                int index = metricLenAbbrev.indexOf(unitName);
-                setUnitName(metricLength.get(index));
-                setUnitAbbrev(metricLenAbbrev.get(index));
+            else if (impLenAbbrev.contains(unitName)) {
+                int index = impLenAbbrev.indexOf(unitName);
+                setUnitName(impLength.get(index));
+                setUnitAbbrev(impLenAbbrev.get(index));
             }
         }
         else if (impWeight.contains(unitName)||impWeightAbbrev.contains(unitName)) {
@@ -263,8 +273,8 @@ public class unit {
     {unitType = unitCat;}
 
     /**
-     *
-     * @return
+     * Getter method for private String object unitType.
+     * @return String containing the unit measurement type.
      */
     private String getUnitType()
     {
@@ -280,8 +290,8 @@ public class unit {
     }
 
     /**
-     *
-     * @return
+     * Getter method for private String object unitName.
+     * @return String containing the name of the unit (i.e. foot, gram, gallon)
      */
     private String getUnitName()
     {
@@ -296,13 +306,30 @@ public class unit {
     }
 
     /**
-     *
-     * @return
+     * Getter method for private String object unitAbbrev.
+     * @return String containing the unit name abbreviation (i.e. g, ft, cm)
      */
     private String getUnitAbbrev()
     {
         return unitAbbrev;
     }
 
+    /**
+     * Sets the unit quantity to the double passed in.
+     * @param quantity Double containing the amount or quantity of the unit.
+     */
+    private void setQuantity(double quantity)
+    {
+        this.quantity = quantity;
+    }
+
+    /**
+     * Getter method for private double object quantity, either user provided or calculated.
+     * @return Double containing the quantity of the unit.
+     */
+    private double getQuantity()
+    {
+        return quantity;
+    }
 
 }
