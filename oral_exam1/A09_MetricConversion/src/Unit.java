@@ -1,10 +1,8 @@
 import javax.management.InvalidAttributeValueException;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class unit {
+public class Unit {
     //OBJECT DESCRIPTION MEMBER VARS
     /**
      * States whether or not unit is a metric unit. If false, it is an imperial unit.
@@ -34,7 +32,7 @@ public class unit {
      *
      * @param userUnit
      */
-    public unit(String userUnit) throws InvalidAttributeValueException {
+    public Unit(String userUnit) throws InvalidAttributeValueException {
         if (validUnit(userUnit))
         {
             setUnitDetails(userUnit);
@@ -48,7 +46,7 @@ public class unit {
      * @param userUnit
      * @param quant
      */
-    public unit(String userUnit, double quant) throws InvalidAttributeValueException {
+    public Unit(String userUnit, double quant) throws InvalidAttributeValueException {
         if (validUnit(userUnit)){
             setUnitDetails(userUnit);
         }
@@ -276,7 +274,7 @@ public class unit {
      * Getter method for private String object unitType.
      * @return String containing the unit measurement type.
      */
-    private String getUnitType()
+    public String getUnitType()
     {
         return unitType;
     }
@@ -293,7 +291,7 @@ public class unit {
      * Getter method for private String object unitName.
      * @return String containing the name of the unit (i.e. foot, gram, gallon)
      */
-    private String getUnitName()
+    public String getUnitName()
     {
         return unitName;
     }
@@ -309,7 +307,7 @@ public class unit {
      * Getter method for private String object unitAbbrev.
      * @return String containing the unit name abbreviation (i.e. g, ft, cm)
      */
-    private String getUnitAbbrev()
+    public String getUnitAbbrev()
     {
         return unitAbbrev;
     }
@@ -327,7 +325,7 @@ public class unit {
      * Getter method for private double object quantity, either user provided or calculated.
      * @return Double containing the quantity of the unit.
      */
-    private double getQuantity()
+    public double getQuantity()
     {
         return quantity;
     }
