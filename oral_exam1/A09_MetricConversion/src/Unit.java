@@ -25,6 +25,10 @@ public class Unit {
      */
     private double quantity = 0;
     /**
+     * Prefix of the unit. Only metric units will have prefixes.
+     */
+    private String prefix = null;
+    /**
      * List stores valid prefixes. May be appended.
      */
     public static List<String> validPrefix = Arrays.asList("milli", "centi", "kilo");
@@ -241,4 +245,21 @@ public class Unit {
     {
         return quantity;
     }
+    /**
+     * TODO
+     */
+    public void setPrefix(String prefix)
+    {
+        this.prefix = prefix;
+    }
+
+    /**
+     * TODO
+     * @return String containing the value of the stored unit prefix.
+     */
+    public String getPrefix()
+    {
+        return prefix;
+    }
+
 }

@@ -10,10 +10,6 @@
  */
 
 public class Meter extends Unit{
-    /**
-     * String containing the prefix, cut from validated user entered unit
-     */
-    private String prefix = null;
 
     /**
      *Default Meter constructor. Sets unit name to meter, of type length, and confirms it is metric.
