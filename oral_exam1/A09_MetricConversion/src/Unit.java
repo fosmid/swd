@@ -1,3 +1,8 @@
+/**
+ * TODO
+ * @author KJ Foster-Middleton
+ */
+
 import javax.management.InvalidAttributeValueException;
 import java.util.Arrays;
 import java.util.HashMap;
