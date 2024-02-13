@@ -1,3 +1,9 @@
+/**
+ * Main driver class that implements and acquires user input for Unit.class and subclasses.
+ *
+ * @author KJ Foster-Middletom
+ */
+
 import javax.management.InvalidAttributeValueException;
 import java.util.Scanner;
 
