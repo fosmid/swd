@@ -7,10 +7,6 @@ import java.util.List;
 public class Unit {
     //OBJECT DESCRIPTION MEMBER VARS
     /**
-     * States whether or not unit is a metric unit. If false, it is an imperial unit.
-     */
-    private boolean isMetric = false;
-    /**
      * Type of measurement unit belongs to. Can be length, weight, or volume. Weight, for simplicity, encompasses mass.
      */
     private String unitType;
@@ -31,7 +27,7 @@ public class Unit {
     /**
      * Hashmap containing all valid entry for units as keys, returning value of the units stores as names.
      */
-    public static HashMap<String, String> unitEntryMap = new HashMap<String, String>(){{
+    public static HashMap<String, String> unitEntryMap = new HashMap<>(){{
         put("inch", "inch"); put("in", "inch"); put("inches", "inch");
         put("feet", "foot"); put("ft", "foot"); put("foot", "foot");
         put("mile", "mile"); put("miles", "mile"); put("mi", "mile");
@@ -51,11 +47,16 @@ public class Unit {
         put("kiloliter", "kiloliter"); put("kiloliters", "kiloliter"); put("kl", "kiloliter");
     }};
 
-    public static HashMap<String,String> unitAbbrevMap = new HashMap<String, String>()
-    {{
-        put("meter", "m"); put("millimeter", "mm"); put("centimeter", "cm"); put("kilometer", "km");
-        put("inch", "in"); put("foot", "ft"); put("mile", "mi");
-        put("pound", "lb"); put("gallon","gal");
+    public static HashMap<String,String> unitAbbrevMap = new HashMap<>() {{
+        put("meter", "m");
+        put("millimeter", "mm");
+        put("centimeter", "cm");
+        put("kilometer", "km");
+        put("inch", "in");
+        put("foot", "ft");
+        put("mile", "mi");
+        put("pound", "lb");
+        put("gallon", "gal");
         put("liter", "l");
     }};
     //CONSTRUCTORS
@@ -91,7 +92,7 @@ public class Unit {
         //if it doesn't exist, say it's not valid
         if (!unitEntryMap.containsKey(unitName)){return false;}
 
-        //if it is alphabetical and exists in hash, its valid
+        //if it exists in hash, its valid
         else{return true;}
     }
 
@@ -103,25 +104,6 @@ public class Unit {
 
         return;
     }
-    /**
-     * Checks to see if string is composed of alphabetic characters.
-     * @param str The string to be checked
-     * @return true if character is all alphabetic, false if not
-     */
-    public static boolean isAlphabet(String str){
-        int strLen = str.length();
-        if (str == "" || str == null)
-        {
-            return false;
-        }
-        for (int i=0; i<strLen; i++) {
-            if (Character.isLetter(str.charAt(i)) != true) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     /**
      * Sets the measurement type of the unit object to either weight, length, or volume.
      * @param unitCat String containing either "weight", "length", or "volume".
@@ -188,12 +170,4 @@ public class Unit {
     {
         return quantity;
     }
-
-    /**
-     *
-     */
-    protected void setMetricTrue(){
-        isMetric = true;
-    }
-
 }
