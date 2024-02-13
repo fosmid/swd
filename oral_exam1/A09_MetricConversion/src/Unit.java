@@ -67,6 +67,18 @@ public class Unit {
         put("liter", "l");put("centiliter", "cl");put("milliliter", "ml");put("kiloliter", "kl");
         put("gallon", "gal");
     }};
+    /**
+     * TODO
+     */
+    public static HashMap<String,String> unitTypeMap = new HashMap<>() {{
+        put("meter", "length");put("millimeter", "length");put("centimeter", "length");put("kilometer", "length");
+        put("inch", "length");put("foot", "length");put("mile", "length");
+        put("gram", "weight"); put("centigram","weight");put("milligram","weight");put("kilogram","weight");put("ton", "weight");
+        put("pound", "weight");
+        put("liter", "volume");put("centiliter", "volume");put("milliliter", "volume");put("kiloliter", "volume");
+        put("gallon", "volume");
+    }};
+
     //CONSTRUCTORS
     /**
      * TODO
@@ -93,7 +105,7 @@ public class Unit {
      * @param unitName A string containing the user-provided unit name.
      * @return whether unit is valid and contained in the unitEntryMap.
      */
-    private static boolean isValidUnit(String unitName)
+    public static boolean isValidUnit(String unitName)
     {
         unitName = unitName.toLowerCase(); //just in case there's funky capitalization
         //see if it exists in all the names and abbreviations
