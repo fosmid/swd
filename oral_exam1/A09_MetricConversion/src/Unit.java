@@ -1,6 +1,8 @@
 import javax.management.InvalidAttributeValueException;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+
 
 public class Unit {
     //OBJECT DESCRIPTION MEMBER VARS
@@ -26,223 +28,80 @@ public class Unit {
      * Quantity of the unit. Allows decimals due to double type.
      */
     private double quantity = 0;
+    /**
+     * Hashmap containing all valid entry for units as keys, returning value of the units stores as names.
+     */
+    public static HashMap<String, String> unitEntryMap = new HashMap<String, String>(){{
+        put("inch", "inch"); put("in", "inch"); put("inches", "inch");
+        put("feet", "foot"); put("ft", "foot"); put("foot", "foot");
+        put("mile", "mile"); put("miles", "mile"); put("mi", "mile");
+        put("m", "meter"); put("meters", "meter"); put("meter", "meter");
+        put("km", "kilometer"); put("kilometers", "kilometer"); put("kilometer", "kilometer");
+        put("cm", "centimeter"); put("centimeters", "centimeter"); put("centimeter", "centimeter");
+        put("mm", "millimeter"); put("millimeters", "millimeter"); put("millimeter", "millimeter");
+        put("lb", "pound"); put("pounds", "pound"); put("pound", "pound");
+        put("milligrams", "milligram"); put("milligram", "milligram"); put("mg", "milligram");
+        put("centigrams", "centigram"); put("centigram", "centigram"); put("cg", "centigram");
+        put("gram", "gram"); put("grams", "gram"); put("g", "gram");
+        put("kilogram", "kilogram"); put("kg", "kilogram"); put("kilograms", "kilogram");
+        put("ton", "ton"); put("tonne", "ton"); put("t", "ton");
+        put("liter", "liter"); put("liters", "liter"); put("l", "liter");
+        put("milliliter", "milliliter"); put("ml", "milliliter"); put("milliliters", "milliiter");
+        put("centiliters", "centiliter"); put("cl", "centiliter"); put("centiliter", "centiliter");
+        put("kiloliter", "kiloliter"); put("kiloliters", "kiloliter"); put("kl", "kiloliter");
+    }};
 
+    public static HashMap<String,String> unitAbbrevMap = new HashMap<String, String>()
+    {{
+        put("meter", "m"); put("millimeter", "mm"); put("centimeter", "cm"); put("kilometer", "km");
+        put("inch", "in"); put("foot", "ft"); put("mile", "mi");
+        put("pound", "lb"); put("gallon","gal");
+        put("liter", "l");
+    }};
     //CONSTRUCTORS
     /**
      *
      * @param userUnit
      */
-    public Unit(String userUnit) throws InvalidAttributeValueException {
-        if (validUnit(userUnit))
-        {
-            setUnitDetails(userUnit);
-        }
-        else {
-            throw new InvalidAttributeValueException("Invalid unit name");
-        }
+    public Unit(String userUnit){
+        unitName = userUnit;
     }
     /**
      *
      * @param userUnit
      * @param quant
      */
-    public Unit(String userUnit, double quant) throws InvalidAttributeValueException {
-        if (validUnit(userUnit)){
-            setUnitDetails(userUnit);
+    public Unit(String userUnit, double quant) {
+        if (isvalidUnit(userUnit)){
+            unitName = userUnit;
+            quantity = quant;
         }
-        else {
-            throw new InvalidAttributeValueException("Invalid unit name");
-        }
-
     }
 
-    //unit type checking, storing abbreviations and unit types
-    //metric units and abbreviations
     /**
-     * Array list of strings containing the <strong>full, singular, names</strong> of <strong>metric length</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> metricLength = Arrays.asList("millimeter", "centimeter", "meter", "kilometer");
-    /**
-     * Array list of strings containing the <strong>abbreviation</strong> of <strong>metric length</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> metricLenAbbrev = Arrays.asList("mm", "cm", "m", "km");
-    /**
-     * Array list of strings containing the <strong>full, singular, names</strong> of <strong>metric weight</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> metricWeight = Arrays.asList("milligram", "centigram", "gram", "kilogram", "ton");
-    /**
-     * Array list of strings containing the <strong>abbreviation</strong> of <strong>metric weight</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> metricWeightAbbrev = Arrays.asList("mg", "cg", "g", "kg", "t");
-    /**
-     * Array list of strings containing the <strong>full, singular, names</strong> of <strong>metric volume</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> metricVol = Arrays.asList("milliliter", "centiliter", "liter", "kiloliter");
-    /**
-     * Array list of strings containing the <strong>abbreviation</strong> of <strong>metric volume</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> metricVolAbbrev = Arrays.asList("ml", "cl", "l", "kl");
-
-    //imperial units and abbreviations
-    /**
-     * Array list of strings containing the <strong>full, singular, names</strong> of <strong>Imperial length</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> impLength = Arrays.asList("inch", "foot", "mile");
-    /**
-     * Array list of strings containing the <strong>abbreviation</strong> of <strong>Imperial length</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> impLenAbbrev = Arrays.asList("in", "ft", "mi");
-    /**
-     * Array list of strings containing the <strong>full, singular, names</strong> of <strong>Imperial weight</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> impWeight = Arrays.asList("pound", "ounce");
-    /**
-     * Array list of strings containing the <strong>abbreviation</strong> of <strong>Imperial weight</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> impWeightAbbrev = Arrays.asList("lb", "oz");
-    /**
-     * Array list of strings containing the <strong>full, singular, names</strong> of <strong>Imperial volume</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> impVol = Arrays.asList("quart", "gallon");
-    /**
-     * Array list of strings containing the <strong>abbreviation</strong> of <strong>metric volume</strong> units.
-     * Unit names and abbreviations are stored at the same index in the related strings.
-     */
-    private static final List<String> impVolAbbrev = Arrays.asList("qt", "gal");
-
-    //  list of all allowed units, for validation
-    /**
-     * Array list of strings containing ALL allowed unit names and abbreviations.
-     */
-    private static final List<String> allAllowedUnits = Arrays.asList("qt", "gal", "quart", "gallon", "lb", "oz",
-            "pound", "ounce", "in", "ft", "mi", "inch", "foot", "mile", "ml", "cl", "l", "kl", "milliliter",
-            "centiliter", "liter", "kiloliter", "mg", "cg", "g", "kg", "t", "milligram", "centigram", "gram",
-            "kilogram", "ton", "mm", "cm", "m", "km", "millimeter", "centimeter", "meter", "kilometer");
-
-    /**
-     * Validates that the unit provided by user entry is a valid unit; unit must be alphabetic (no numbers),
-     * is converted to lowercase and singular form, and must be contained within one of the unit name or abbreviation
-     * array lists.
+     * Validates that the unit provided by user entry is a valid unit; unit is converted to lowercase,
+     * and must be contained within the unit entry hashmap, which contains all valid entries as keys.
      * @param unitName A string containing the user-provided unit name.
-     * @return whether unit is valid and contained in final static lists containing unit name or abbrev.
+     * @return whether unit is valid and contained in the unitEntryMap.
      */
-    private boolean validUnit(String unitName)
+    private boolean isvalidUnit(String unitName)
     {
-        //if the unitName is not just alphabetic characters, say it's not a valid unit
-        if (!isAlphabet(unitName))
-        {return false;}
-        //check to see if user pluralized unit
-        if (unitName.charAt(unitName.length()-1) == 's'){
-            //remove S because all my units are singular
-            unitName = unitName.substring(0, unitName.length() - 1);
-        }
         unitName = unitName.toLowerCase(); //just in case there's funky capitalization
         //see if it exists in all the names and abbreviations
         //if it doesn't exist, say it's not valid
-        if (!allAllowedUnits.contains(unitName)){return false;}
+        if (!unitEntryMap.containsKey(unitName)){return false;}
 
-        //if it is alphabetical and exists in list, its valid
+        //if it is alphabetical and exists in hash, its valid
         else{return true;}
     }
 
     /**
-     * Sets the related details of the unit, including whether it is metric (boolean), the unit type, name, and abbreviation.
-     * Calls setters for the unit type, name, and abbreviation.
-     * @param unitName String containing the (validated) user-provided unit, either the name or abbreviation.
+     * Factory method for instantiating the correct unit.
+     * @return
      */
-    private void setUnitDetails(String unitName){
-        if (metricLength.contains(unitName)||metricLenAbbrev.contains(unitName)) {
-            isMetric = true;
-            setUnitType("length");
-            if (metricLength.contains(unitName)){
-                int index = metricLength.indexOf(unitName);
-                setUnitName(metricLength.get(index));
-                setUnitAbbrev(metricLenAbbrev.get(index));
-            }
-            else if (metricLenAbbrev.contains(unitName)){
-                int index = metricLenAbbrev.indexOf(unitName);
-                setUnitName(metricLength.get(index));
-                setUnitAbbrev(metricLenAbbrev.get(index));
-            }
-        }
-        else if (metricWeight.contains(unitName)||metricWeightAbbrev.contains(unitName)) {
-            isMetric = true;
-            setUnitType("weight");
-            if (metricWeight.contains(unitName)){
-                int index = metricWeight.indexOf(unitName);
-                setUnitName(metricWeight.get(index));
-                setUnitAbbrev(metricWeightAbbrev.get(index));
-            }
-            else if (metricWeightAbbrev.contains(unitName)) {
-                int index = metricWeightAbbrev.indexOf(unitName);
-                setUnitName(metricWeight.get(index));
-                setUnitAbbrev(metricWeightAbbrev.get(index));
-            }
-        }
-        else if (metricVol.contains(unitName)||metricVolAbbrev.contains(unitName)) {
-            isMetric = true;
-            setUnitType("volume");
-            if (metricVol.contains(unitName)){
-                int index = metricVol.indexOf(unitName);
-                setUnitName(metricVol.get(index));
-                setUnitAbbrev(metricVolAbbrev.get(index));
-            }
-            else if (metricVolAbbrev.contains(unitName)) {
-                int index = metricVolAbbrev.indexOf(unitName);
-                setUnitName(metricVol.get(index));
-                setUnitAbbrev(metricVolAbbrev.get(index));
-            }
-        }
-        else if (impLength.contains(unitName)||impLenAbbrev.contains(unitName)) {
-            setUnitType("length");
-            if (impLength.contains(unitName)){
-                int index = impLength.indexOf(unitName);
-                setUnitName(impLength.get(index));
-                setUnitAbbrev(impLenAbbrev.get(index));
-            }
-            else if (impLenAbbrev.contains(unitName)) {
-                int index = impLenAbbrev.indexOf(unitName);
-                setUnitName(impLength.get(index));
-                setUnitAbbrev(impLenAbbrev.get(index));
-            }
-        }
-        else if (impWeight.contains(unitName)||impWeightAbbrev.contains(unitName)) {
-            setUnitType("weight");
-            if (impWeight.contains(unitName)){
-                int index = impWeight.indexOf(unitName);
-                setUnitName(impWeight.get(index));
-                setUnitAbbrev(impWeightAbbrev.get(index));
-            }
-            else if (impWeightAbbrev.contains(unitName)) {
-                int index = impWeightAbbrev.indexOf(unitName);
-                setUnitName(impWeight.get(index));
-                setUnitAbbrev(impWeightAbbrev.get(index));
-            }
-        }
-        else if (impVol.contains(unitName)||impVolAbbrev.contains(unitName)){
-            setUnitType("volume");
-            if (impVol.contains(unitName)){
-                int index = impVol.indexOf(unitName);
-                setUnitName(impVol.get(index));
-                setUnitAbbrev(impVol.get(index));
-            }
-            else if (impVolAbbrev.contains(unitName)) {
-                int index = impVolAbbrev.indexOf(unitName);
-                setUnitName(impVol.get(index));
-                setUnitAbbrev(impVolAbbrev.get(index));
-            }
-        }
+    public static Unit unitSelector(){
+
+        return;
     }
     /**
      * Checks to see if string is composed of alphabetic characters.
@@ -267,7 +126,7 @@ public class Unit {
      * Sets the measurement type of the unit object to either weight, length, or volume.
      * @param unitCat String containing either "weight", "length", or "volume".
      */
-    private void setUnitType(String unitCat)
+    protected void setUnitType(String unitCat)
     {unitType = unitCat;}
 
     /**
@@ -283,7 +142,7 @@ public class Unit {
      * Sets the name of the unit to the String passed in.
      * @param unitName String containing full, singular name of the unit.
      */
-    private void setUnitName(String unitName){
+    protected void setUnitName(String unitName){
         this.unitName = unitName;
     }
 
@@ -299,7 +158,7 @@ public class Unit {
      * Sets the abbreviation of the unit to the String passed in. In this implementation, previously validated.
      * @param unitAbbrev String containing the abbreviation of the unit.
      */
-    private void setUnitAbbrev(String unitAbbrev){
+    protected void setUnitAbbrev(String unitAbbrev){
         this.unitAbbrev = unitAbbrev;
     }
 
@@ -316,7 +175,7 @@ public class Unit {
      * Sets the unit quantity to the double passed in.
      * @param quantity Double containing the amount or quantity of the unit.
      */
-    private void setQuantity(double quantity)
+    protected void setQuantity(double quantity)
     {
         this.quantity = quantity;
     }
@@ -328,6 +187,13 @@ public class Unit {
     public double getQuantity()
     {
         return quantity;
+    }
+
+    /**
+     *
+     */
+    protected void setMetricTrue(){
+        isMetric = true;
     }
 
 }
