@@ -30,7 +30,6 @@ public class Meter extends Unit{
         super.setUnitType("length");
         this.prefix = prefix;
         super.setUnitAbbrev(unitAbbrevMap.get(prefix+super.getUnitName()));
-
     }
     /**
      * Constructor taking parameter prefix and quantity.
@@ -43,7 +42,6 @@ public class Meter extends Unit{
      */
     public Meter(String prefix, double quantity){
         super("meter", quantity);
-        super.setMetricTrue();
         super.setUnitType("length");
         this.prefix = prefix;
         super.setUnitAbbrev(unitAbbrevMap.get(prefix+super.getUnitName()));
@@ -51,17 +49,16 @@ public class Meter extends Unit{
 
     /**
      *
-     * @param prefix String containing user passed in prefix from unit
-     * @return boolean that is true if the prefix is valid, false if it is not
+     * @return
      */
-    public static boolean isValidPrefix(String prefix){
-        if (validPrefix.contains(prefix))
-        { return true;}
-        else return false;
-    }
     public String getPrefix(){
         return prefix;
     }
+
+    /**
+     *
+     * @param prefix
+     */
     public void setPrefix(String prefix){
         this.prefix = prefix;
     }

@@ -52,33 +52,31 @@ public class Unit {
         put("kilogram", "kilogram"); put("kg", "kilogram"); put("kilograms", "kilogram");
         put("ton", "ton"); put("tonne", "ton"); put("t", "ton");
         put("liter", "liter"); put("liters", "liter"); put("l", "liter");
-        put("milliliter", "milliliter"); put("ml", "milliliter"); put("milliliters", "milliiter");
+        put("milliliter", "milliliter"); put("ml", "milliliter"); put("milliliters", "milliliter");
         put("centiliters", "centiliter"); put("cl", "centiliter"); put("centiliter", "centiliter");
         put("kiloliter", "kiloliter"); put("kiloliters", "kiloliter"); put("kl", "kiloliter");
     }};
-
+    /**
+     * Hashmap storing all accepted units and their associated abbreviation.
+     */
     public static HashMap<String,String> unitAbbrevMap = new HashMap<>() {{
-        put("meter", "m");
-        put("millimeter", "mm");
-        put("centimeter", "cm");
-        put("kilometer", "km");
-        put("inch", "in");
-        put("foot", "ft");
-        put("mile", "mi");
+        put("meter", "m");put("millimeter", "mm");put("centimeter", "cm");put("kilometer", "km");
+        put("inch", "in");put("foot", "ft");put("mile", "mi");
+        put("gram", "g"); put("centigram","cg");put("milligram","mg");put("kilogram","kg");put("ton", "t");
         put("pound", "lb");
+        put("liter", "l");put("centiliter", "cl");put("milliliter", "ml");put("kiloliter", "kl");
         put("gallon", "gal");
-        put("liter", "l");
     }};
     //CONSTRUCTORS
     /**
-     *
+     * TODO
      * @param userUnit
      */
     public Unit(String userUnit){
         unitName = userUnit;
     }
     /**
-     *
+     * TODO
      * @param userUnit
      * @param quant
      */
@@ -110,8 +108,7 @@ public class Unit {
      * Factory method for instantiating the correct unit.
      * @return Unit object of a subclass type.
      */
-    public static Unit createUnit(String unitName)
-    {
+    public static Unit createUnit(String unitName) throws InvalidAttributeValueException {
         String prefix = null;
         //check if the unit is valid and contained in hashmap
         if (isValidUnit(unitName)){
@@ -163,9 +160,7 @@ public class Unit {
             }
 
         }
-        throw new InvalidAttributeValueException("Invalid unit. Please provide a valid unit.")
-
-
+        throw new InvalidAttributeValueException("Invalid unit. Please provide a valid unit.");
 
     };
     /**
