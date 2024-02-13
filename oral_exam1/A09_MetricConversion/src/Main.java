@@ -11,34 +11,30 @@ public class Main {
     public static void main(String[] args) throws InvalidAttributeValueException {
         Scanner s = new Scanner(System.in);
         boolean valid = false;
-        String userToUnit;
-        String userFromUnit;
+        String userToUnit = null;
+        String userFromUnit = null;
 
         System.out.println("Enter quantity to convert:");
         Double userFromQuant = s.nextDouble();
 
-        while (!valid){
-            System.out.println("Unit to convert FROM:" );
+        while (!valid) {
+            System.out.println("Unit to convert FROM:");
             userFromUnit = s.nextLine();
-            if (!Unit.isValidUnit(userFromUnit))
-            {
+            if (!Unit.isValidUnit(userFromUnit)) {
                 System.out.println("Not a valid unit. Please enter valid unit.");
-            }
-            else {
+            } else {
                 valid = true;
             }
         }
 
         valid = false;
-        while (!valid){
-            System.out.println("Unit to convert TO:" );
+        while (!valid) {
+            System.out.println("Unit to convert TO:");
             userToUnit = s.nextLine();
 
-            if (!Unit.isValidUnit(userToUnit))
-            {
+            if (!Unit.isValidUnit(userToUnit)) {
                 System.out.println("Not a valid unit. Please enter valid unit.");
-            }
-            else {
+            } else {
                 valid = true;
             }
         }
@@ -50,13 +46,11 @@ public class Main {
         fromUnit.setQuantity(userFromQuant);
         //check to make sure the unit types are appropriate
         valid = false;
-        while (!valid)
-        {
-            if (toUnit.getUnitType() == fromUnit.getUnitType()){
+        while (!valid) {
+            if (toUnit.getUnitType() == fromUnit.getUnitType()) {
                 valid = true;
-            }
-            else {
-                System.out.println("Incompatible types. Must be unit of "+ fromUnit.getUnitType() + ". Please enter unit to convert TO.");
+            } else {
+                System.out.println("Incompatible types. Must be unit of " + fromUnit.getUnitType() + ". Please enter unit to convert TO.");
                 userToUnit = s.nextLine();
                 toUnit = Unit.createUnit(userToUnit);
             }
@@ -64,7 +58,6 @@ public class Main {
         }
 
         Conversion.convert(fromUnit, toUnit);
-
 
 
     }
