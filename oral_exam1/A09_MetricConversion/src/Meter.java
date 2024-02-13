@@ -1,7 +1,3 @@
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-
 public class Meter extends Unit{
     /**
      * String containing the prefix, cut from validated user entered unit
@@ -48,7 +44,7 @@ public class Meter extends Unit{
     }
 
     /**
-     *
+     * TODO
      * @return
      */
     public String getPrefix(){
@@ -56,7 +52,7 @@ public class Meter extends Unit{
     }
 
     /**
-     *
+     * TODO
      * @param prefix
      */
     public void setPrefix(String prefix){
