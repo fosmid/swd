@@ -1,10 +1,11 @@
 /**
- * Main driver class that implements and acquires user input for Unit.class and subclasses.
+ * Main driver class that implements and acquires user input for Unit class and subclasses.
  *
  * @author KJ Foster-Middletom
  */
 
 import javax.management.InvalidAttributeValueException;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class Main {
@@ -15,7 +16,7 @@ public class Main {
         String userFromUnit = null;
 
         System.out.println("Enter quantity to convert:");
-        Double userFromQuant = s.nextDouble();
+        double userFromQuant = s.nextDouble();
 
         while (!valid) {
             System.out.println("Unit to convert FROM:");
@@ -47,7 +48,7 @@ public class Main {
         //check to make sure the unit types are appropriate
         valid = false;
         while (!valid) {
-            if (toUnit.getUnitType() == fromUnit.getUnitType()) {
+            if (Objects.equals(toUnit.getUnitType(), fromUnit.getUnitType())) {
                 valid = true;
             } else {
                 System.out.println("Incompatible types. Must be unit of " + fromUnit.getUnitType() + ". Please enter unit to convert TO.");
