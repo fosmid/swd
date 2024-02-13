@@ -25,6 +25,16 @@ public class Unit {
      */
     private double quantity = 0;
     /**
+     * List stores valid prefixes. May be appended.
+     */
+    public static List<String> validPrefix = Arrays.asList("milli", "centi", "kilo");
+    /**
+     * Hashmap stories the multiplying factor for prefix conversion to meters, for use in
+     * unit conversion to base unit.
+     */
+    public static HashMap<String, Double> prefixToBase = new HashMap<String,Double>()
+    {{ put("milli", 0.001); put("centi", 0.01); put("kilo",1000.0);}};
+    /**
      * Hashmap containing all valid entry for units as keys, returning value of the units stores as names.
      */
     public static HashMap<String, String> unitEntryMap = new HashMap<>(){{
@@ -73,7 +83,7 @@ public class Unit {
      * @param quant
      */
     public Unit(String userUnit, double quant) {
-        if (isvalidUnit(userUnit)){
+        if (isValidUnit(userUnit)){
             unitName = userUnit;
             quantity = quant;
         }
@@ -85,7 +95,7 @@ public class Unit {
      * @param unitName A string containing the user-provided unit name.
      * @return whether unit is valid and contained in the unitEntryMap.
      */
-    private boolean isvalidUnit(String unitName)
+    private static boolean isValidUnit(String unitName)
     {
         unitName = unitName.toLowerCase(); //just in case there's funky capitalization
         //see if it exists in all the names and abbreviations
@@ -98,12 +108,66 @@ public class Unit {
 
     /**
      * Factory method for instantiating the correct unit.
-     * @return
+     * @return Unit object of a subclass type.
      */
-    public static Unit unitSelector(){
+    public static Unit createUnit(String unitName)
+    {
+        String prefix = null;
+        //check if the unit is valid and contained in hashmap
+        if (isValidUnit(unitName)){
+            String baseUnit = unitEntryMap.get(unitName);
+            //if in the hashmap, see if it contains a prefix from the acceptable prefix hash
+            for (String key : prefixToBase.keySet()){
+                //if it does, store the prefix and store the string after the base unit
+                if (baseUnit.contains(key)){
+                    prefix = key;
+                    int index = key.length();
+                    baseUnit = unitName.substring(index);
+                }
+            }
 
-        return;
-    }
+            switch (baseUnit) {
+                case "meter" -> {
+                    if (prefix != null) {
+                        return new Meter(prefix);
+                    } else return new Meter();
+                }
+                case "gram" -> {
+                    if (prefix != null) {
+                        return new Gram(prefix);
+                    } else return new Gram();
+                }
+                case "liter" -> {
+                    if (prefix != null) {
+                        return new Liter(prefix);
+                    } else return new Liter();
+                }
+                case "inch" -> {
+                    return new Inch();
+                }
+                case "foot" -> {
+                    return new Foot();
+                }
+                case "mile" -> {
+                    return new Mile();
+                }
+                case "pound" -> {
+                    return new Pound();
+                }
+                case "gallon" -> {
+                    return new Gallon();
+                }
+                case "ton" -> {
+                    return new Ton();
+                }
+            }
+
+        }
+        throw new InvalidAttributeValueException("Invalid unit. Please provide a valid unit.")
+
+
+
+    };
     /**
      * Sets the measurement type of the unit object to either weight, length, or volume.
      * @param unitCat String containing either "weight", "length", or "volume".
@@ -157,7 +221,7 @@ public class Unit {
      * Sets the unit quantity to the double passed in.
      * @param quantity Double containing the amount or quantity of the unit.
      */
-    protected void setQuantity(double quantity)
+    public void setQuantity(double quantity)
     {
         this.quantity = quantity;
     }

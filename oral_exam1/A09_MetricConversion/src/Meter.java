@@ -7,16 +7,6 @@ public class Meter extends Unit{
      * String containing the prefix, cut from validated user entered unit
      */
     private String prefix = null;
-    /**
-     * List stores valid prefixes. May be appended.
-     */
-    public static List<String> validPrefix = Arrays.asList("milli", "centi", "kilo");
-    /**
-     * Hashmap stories the multiplying factor for prefix conversion to meters, for use in
-     * unit conversion to base unit.
-     */
-    public HashMap<String, Double> prefixToMeter = new HashMap<String,Double>()
-    {{ put("milli", 0.001); put("centi", 0.01); put("kilo",1000.0);}};
 
     /**
      *Default Meter constructor. Sets unit name to meter, of type length, and confirms it is metric.
@@ -24,7 +14,6 @@ public class Meter extends Unit{
      */
     public Meter(){
         super("meter");
-        super.setMetricTrue();
         super.setUnitType("length");
         super.setUnitAbbrev(unitAbbrevMap.get(super.getUnitName()));
     }
@@ -38,7 +27,6 @@ public class Meter extends Unit{
      */
     public Meter(String prefix){
         super("meter");
-        super.setMetricTrue();
         super.setUnitType("length");
         this.prefix = prefix;
         super.setUnitAbbrev(unitAbbrevMap.get(prefix+super.getUnitName()));
