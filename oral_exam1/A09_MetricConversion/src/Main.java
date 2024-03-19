@@ -18,25 +18,26 @@ public class Main {
         System.out.println("Enter quantity to convert:");
         double userFromQuant = s.nextDouble();
 
-        while (!valid) {
+        while (true) {
             System.out.println("Unit to convert FROM:");
-            userFromUnit = s.nextLine();
-            if (!Unit.isValidUnit(userFromUnit)) {
-                System.out.println("Not a valid unit. Please enter valid unit.");
+            userFromUnit = s.next();
+
+            if (Unit.isValidUnit(userFromUnit)) {
+                break;
             } else {
-                valid = true;
+                System.out.println("Not a valid unit. Please enter valid unit.");
             }
         }
 
-        valid = false;
-        while (!valid) {
-            System.out.println("Unit to convert TO:");
-            userToUnit = s.nextLine();
 
-            if (!Unit.isValidUnit(userToUnit)) {
-                System.out.println("Not a valid unit. Please enter valid unit.");
+        while (true) {
+            System.out.println("Unit to convert TO:");
+            userToUnit = s.next();
+
+            if (Unit.isValidUnit(userToUnit)) {
+                break;
             } else {
-                valid = true;
+                System.out.println("Not a valid unit. Please enter valid unit.");
             }
         }
         //user factory method to create object of appropriate Unit subclass
@@ -58,7 +59,10 @@ public class Main {
 
         }
 
-        Conversion.convert(fromUnit, toUnit);
+        toUnit.setQuantity(Conversion.convert(fromUnit, toUnit));
+
+        System.out.println(fromUnit.getQuantity()+" "+fromUnit.getUnitName() + " is "
+                + toUnit.getQuantity()+" "+toUnit.getUnitName());
 
 
     }

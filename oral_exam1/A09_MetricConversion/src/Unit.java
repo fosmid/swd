@@ -158,7 +158,8 @@ public class Unit {
     public Unit(String userUnit, double quant) {
         if (isValidUnit(userUnit)) {
             unitName = userUnit;
-            quantity = quant;
+            //pass to setter because it contains validation/manages doubles
+            setQuantity(quant);
         }
     }
 
@@ -202,11 +203,11 @@ public class Unit {
                     baseUnit = unitName.substring(index);
                 }
             }
-            if (baseUnit.equals("meter") || baseUnit.equals("inch") || baseUnit.equals("foot")
-                    || baseUnit.equals("mile")) {
+            if (baseUnit.equals("meter") || baseUnit.equals("inch") || baseUnit.equals("foot") || baseUnit.equals("mile")) {
                 if (baseUnit.equals("meter") && prefix != null) {
                     return new LengthUnit(baseUnit, prefix);
-                } else return new LengthUnit(baseUnit);
+                }
+                else return new LengthUnit(baseUnit);
             }
             else if (baseUnit.equals("gram") || baseUnit.equals("pound") || baseUnit.equals("ton")) {
                 if (baseUnit.equals("gram") && prefix != null) {
@@ -218,8 +219,9 @@ public class Unit {
                     return new VolumeUnit(baseUnit, prefix);
                 } else return new VolumeUnit(baseUnit);
             }
-            else throw new InvalidAttributeValueException("Invalid unit. Please provide a valid unit.");
+            else throw new InvalidAttributeValueException("Object not constructed");
         }
+     else throw new InvalidAttributeValueException("Object not constructed");
     }
 
 
@@ -262,6 +264,7 @@ public class Unit {
      */
     public void setQuantity(double quantity)
     {
+        quantity = (double)Math.round(quantity * 100000d) / 100000d;
         this.quantity = quantity;
     }
 
@@ -272,13 +275,6 @@ public class Unit {
     public double getQuantity()
     {
         return quantity;
-    }
-    /**
-     * TODO
-     */
-    public void setPrefix(String prefix)
-    {
-        this.prefix = prefix;
     }
 
     /**

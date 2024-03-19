@@ -24,19 +24,25 @@ public class VolumeUnit extends Unit{
     //CONVERSION TIME
 
    public static Map<String, Double> literTo = new HashMap<>(){{
-        literTo.put("liter", 1.0);
-        literTo.put("gallon", 0.264172);
+        put("liter", 1.0);
+        put("gallon", 0.264172);
     }};
     public static Map<String, Double> gallonTo = new HashMap<>(){{
-        gallonTo.put("liter", 3.785412);
-        gallonTo.put("gallon", 1.0);
+        put("liter", 3.785412);
+        put("gallon", 1.0);
     }};
 
-    public static Map<String, Map<String, Double>> conversion = new HashMap<>(){
-        {
-            conversion.put("liter", literTo);
-            conversion.put("gallon", gallonTo);
-        }};
+    public static Map<String, Map<String, Double>> conversion = new HashMap<>(){{
+        put("liter", literTo);
+        put("gallon", gallonTo);
+    }};
+
+    /**
+     *
+     * @param fromUnitName
+     * @param toUnitName
+     * @return
+     */
     @Override
     public double getFactor(String fromUnitName, String toUnitName){
         return conversion.get(fromUnitName).get(toUnitName);

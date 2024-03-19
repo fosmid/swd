@@ -23,10 +23,8 @@ public class Conversion {
             return result;
         }
         else{
-            //TODO: invalid unit conversion
+            return -1;
         }
-
-
     }
 
 
