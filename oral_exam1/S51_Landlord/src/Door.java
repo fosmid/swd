@@ -87,6 +87,6 @@ public class Door {
      */
     public String toString()
     {
-        return ("I am a " + getColor() + " door.");
+        return ("This door is " + getColor() + ".");
     }
 }

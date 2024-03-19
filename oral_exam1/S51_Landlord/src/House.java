@@ -10,15 +10,15 @@ public class House {
     /**
      * Door object representing the front door. Has a color.
      */
-    private Door houseDoor;
+    protected Door houseDoor;
     /**
      * The total area of the house in square feet.
      */
-    private int area;
+    protected int area;
     /**
      * Person who lives in the house.
      */
-    private Person resident;
+    protected Person resident;
     /**
      * Default constructor, calls default constructor for
      * houseDoor (brown color), and sets house area to a default
@@ -67,6 +67,17 @@ public class House {
         }
 
     }
+    /**
+     * Three argument constructor. Validates that door is NOT
+     * a glass door, and if so, calls constructor with door color.
+     * If door is glass ("transparent", constructs with default
+     * constructor (brown color). Calls setter for area with
+     * passed in integer, and creates Person object with passed in name
+     * @param houseArea An integer with the total square footage
+     *                  of the house.
+     * @param doorColor A string with the color of the front door.
+     * @param name A Person-class resident with a name.
+     */
     public House(int houseArea, String doorColor, String name){
         setArea(houseArea);
 
@@ -89,7 +100,9 @@ public class House {
      * @return a string statement about the area of the house.
      */
     public String toString(){
-        return ("I am a house, and my area is " + area + " sq ft.");
+        return ("I am a house, and my area is " + area + " sq ft and a " + houseDoor.getColor() + "door. "
+                + resident.getName() + " lives here.");
+
     }
 
     /**
