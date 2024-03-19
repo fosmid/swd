@@ -7,6 +7,7 @@ import javax.management.InvalidAttributeValueException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 public class Unit {
@@ -133,6 +134,9 @@ public class Unit {
         put("kiloliter", "kl");
         put("gallon", "gal");
     }};
+    public double getFactor(String fromUnitName, String toUnitName){
+        return 1;
+    };
 
     //CONSTRUCTORS
 

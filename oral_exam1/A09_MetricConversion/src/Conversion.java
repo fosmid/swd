@@ -14,7 +14,13 @@ public class Conversion {
             if (fromUnit.getPrefix() != null){
                 result = result * Unit.prefixToBase.get(fromUnit.getPrefix());
             }
+            double conversionFactor = fromUnit.getFactor(fromUnit.getUnitName(), toUnit.getUnitName());
+            result = result * conversionFactor;
 
+            if (toUnit.getPrefix() != null){
+                result = result * Unit.baseToPrefix.get(fromUnit.getPrefix());
+            }
+            return result;
         }
         else{
             //TODO: invalid unit conversion

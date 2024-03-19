@@ -41,13 +41,14 @@ public class WeightUnit extends Unit{
         gramTo.put("ton", 0.0000011023);
     }};
 
-    Map<String, Map<String, Double>> conversion = new HashMap<>(){{
+    public static Map<String, Map<String, Double>> conversion = new HashMap<>(){{
         conversion.put("gram", gramTo);
         conversion.put("pound", poundTo);
         conversion.put("ton", tonTo);
     }};
-
-
-
+    @Override
+    public double getFactor(String fromUnitName, String toUnitName){
+        return conversion.get(fromUnitName).get(toUnitName);
+    };
 
 }
