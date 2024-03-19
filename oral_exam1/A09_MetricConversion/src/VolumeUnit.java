@@ -25,10 +25,10 @@ public class VolumeUnit extends Unit{
 
    public static Map<String, Double> literTo = new HashMap<>(){{
         literTo.put("liter", 1.0);
-        literTo.put("gallon", );
+        literTo.put("gallon", 0.264172);
     }};
     public static Map<String, Double> gallonTo = new HashMap<>(){{
-        gallonTo.put("liter", );
+        gallonTo.put("liter", 3.785412);
         gallonTo.put("gallon", 1.0);
     }};
 

@@ -24,26 +24,26 @@ public class LengthUnit extends Unit{
     //CONVERSION FACTORS
     public static Map<String, Double> meterTo = new HashMap<>(){{
         meterTo.put("meter", 1.0);
-        meterTo.put("inch", );
-        meterTo.put("foot", );
-        meterTo.put("mile", );
+        meterTo.put("inch", 39.37008);
+        meterTo.put("foot", 3.28084);
+        meterTo.put("mile", 0.0006213712);
     }};
     public static Map<String, Double> inchTo = new HashMap<>(){{
-        inchTo.put("meter", );
+        inchTo.put("meter", 0.0254);
         inchTo.put("inch", 1.0);
         inchTo.put("foot", 0.08333);
-        inchTo.put("mile", );
+        inchTo.put("mile", 0.0000157828);
     };
     public static Map<String, Double> footTo = new HashMap<>(){{
-        footTo.put("meter", );
+        footTo.put("meter", 0.3048);
         footTo.put("inch", 12.0);
         footTo.put("foot", 1.0);
-        footTo.put("mile", );
+        footTo.put("mile", 0.000189394);
     }};
     public static Map<String, Double> mileTo = new HashMap<>(){{
-        mileTo.put("meter", );
-        mileTo.put("inch", );
-        mileTo.put("foot", );
+        mileTo.put("meter", 1609.344);
+        mileTo.put("inch", 63360.0);
+        mileTo.put("foot", 5280.0);
         mileTo.put("mile", 1.0);
     }};
 
