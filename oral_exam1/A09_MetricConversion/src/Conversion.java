@@ -8,8 +8,12 @@ public class Conversion {
     private Conversion(){}
 
     public static double convert(Unit fromUnit, Unit toUnit){
+        double result = fromUnit.getQuantity();
         if (fromUnit.getClass() == toUnit.getClass())
         {
+            if (fromUnit.getPrefix() != null){
+                result = result * Unit.prefixToBase.get(fromUnit.getPrefix());
+            }
 
         }
         else{

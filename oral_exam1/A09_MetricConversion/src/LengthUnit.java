@@ -1,3 +1,6 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class LengthUnit extends Unit{
     LengthUnit(String unitName){
         super(unitName);
@@ -17,4 +20,37 @@ public class LengthUnit extends Unit{
         super.setUnitAbbrev(prefix);
 
     }
+
+    //CONVERSION FACTORS
+    public static Map<String, Double> meterTo = new HashMap<>(){{
+        meterTo.put("meter", 1.0);
+        meterTo.put("inch", );
+        meterTo.put("foot", );
+        meterTo.put("mile", );
+    }};
+    public static Map<String, Double> inchTo = new HashMap<>(){{
+        inchTo.put("meter", );
+        inchTo.put("inch", 1.0);
+        inchTo.put("foot", 0.08333);
+        inchTo.put("mile", );
+    };
+    public static Map<String, Double> footTo = new HashMap<>(){{
+        footTo.put("meter", );
+        footTo.put("inch", 12.0);
+        footTo.put("foot", 1.0);
+        footTo.put("mile", );
+    }};
+    public static Map<String, Double> mileTo = new HashMap<>(){{
+        mileTo.put("meter", );
+        mileTo.put("inch", );
+        mileTo.put("foot", );
+        mileTo.put("mile", 1.0);
+    }};
+
+    public static Map<String, Map<String, Double>> conversion = new HashMap<>(){{
+        conversion.put("meter", meterTo);
+        conversion.put("inch", inchTo);
+        conversion.put("foot", footTo);
+        conversion.put("mile", mileTo);
+    }};
 }

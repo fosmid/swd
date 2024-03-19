@@ -1,3 +1,6 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class VolumeUnit extends Unit{
 
     VolumeUnit(String unitName){
@@ -18,6 +21,20 @@ public class VolumeUnit extends Unit{
         super.setUnitAbbrev(prefix);
 
     }
+    //CONVERSION TIME
 
+   public static Map<String, Double> literTo = new HashMap<>(){{
+        literTo.put("liter", 1.0);
+        literTo.put("gallon", );
+    }};
+    public static Map<String, Double> gallonTo = new HashMap<>(){{
+        gallonTo.put("liter", );
+        gallonTo.put("gallon", 1.0);
+    }};
+
+    public static Map<String, Map<String, Double>> conversion = new HashMap<>(){{
+        conversion.put("liter", literTo);
+        conversion.put("gallon", gallonTo);
+    }};
 
 }
