@@ -12,10 +12,6 @@ import java.util.List;
 public class Unit {
     //OBJECT DESCRIPTION MEMBER VARS
     /**
-     * Type of measurement unit belongs to. Can be length, weight, or volume. Weight, for simplicity, encompasses mass.
-     */
-    private String unitType;
-    /**
      *  Full unit name, in singular form. i.e. gram, foot, liter. Can only be set to those contained in private static
      *  final objects metricLength, metricWeight, metricVol, impLength, impWeight, and impVol.
      */
@@ -28,7 +24,7 @@ public class Unit {
     /**
      * Quantity of the unit. Allows decimals due to double type.
      */
-    private double quantity = 0;
+    private double quantity = 1;
     /**
      * Prefix of the unit. Only metric units will have prefixes.
      */
@@ -147,36 +143,36 @@ public class Unit {
             switch (baseUnit) {
                 case "meter" -> {
                     if (prefix != null) {
-                        return new LengthUnit(prefix);
-                    } else return new LengthUnit();
+                        return new LengthUnit(baseUnit,prefix);
+                    } else return new LengthUnit(baseUnit);
                 }
                 case "gram" -> {
                     if (prefix != null) {
-                        return new WeightUnit(prefix);
-                    } else return new WeightUnit();
+                        return new WeightUnit(baseUnit,prefix);
+                    } else return new WeightUnit(baseUnit);
                 }
                 case "liter" -> {
                     if (prefix != null) {
-                        return new VolumeUnit(prefix);
-                    } else return new VolumeUnit();
+                        return new VolumeUnit(baseUnit,prefix);
+                    } else return new VolumeUnit(baseUnit);
                 }
                 case "inch" -> {
-                    return new LengthUnit();
+                    return new LengthUnit(baseUnit);
                 }
                 case "foot" -> {
-                    return new LengthUnit();
+                    return new LengthUnit(baseUnit);
                 }
                 case "mile" -> {
-                    return new LengthUnit();
+                    return new LengthUnit(baseUnit);
                 }
                 case "pound" -> {
-                    return new WeightUnit();
+                    return new WeightUnit(baseUnit);
                 }
                 case "gallon" -> {
-                    return new VolumeUnit();
+                    return new VolumeUnit(baseUnit);
                 }
                 case "ton" -> {
-                    return new WeightUnit();
+                    return new WeightUnit(baseUnit);
                 }
             }
 
@@ -184,21 +180,6 @@ public class Unit {
         throw new InvalidAttributeValueException("Invalid unit. Please provide a valid unit.");
 
     };
-    /**
-     * Sets the measurement type of the unit object to either weight, length, or volume.
-     * @param unitCat String containing either "weight", "length", or "volume".
-     */
-    protected void setUnitType(String unitCat)
-    {unitType = unitCat;}
-
-    /**
-     * Getter method for private String object unitType.
-     * @return String containing the unit measurement type.
-     */
-    public String getUnitType()
-    {
-        return unitType;
-    }
 
     /**
      * Sets the name of the unit to the String passed in.

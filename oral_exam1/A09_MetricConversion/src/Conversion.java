@@ -8,7 +8,14 @@ public class Conversion {
     private Conversion(){}
 
     public static double convert(Unit fromUnit, Unit toUnit){
-        if fromUnit
+        if (fromUnit.getClass() == toUnit.getClass())
+        {
+
+        }
+        else{
+            //TODO: invalid unit conversion
+        }
+
 
     }
 

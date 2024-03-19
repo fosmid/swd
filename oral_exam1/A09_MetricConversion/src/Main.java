@@ -48,10 +48,10 @@ public class Main {
         //check to make sure the unit types are appropriate
         valid = false;
         while (!valid) {
-            if (Objects.equals(toUnit.getUnitType(), fromUnit.getUnitType())) {
+            if (Objects.equals(toUnit.getClass(), fromUnit.getClass())) {
                 valid = true;
             } else {
-                System.out.println("Incompatible types. Must be unit of " + fromUnit.getUnitType() + ". Please enter unit to convert TO.");
+                System.out.println("Incompatible types. Must be a" + fromUnit.getClass() + ". Please enter unit to convert TO.");
                 userToUnit = s.nextLine();
                 toUnit = Unit.createUnit(userToUnit);
             }
