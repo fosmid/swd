@@ -147,36 +147,36 @@ public class Unit {
             switch (baseUnit) {
                 case "meter" -> {
                     if (prefix != null) {
-                        return new Meter(prefix);
-                    } else return new Meter();
+                        return new LengthUnit(prefix);
+                    } else return new LengthUnit();
                 }
                 case "gram" -> {
                     if (prefix != null) {
-                        return new Gram(prefix);
-                    } else return new Gram();
+                        return new WeightUnit(prefix);
+                    } else return new WeightUnit();
                 }
                 case "liter" -> {
                     if (prefix != null) {
-                        return new Liter(prefix);
-                    } else return new Liter();
+                        return new VolumeUnit(prefix);
+                    } else return new VolumeUnit();
                 }
                 case "inch" -> {
-                    return new Inch();
+                    return new LengthUnit();
                 }
                 case "foot" -> {
-                    return new Foot();
+                    return new LengthUnit();
                 }
                 case "mile" -> {
-                    return new Mile();
+                    return new LengthUnit();
                 }
                 case "pound" -> {
-                    return new Pound();
+                    return new WeightUnit();
                 }
                 case "gallon" -> {
-                    return new Gallon();
+                    return new VolumeUnit();
                 }
                 case "ton" -> {
-                    return new Ton();
+                    return new WeightUnit();
                 }
             }
 
