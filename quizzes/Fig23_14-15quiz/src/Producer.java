@@ -21,8 +21,7 @@ public class Producer implements Runnable {
       for (int count = 1; count <= 10; count++) {
          try { // sleep 0 to 3 seconds, then place value in Buffer
             Thread.sleep(generator.nextInt(3000)); // random sleep
-            System.out.print(identifier +" ");
-            sharedLocation.blockingPut(count); // set value in buffer
+            sharedLocation.blockingPut(count, identifier); // set value in buffer
             sum += count; // increment sum of values
          } 
          catch (InterruptedException exception) {

@@ -11,9 +11,9 @@ public class BlockingBuffer implements Buffer {
    
    // place value into buffer
    @Override
-   public void blockingPut(int value) throws InterruptedException {
+   public void blockingPut(int value, int ident) throws InterruptedException {
       buffer.put(value); // place value in buffer
-      System.out.printf("%s%2d\t%s%d%n", "Producer writes ", value,
+      System.out.printf("%s%2d\t%s%d%n", "Producer " +ident+ " writes ", value,
          "Buffer cells occupied: ", buffer.size());
    }
 
