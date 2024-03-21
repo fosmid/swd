@@ -70,12 +70,14 @@ public class ConversionFrame extends JFrame{
         swapButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (toUnitComboBox.getSelectedItem() != null && fromUnitComboBox.getSelectedItem() != null) {
-                    int toUnitIndex = toUnitComboBox.getSelectedIndex();
-                    int fromUnitIndex = fromUnitComboBox.getSelectedIndex();
-
-                    fromUnitComboBox.setSelectedIndex(toUnitIndex);
-                    toUnitComboBox.setSelectedIndex(fromUnitIndex);
+                if (toUnitComboBox.getItemCount() > 0 && fromUnitComboBox.getItemCount() > 0)
+                {
+                    Object toUnitItem = toUnitComboBox.getSelectedItem();
+                    Object fromUnitItem = fromUnitComboBox.getSelectedItem();
+                    if (toUnitItem != "" && fromUnitItem != "") {
+                        fromUnitComboBox.setSelectedItem(toUnitItem);
+                        toUnitComboBox.setSelectedItem(fromUnitItem);
+                    }
                 }
 
             }
