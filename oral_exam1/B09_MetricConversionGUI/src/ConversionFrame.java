@@ -1,14 +1,16 @@
 import java.awt.*;
-import java.awt.event.ItemEvent;
-import java.awt.event.ItemListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.event.*;
+import java.util.Arrays;
 import java.util.HashMap;
 import javax.swing.*;
 
 public class ConversionFrame extends JFrame{
     private final GridBagLayout layout; // layout of this frame
     private final GridBagConstraints constraints; // layout's constraints
+
+    String[] allUnits = {"","gallon", "liter", "milliliter", "centiliter", "kiloliter",
+            "inch", "foot", "meter", "millimeter", "centimeter","kilometer", "mile",
+            "gram","centigram", "milligram","kilogram","ton","pound"};
 
     public ConversionFrame(){
 
@@ -19,9 +21,10 @@ public class ConversionFrame extends JFrame{
         constraints = new GridBagConstraints(); // instantiate constraints
         constraints.fill = GridBagConstraints.HORIZONTAL;
 
-        constraints.weightx = 1;
-        constraints.weighty = 1;
+        constraints.weightx = 2;
+        constraints.weighty = 2;
 
+        Arrays.sort(allUnits);
 
         final JTextField quantField1 = new JTextField("Enter quantity");
         //clear field if clicked
@@ -31,39 +34,66 @@ public class ConversionFrame extends JFrame{
                 quantField1.setText("");
             }
         });
-        addComponent(quantField1, 0,1,1,1);
-        //TODO: adjust units
-        String[] allUnits = {"Copper", "Aluminum", "Silver"};
+        constraints.insets = new Insets(0, 30, 1, 1);
+        addComponent(quantField1, 0,1,1,2);
+
         JComboBox<String> fromUnitComboBox = new JComboBox<String>(allUnits);
         constraints.insets = new Insets(0, 1, 1, 30);
-        addComponent(fromUnitComboBox, 0, 2, 2, 1);
+        addComponent(fromUnitComboBox, 0, 2, 1, 2);
 
+        JButton swapButton = new JButton("⇄");
+        constraints.insets = new Insets(0, 5, 1, 5);
+        addComponent(swapButton, 0, 3, 1, 2);
 
-        JTextField quantField2 = new JTextField(" ");
-        quantField2.setEditable(false);
+        JTextField quantField2 = new JTextField("-");
         constraints.insets = new Insets(0, 30, 1, 1);
-        addComponent(quantField2, 0, 4, 1, 1);
+        addComponent(quantField2, 0, 4, 1, 2);
 
         JComboBox<String> toUnitComboBox = new JComboBox<String>();
-        fromUnitComboBox.addItemListener(
-                new ItemListener() {
-                    @Override
-                    public void itemStateChanged(ItemEvent e) {
-                        String unit = fromUnitComboBox.getSelectedItem().toString();
-                        JComboBox<String> toUnitComboBox = new JComboBox<String>(unitSelection.get(unit));
+        constraints.insets = new Insets(0, 1, 1, 30);
+        addComponent(toUnitComboBox, 0, 5, 1, 2);
 
-                    }
-                });
-        constraints.insets = new Insets(0, 30, 1, 1);
-        addComponent(toUnitComboBox, 0, 4, 1, 1);
+        //look for selection in the to unit box and wait for it to update
+        fromUnitComboBox.addItemListener(new ItemListener() {
+            @Override
+            public void itemStateChanged(ItemEvent e) {
+                if (fromUnitComboBox.getSelectedItem().toString() != null){
+                    String unit = fromUnitComboBox.getSelectedItem().toString();
+                    String[] selectedUnits = unitSelection.get(unit);
+
+                    toUnitComboBox.setModel(new DefaultComboBoxModel(selectedUnits));
+                }
+            }
+        });
+
+        //see if switch button is pressed
+        swapButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (toUnitComboBox.getSelectedItem() != null && fromUnitComboBox.getSelectedItem() != null) {
+                    int toUnitIndex = toUnitComboBox.getSelectedIndex();
+                    int fromUnitIndex = fromUnitComboBox.getSelectedIndex();
+
+                    fromUnitComboBox.setSelectedIndex(toUnitIndex);
+                    toUnitComboBox.setSelectedIndex(fromUnitIndex);
+                }
+
+            }
+        });
+
+
+
+
 
 
     }
+
 
     // method to set constraints on
     private void addComponent(Component component,
                               int row, int column, int width, int height)
     {
+        component.setFont(new Font(component.getFont().toString(), Font.PLAIN,20));
         constraints.gridx = column;
         constraints.gridy = row;
         constraints.gridwidth = width;
@@ -71,9 +101,9 @@ public class ConversionFrame extends JFrame{
         layout.setConstraints(component, constraints); // set constraints
         add(component); // add component
     }
-    String[] volumeUnits = {"gallon", "liter", "milliliter", "centiliter", "kiloliter"};
-    String[] lengthUnits = {"inch", "foot", "meter", "millimeter", "centimeter","kilometer", "mile"};
-    String[] weightUnits = {"gram","centigram", "milligram","kilogram","ton","pound"};
+    String[] volumeUnits = {"","gallon", "liter", "milliliter", "centiliter", "kiloliter"};
+    String[] lengthUnits = {"", "inch", "foot", "meter", "millimeter", "centimeter","kilometer", "mile"};
+    String[] weightUnits = {"","gram","centigram", "milligram","kilogram","ton","pound"};
     private HashMap<String, String[]> unitSelection = new HashMap<>() {{
         put("meter", lengthUnits);
         put("millimeter", lengthUnits);
