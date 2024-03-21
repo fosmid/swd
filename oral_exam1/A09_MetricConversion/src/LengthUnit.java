@@ -1,3 +1,8 @@
+/**
+ *
+ *
+ * @author KJ Foster-Middleton
+ */
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,7 +24,6 @@ public class LengthUnit extends Unit {
     LengthUnit(String unitName, String prefix, double quant) {
         super(unitName, quant);
         super.setUnitAbbrev(prefix);
-
     }
 
     //CONVERSION FACTORS

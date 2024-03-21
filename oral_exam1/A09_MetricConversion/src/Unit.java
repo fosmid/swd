@@ -1,5 +1,5 @@
 /**
- * TODO
+ * Unit is the main object class: it constructs appropriate subclass objects, validates possible user input for units
  * @author KJ Foster-Middleton
  */
 
@@ -7,10 +7,9 @@ import javax.management.InvalidAttributeValueException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 
-public class Unit {
+public abstract class Unit {
     //OBJECT DESCRIPTION MEMBER VARS
     /**
      * Full unit name, in singular form. i.e. gram, foot, liter. Can only be set to those contained in private static
@@ -134,26 +133,34 @@ public class Unit {
         put("kiloliter", "kl");
         put("gallon", "gal");
     }};
-    public double getFactor(String fromUnitName, String toUnitName){
-        return 1;
-    };
+
+    /**
+     * Abstract method for implementation in subclasses; getting the appropriate conversion factor
+     * for the units used.
+     * @param fromUnitName
+     * @param toUnitName
+     * @return
+     */
+    abstract public double getFactor(String fromUnitName, String toUnitName);
 
     //CONSTRUCTORS
 
     /**
-     * TODO
+     * One parameter constructor; if userUnit is valid, sets the
+     * unit name and sets quantity.
      *
-     * @param userUnit
+     * @param userUnit String containing user-input unit name
      */
     public Unit(String userUnit) {
         unitName = userUnit;
     }
 
     /**
-     * TODO
+     * Two parameter constructor; if userUnit is valid, sets the
+     * unit name and sets quantity.
      *
-     * @param userUnit
-     * @param quant
+     * @param userUnit String containing user-input unit name
+     * @param quant Double of user-input unit quantity.
      */
     public Unit(String userUnit, double quant) {
         if (isValidUnit(userUnit)) {
@@ -278,7 +285,7 @@ public class Unit {
     }
 
     /**
-     * TODO
+     * Getter method for prefix options for units. If no prefix, is null.
      * @return String containing the value of the stored unit prefix.
      */
     public String getPrefix()

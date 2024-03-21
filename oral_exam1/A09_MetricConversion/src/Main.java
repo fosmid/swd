@@ -1,5 +1,5 @@
 /**
- * Main driver class that implements and acquires user input for Unit class and subclasses.
+ * Main driver class that implements and acquires user input for Unit class and subclasses and
  *
  * @author KJ Foster-Middletom
  */
@@ -11,13 +11,14 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws InvalidAttributeValueException {
         Scanner s = new Scanner(System.in);
-        boolean valid = false;
+        boolean valid;
         String userToUnit = null;
         String userFromUnit = null;
 
+        //read in the quantity for conversion
         System.out.println("Enter quantity to convert:");
         double userFromQuant = s.nextDouble();
-
+        //make sure it's a valid unit; if not, keep asking for input until it is
         while (true) {
             System.out.println("Unit to convert FROM:");
             userFromUnit = s.next();
@@ -29,7 +30,7 @@ public class Main {
             }
         }
 
-
+        //get unit to convert to and make sure it's valid. if not valid, keep asking for input until it is.
         while (true) {
             System.out.println("Unit to convert TO:");
             userToUnit = s.next();
@@ -46,13 +47,13 @@ public class Main {
 
         //Set the first unit to quantity from user
         fromUnit.setQuantity(userFromQuant);
-        //check to make sure the unit types are appropriate
+        //check to make sure the unit types match based on subclass
         valid = false;
         while (!valid) {
             if (Objects.equals(toUnit.getClass(), fromUnit.getClass())) {
                 valid = true;
             } else {
-                System.out.println("Incompatible types. Must be a" + fromUnit.getClass() + ". Please enter unit to convert TO.");
+                System.out.println("Incompatible types. Must be a " + fromUnit.getClass() + ". Please enter unit to convert TO.");
                 userToUnit = s.nextLine();
                 toUnit = Unit.createUnit(userToUnit);
             }
