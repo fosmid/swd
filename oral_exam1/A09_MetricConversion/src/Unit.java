@@ -153,6 +153,22 @@ public abstract class Unit {
     }
 
     /**
+     * Two parameter constructor; if userUnit is valid, sets the
+     * unit name and sets prefix. Also sets unitAbbrev using
+     * the prefix and unitName appended together as the key.
+     *
+     * @param userUnit String containing user-input unit name
+     * @param prefix String of user-input prefix
+     */
+    public Unit(String userUnit, String prefix) {
+        if (isValidUnit(userUnit)) {
+            unitName = userUnit;
+            setPrefix(prefix);
+            unitAbbrev = unitAbbrevMap.get(prefix+unitName);
+        }
+    }
+
+    /**
      * Validates that the unit provided by user entry is a valid unit; unit is converted to lowercase,
      * and must be contained within the unit entry hashmap, which contains all valid entries as keys.
      *

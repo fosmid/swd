@@ -18,6 +18,7 @@ public class Main {
         //read in the quantity for conversion
         System.out.println("Enter quantity to convert:");
         double userFromQuant = s.nextDouble();
+
         //make sure it's a valid unit; if not, keep asking for input until it is
         while (true) {
             System.out.println("Unit to convert FROM:");

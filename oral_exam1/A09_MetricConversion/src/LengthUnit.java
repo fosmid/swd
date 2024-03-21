@@ -7,23 +7,21 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class LengthUnit extends Unit {
-
+    /**
+     *
+     * @param unitName
+     */
     LengthUnit(String unitName) {
         super(unitName);
     }
 
+    /**
+     *
+     * @param unitName
+     * @param prefix
+     */
     LengthUnit(String unitName, String prefix) {
-        super(unitName);
-        super.setPrefix(prefix);
-    }
-
-    LengthUnit(String unitName, double quant) {
-        super(unitName, quant);
-    }
-
-    LengthUnit(String unitName, String prefix, double quant) {
-        super(unitName, quant);
-        super.setPrefix(prefix);
+        super(unitName, prefix);
     }
 
     //CONVERSION FACTORS

@@ -3,6 +3,8 @@
 import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
 import java.awt.Component;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import javax.swing.JFrame;
 import javax.swing.JComboBox;
 import javax.swing.JTextField;
@@ -26,7 +28,8 @@ public class GridBagFrame2 extends JFrame
       String[] metals = {"Copper", "Aluminum", "Silver"};
       JComboBox<String> comboBox = new JComboBox<String>(metals);
 
-      JTextField textField = new JTextField("TextField");
+      final JTextField textField = new JTextField("Enter text here...");
+
 
       String[] fonts = {"Serif", "Monospaced"};
       JList list = new JList(fonts);
