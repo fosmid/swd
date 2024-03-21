@@ -22,7 +22,7 @@ public abstract class Unit {
      */
     private String unitAbbrev;
     /**
-     * Quantity of the unit. Allows decimals due to double type.
+     * Quantity of the unit. Allows decimals due to double type. Set to 1 to avoid errors in conversion.
      */
     private double quantity = 1;
     /**
@@ -253,7 +253,8 @@ public abstract class Unit {
      */
     public void setQuantity(double quantity)
     {
-        quantity = (double)Math.round(quantity * 100000d) / 100000d;
+        //round quantity to 9 digits of precision
+        quantity = (double)Math.round(quantity * 1000000000d) / 1000000000d;
         this.quantity = quantity;
     }
 
