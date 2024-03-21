@@ -184,7 +184,7 @@ public abstract class Unit {
         if (isValidUnit(unitName)) {
             String baseUnit = unitEntryMap.get(unitName);
             //if in the hashmap, see if it contains a prefix from the acceptable prefix hash
-            for (String key : Conversion.prefixToBase.keySet()) {
+            for (String key : validPrefix) {
                 //if it does, store the prefix and store the string after the base unit
                 if (baseUnit.contains(key)) {
                     prefix = key;
