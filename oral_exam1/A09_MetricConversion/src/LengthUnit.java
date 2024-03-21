@@ -14,7 +14,7 @@ public class LengthUnit extends Unit {
 
     LengthUnit(String unitName, String prefix) {
         super(unitName);
-        super.setUnitAbbrev(prefix);
+        super.setPrefix(prefix);
     }
 
     LengthUnit(String unitName, double quant) {
@@ -23,7 +23,7 @@ public class LengthUnit extends Unit {
 
     LengthUnit(String unitName, String prefix, double quant) {
         super(unitName, quant);
-        super.setUnitAbbrev(prefix);
+        super.setPrefix(prefix);
     }
 
     //CONVERSION FACTORS

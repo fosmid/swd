@@ -34,24 +34,6 @@ public abstract class Unit {
      */
     public static List<String> validPrefix = Arrays.asList("milli", "centi", "kilo");
     /**
-     * Hashmap stories the multiplying factor for prefix conversion to base unit, for use in
-     * unit conversion to base unit.
-     */
-    public static HashMap<String, Double> prefixToBase = new HashMap<String, Double>() {{
-        put("milli", 0.001);
-        put("centi", 0.01);
-        put("kilo", 1000.0);
-    }};
-    /**
-     * Hashmap stories the multiplying factor for base unit conversion to prefix, for use in
-     * unit conversion.
-     */
-    public static HashMap<String, Double> baseToPrefix = new HashMap<String, Double>() {{
-        put("milli", 100.0);
-        put("centi", 10.0);
-        put("kilo", 0.0001);
-    }};
-    /**
      * Hashmap containing all valid entry for units as keys, returning value of the units stores as names.
      */
     public static HashMap<String, String> unitEntryMap = new HashMap<>() {{
@@ -192,7 +174,7 @@ public abstract class Unit {
     }
 
     /**
-     * Factory method for instantiating the correct unit.
+     * Factory method for instantiating the correct Unit subclass.
      *
      * @return Unit object of a subclass type.
      */
@@ -207,7 +189,7 @@ public abstract class Unit {
                 if (baseUnit.contains(key)) {
                     prefix = key;
                     int index = key.length();
-                    baseUnit = unitName.substring(index);
+                    baseUnit = baseUnit.substring(index);
                 }
             }
             if (baseUnit.equals("meter") || baseUnit.equals("inch") || baseUnit.equals("foot") || baseUnit.equals("mile")) {
@@ -282,6 +264,14 @@ public abstract class Unit {
     public double getQuantity()
     {
         return quantity;
+    }
+    /**
+     * Getter method for prefix options for units. If no prefix, is null.
+     * @return String containing the value of the stored unit prefix.
+     */
+    protected void setPrefix(String prefix)
+    {
+        this.prefix = prefix;
     }
 
     /**

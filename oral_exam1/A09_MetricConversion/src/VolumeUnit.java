@@ -14,7 +14,7 @@ public class VolumeUnit extends Unit{
     }
     VolumeUnit(String unitName, String prefix){
         super(unitName);
-        super.setUnitAbbrev(prefix);
+        super.setPrefix(prefix);
     }
 
     VolumeUnit(String unitName, double quant){
@@ -23,7 +23,7 @@ public class VolumeUnit extends Unit{
 
     VolumeUnit(String unitName, String prefix, double quant){
         super(unitName,quant);
-        super.setUnitAbbrev(prefix);
+        super.setPrefix(prefix);
 
     }
     //CONVERSION TIME

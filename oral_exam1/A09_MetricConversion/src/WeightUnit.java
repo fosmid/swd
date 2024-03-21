@@ -15,7 +15,7 @@ public class WeightUnit extends Unit{
     }
     WeightUnit(String unitName, String prefix){
         super(unitName);
-        super.setUnitAbbrev(prefix);
+        super.setPrefix(prefix);
     }
 
     WeightUnit(String unitName, double quant){
@@ -24,7 +24,7 @@ public class WeightUnit extends Unit{
 
     WeightUnit(String unitName, String prefix, double quant){
         super(unitName,quant);
-        super.setUnitAbbrev(prefix);
+        super.setPrefix(prefix);
 
     }
 

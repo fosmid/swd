@@ -59,11 +59,16 @@ public class Main {
             }
 
         }
-
+        String toUnitName;
+        String fromUnitName;
         toUnit.setQuantity(Conversion.convert(fromUnit, toUnit));
+        if (toUnit.getPrefix() != null) {toUnitName = toUnit.getPrefix() + toUnit.getUnitName();}
+        else toUnitName = toUnit.getUnitName();
+        if (fromUnit.getPrefix() != null) {fromUnitName = fromUnit.getPrefix() + fromUnit.getUnitName();}
+        else fromUnitName = fromUnit.getUnitName();
 
-        System.out.println(fromUnit.getQuantity()+" "+fromUnit.getUnitName() + " is "
-                + toUnit.getQuantity()+" "+toUnit.getUnitName());
+        System.out.println(fromUnit.getQuantity()+" "+ fromUnitName + " is "
+                + toUnit.getQuantity()+" "+ toUnitName);
 
 
     }
