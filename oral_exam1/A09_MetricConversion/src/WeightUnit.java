@@ -66,10 +66,12 @@ public class WeightUnit extends Unit{
     }};
 
     /**
-     * Gets appropriate conversion factor from the conversion hashmap
-     * @param fromUnitName
-     * @param toUnitName
-     * @return Double with the appropriate conversion factor between weight units
+     * Method for unit conversion that overrides the abstract method defined in Unit;
+     * uses the subclass-appropriate conversion Hashmap to return the inter-unit conersion
+     * factor for the two unit names provided.
+     * @param fromUnitName String with the name of unit converting FROM
+     * @param toUnitName String with the name of unit converting TO
+     * @return double of appropriate interconversion factor
      */
     @Override
     public double getFactor(String fromUnitName, String toUnitName){
