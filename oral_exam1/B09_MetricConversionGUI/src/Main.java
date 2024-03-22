@@ -5,7 +5,7 @@ public class Main {
 
         ConversionFrame conversionFrame = new ConversionFrame();
         conversionFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        conversionFrame.setSize(600, 300);
+        conversionFrame.setSize(1000, 300);
         conversionFrame.setVisible(true);
     }
 }

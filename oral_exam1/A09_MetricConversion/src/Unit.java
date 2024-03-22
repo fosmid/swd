@@ -37,60 +37,24 @@ public abstract class Unit {
      * Hashmap containing all valid entry for units as keys, returning value of the units stores as names.
      */
     public static HashMap<String, String> unitEntryMap = new HashMap<>() {{
-        put("inch", "inch");
-        put("in", "inch");
-        put("inches", "inch");
-        put("feet", "foot");
-        put("ft", "foot");
-        put("foot", "foot");
-        put("mile", "mile");
-        put("miles", "mile");
-        put("mi", "mile");
-        put("m", "meter");
-        put("meters", "meter");
-        put("meter", "meter");
-        put("km", "kilometer");
-        put("kilometers", "kilometer");
-        put("kilometer", "kilometer");
-        put("cm", "centimeter");
-        put("centimeters", "centimeter");
-        put("centimeter", "centimeter");
-        put("mm", "millimeter");
-        put("millimeters", "millimeter");
-        put("millimeter", "millimeter");
-        put("lb", "pound");
-        put("pounds", "pound");
-        put("pound", "pound");
-        put("milligrams", "milligram");
-        put("milligram", "milligram");
-        put("mg", "milligram");
-        put("centigrams", "centigram");
-        put("centigram", "centigram");
-        put("cg", "centigram");
-        put("gram", "gram");
-        put("grams", "gram");
-        put("g", "gram");
-        put("gal", "gallon");
-        put("gallons", "gallon");
-        put("gallon", "gallon");
-        put("kilogram", "kilogram");
-        put("kg", "kilogram");
-        put("kilograms", "kilogram");
-        put("ton", "ton");
-        put("tonne", "ton");
-        put("t", "ton");
-        put("liter", "liter");
-        put("liters", "liter");
-        put("l", "liter");
-        put("milliliter", "milliliter");
-        put("ml", "milliliter");
-        put("milliliters", "milliliter");
-        put("centiliters", "centiliter");
-        put("cl", "centiliter");
-        put("centiliter", "centiliter");
-        put("kiloliter", "kiloliter");
-        put("kiloliters", "kiloliter");
-        put("kl", "kiloliter");
+        put("inch", "inch");put("in", "inch");put("inches", "inch");
+        put("feet", "foot");put("ft", "foot");put("foot", "foot");
+        put("mile", "mile");put("miles", "mile");put("mi", "mile");
+        put("m", "meter");put("meters", "meter");put("meter", "meter");
+        put("km", "kilometer");put("kilometers", "kilometer");put("kilometer", "kilometer");
+        put("cm", "centimeter");put("centimeters", "centimeter");put("centimeter", "centimeter");
+        put("mm", "millimeter");put("millimeters", "millimeter");put("millimeter", "millimeter");
+        put("lb", "pound");put("pounds", "pound");put("pound", "pound");
+        put("milligrams", "milligram");put("milligram", "milligram");put("mg", "milligram");
+        put("centigrams", "centigram");put("centigram", "centigram");put("cg", "centigram");
+        put("gram", "gram");put("grams", "gram");put("g", "gram");
+        put("gal", "gallon");put("gallons", "gallon");put("gallon", "gallon");
+        put("kilogram", "kilogram");put("kg", "kilogram");put("kilograms", "kilogram");
+        put("ton", "ton");put("tonne", "ton");put("t", "ton");
+        put("liter", "liter");put("liters", "liter");put("l", "liter");
+        put("milliliter", "milliliter");put("ml", "milliliter");put("milliliters", "milliliter");
+        put("centiliters", "centiliter");put("cl", "centiliter");put("centiliter", "centiliter");
+        put("kiloliter", "kiloliter");put("kiloliters", "kiloliter");put("kl", "kiloliter");
     }};
     /**
      * Hashmap storing all accepted units and their associated abbreviation.
@@ -246,13 +210,6 @@ public abstract class Unit {
     public String getUnitName()
     {
         return unitName;
-    }
-    /**
-     * Sets the abbreviation of the unit to the String passed in. In this implementation, previously validated.
-     * @param unitAbbrev String containing the abbreviation of the unit.
-     */
-    protected void setUnitAbbrev(String unitAbbrev){
-        this.unitAbbrev = unitAbbrev;
     }
 
     /**

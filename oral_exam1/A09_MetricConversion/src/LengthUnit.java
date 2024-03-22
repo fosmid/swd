@@ -1,5 +1,7 @@
 /**
- *
+ * LengthUnit class, a subclass of Unit, represents all allowed units that measure length or distance.
+ * It overrides the abstract method getFactor defined in Unit for providing a base (prefixless)
+ * unit interconversion factor appropriate for length units.
  *
  * @author KJ Foster-Middleton
  */
