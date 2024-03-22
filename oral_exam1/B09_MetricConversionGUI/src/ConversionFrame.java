@@ -6,10 +6,12 @@
 
 import java.awt.*;
 import java.awt.event.*;
+import java.text.ParseException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Objects;
 import javax.swing.*;
+import javax.swing.text.MaskFormatter;
 
 public class ConversionFrame extends JFrame{
     private final GridBagLayout layout; // layout of this frame
@@ -37,8 +39,16 @@ public class ConversionFrame extends JFrame{
         constraints.weighty = 2;
 
         Arrays.sort(allUnits);
+
         //Create and set FROM UNIT quantity field
-        final JTextField quantField1 = new JTextField("Enter quantity");
+        MaskFormatter mf = null;
+        try {
+            mf = new MaskFormatter( "***************" );
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+        mf.setValidCharacters(" .0123456789");
+        final JFormattedTextField quantField1 = new JFormattedTextField(mf);
         //clear the text once clicked into
         quantField1.addMouseListener(new MouseAdapter(){
             @Override
@@ -117,7 +127,7 @@ public class ConversionFrame extends JFrame{
                 if (toUnitItem != "" && fromUnitItem != "") {
                     if(!Objects.equals(quantField1.getText(), "")&&
                             !Objects.equals(quantField1.getText(), null)){
-                        //TODO CALL CONVERSION CODE
+                        //TODO: CALL CONVERSION CODE
                         quantField2.setText("success");
                     }
                 }

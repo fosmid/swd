@@ -10,9 +10,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class WeightUnit extends Unit{
-    //CONSTRUCTORS - no constructors with quant because quanttiy is set after unit creation.
+    //CONSTRUCTORS - no constructors with quant because quantity is set after unit creation.
     /**
-     * Single argument constructor.
+     * Single argument constructor,
      * @param unitName String with unit name
      */
     public WeightUnit(String unitName){
@@ -20,9 +20,10 @@ public class WeightUnit extends Unit{
     }
 
     /**
-     *
-     * @param unitName
-     * @param prefix
+     * Two argument constructor. Simply calls the super constructor, but is of
+     * WeightUnit type for conversion validation
+     * @param unitName String containing user defined unit name
+     * @param prefix String for the user defined prefix pulled from user input
      */
     WeightUnit(String unitName, String prefix){
         super(unitName, prefix);
