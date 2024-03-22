@@ -57,7 +57,7 @@ public class VolumeUnit extends Unit{
 
     /**
      * Method for unit conversion that overrides the abstract method defined in Unit;
-     * uses the subclass-appropriate conversion Hashmap to return the inter-unit conersion
+     * uses the subclass-appropriate conversion Hashmap to return the inter-unit conversion
      * factor for the two unit names provided.
      * @param fromUnitName String with the name of unit converting FROM
      * @param toUnitName String with the name of unit converting TO
