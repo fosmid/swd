@@ -11,16 +11,17 @@ import java.util.Map;
 public class VolumeUnit extends Unit{
     //CONSTRUCTORS
     /**
-     * One argument constructor. Calls superclass constructor todo
+     * One argument constructor. Calls superclass constructor; of subclass for conversion
+     * validation.
      * @param unitName
      */
     VolumeUnit(String unitName){
         super(unitName);
-
     }
 
     /**
      * Two argument constructor. Calls superclass constructor for unitName and prefix.
+     * Of subclass for conversion validation.
      * @param unitName String containing the validated volume unit name
      * @param prefix String of the validated prefix
      */
