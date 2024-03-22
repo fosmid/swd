@@ -154,7 +154,10 @@ public abstract class Unit {
     }
 
     /**
-     * Factory method for instantiating the correct Unit subclass.
+     * Factory method for instantiating the correct Unit subclass based on the user-provided unit name.
+     * Validates and normalizes/standardizes the unit name through a hashmap. Also xtracts and
+     * stores the prefix from the user-provided name. Based on the standardized unit name and prefix,
+     * instantiates an object of appropriate Unit subclass and returns that object.
      *
      * @return Unit object of a subclass type.
      */
