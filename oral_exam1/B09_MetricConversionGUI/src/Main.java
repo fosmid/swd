@@ -1,3 +1,8 @@
+/**
+ * TODO finish filling this out
+ *
+ * @author KJ Foster-Middleton
+ */
 import javax.swing.*;
 
 public class Main {

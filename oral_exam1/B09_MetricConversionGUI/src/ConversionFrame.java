@@ -14,7 +14,13 @@ import javax.swing.*;
 import javax.swing.text.MaskFormatter;
 
 public class ConversionFrame extends JFrame{
+    /**
+     * TODO fill out
+     */
     private final GridBagLayout layout; // layout of this frame
+    /**
+     * TODO fill out
+     */
     private final GridBagConstraints constraints; // layout's constraints
     /**
      * String array of all possible units for FROM UNIT combobox populating.
@@ -24,7 +30,7 @@ public class ConversionFrame extends JFrame{
             "gram","centigram", "milligram","kilogram","ton","pound"};
 
     /**
-     *
+     * TODO fill out
      */
     public ConversionFrame(){
 
@@ -51,6 +57,7 @@ public class ConversionFrame extends JFrame{
         final JFormattedTextField quantField1 = new JFormattedTextField(mf);
         //clear the text once clicked into
         quantField1.addMouseListener(new MouseAdapter(){
+
             @Override
             public void mouseClicked(MouseEvent e){
                 quantField1.setText("");
@@ -87,7 +94,12 @@ public class ConversionFrame extends JFrame{
         addComponent(convertButton, 3, 3, 1, 2);
 
         //look for selection in the to unit box and wait for it to update
+
         fromUnitComboBox.addItemListener(new ItemListener() {
+            /**
+             * TODO FILL OUT
+             * @param e the event to be processed
+             */
             @Override
             public void itemStateChanged(ItemEvent e) {
                 if (fromUnitComboBox.getSelectedItem().toString() != null &&
@@ -101,7 +113,12 @@ public class ConversionFrame extends JFrame{
         });
 
         //see if switch button is pressed
+
         swapButton.addActionListener(new ActionListener() {
+            /**
+             * TODO FILL OUT
+             * @param e the event to be processed
+             */
             @Override
             public void actionPerformed(ActionEvent e) {
                 //if they've both been initialized with a list that is not null
@@ -120,6 +137,10 @@ public class ConversionFrame extends JFrame{
 
 
         convertButton.addActionListener(new ActionListener() {
+            /**
+             * TODO FILL OUT
+             * @param e the event to be processed
+             */
             @Override
             public void actionPerformed(ActionEvent e) {
                 Object toUnitItem = toUnitComboBox.getSelectedItem();
@@ -155,7 +176,7 @@ public class ConversionFrame extends JFrame{
                               int row, int column, int width, int height)
     {
         component.setFont(new Font(component.getFont().toString(), Font.PLAIN,20));
-        component.setMinimumSize(new Dimension(10, 20));
+        component.setMinimumSize(new Dimension(30, 20));
         constraints.gridx = column;
         constraints.gridy = row;
         constraints.gridwidth = width;

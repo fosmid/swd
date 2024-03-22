@@ -12,7 +12,7 @@ import java.util.Map;
 public class WeightUnit extends Unit{
     //CONSTRUCTORS - no constructors with quant because quantity is set after unit creation.
     /**
-     * Single argument constructor,
+     * Single argument constructor.
      * @param unitName String with unit name
      */
     public WeightUnit(String unitName){
@@ -56,7 +56,8 @@ public class WeightUnit extends Unit{
     }};
     /**
      * Map with string of the weight base unit you're converting FROM as keys, mapping to a map
-     * with string of the weight base unit you're converting TO as keys. Functions as a 2D map.
+     * with string of the weight base unit you're converting TO as keys for the conversion factor.
+     * Functions as a 2D map.
      */
     private static Map<String, Map<String, Double>> conversion = new HashMap<>(){{
         put("gram", gramTo);
