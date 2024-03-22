@@ -41,7 +41,7 @@ public class ConversionFrame extends JFrame{
         Arrays.sort(allUnits);
 
         //Create and set FROM UNIT quantity field
-        MaskFormatter mf = null;
+        MaskFormatter mf;
         try {
             mf = new MaskFormatter( "***************" );
         } catch (ParseException e) {
@@ -61,7 +61,7 @@ public class ConversionFrame extends JFrame{
         addComponent(quantField1, 1,1,1,2);
 
         //create and set FROM UNIT combo box selection (full unit list)
-        JComboBox<String> fromUnitComboBox = new JComboBox<String>(allUnits);
+        JComboBox<String> fromUnitComboBox = new JComboBox<>(allUnits);
         constraints.insets = new Insets(0, 1, 1, 30);
         addComponent(fromUnitComboBox, 1, 2, 1, 2);
 
@@ -76,8 +76,8 @@ public class ConversionFrame extends JFrame{
         constraints.insets = new Insets(0, 30, 1, 1);
         addComponent(quantField2, 1, 4, 1, 2);
 
-        //create and set TO UNIT combobox; will auto populate based on selection in FROM UNIT combobox
-        JComboBox<String> toUnitComboBox = new JComboBox<String>();
+        //create and set TO UNIT combobox; will autopopulate based on selection in FROM UNIT combobox
+        JComboBox<String> toUnitComboBox = new JComboBox<>();
         constraints.insets = new Insets(1, 1, 1, 30);
         addComponent(toUnitComboBox, 1, 5, 1, 2);
 
@@ -91,7 +91,7 @@ public class ConversionFrame extends JFrame{
             @Override
             public void itemStateChanged(ItemEvent e) {
                 if (fromUnitComboBox.getSelectedItem().toString() != null &&
-                        fromUnitComboBox.getSelectedItem().toString() != ""){
+                        !Objects.equals(fromUnitComboBox.getSelectedItem().toString(), "")){
                     String unit = fromUnitComboBox.getSelectedItem().toString();
                     String[] selectedUnits = unitSelection.get(unit);
 
@@ -149,7 +149,7 @@ public class ConversionFrame extends JFrame{
      * @param row Integer of grid row to be placed in
      * @param column Integer of grid column to be placed in
      * @param width Integer of component width
-     * @param height Integer of compnent height
+     * @param height Integer of component height
      */
     private void addComponent(Component component,
                               int row, int column, int width, int height)
@@ -181,7 +181,7 @@ public class ConversionFrame extends JFrame{
      * Hashmap for selecting appropriate StringArray to populate TO UNIT combobox
      * based on selection in FROM UNIT combobox
      */
-    private HashMap<String, String[]> unitSelection = new HashMap<>() {{
+    private final HashMap<String, String[]> unitSelection = new HashMap<>() {{
         put("meter", lengthUnits);put("millimeter", lengthUnits);put("centimeter", lengthUnits);
         put("kilometer", lengthUnits);put("inch", lengthUnits);put("foot", lengthUnits);
         put("mile", lengthUnits);put("gram", weightUnits);put("centigram", weightUnits);
