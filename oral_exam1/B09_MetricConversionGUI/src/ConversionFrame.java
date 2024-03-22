@@ -90,7 +90,8 @@ public class ConversionFrame extends JFrame{
         fromUnitComboBox.addItemListener(new ItemListener() {
             @Override
             public void itemStateChanged(ItemEvent e) {
-                if (fromUnitComboBox.getSelectedItem().toString() != null){
+                if (fromUnitComboBox.getSelectedItem().toString() != null &&
+                        fromUnitComboBox.getSelectedItem().toString() != ""){
                     String unit = fromUnitComboBox.getSelectedItem().toString();
                     String[] selectedUnits = unitSelection.get(unit);
 
