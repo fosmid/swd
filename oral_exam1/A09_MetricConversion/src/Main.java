@@ -12,8 +12,8 @@ public class Main {
     public static void main(String[] args) throws InvalidAttributeValueException {
         Scanner s = new Scanner(System.in);
         boolean valid;
-        String userToUnit = null;
-        String userFromUnit = null;
+        String userToUnit;
+        String userFromUnit;
 
         //read in the quantity for conversion
         System.out.println("Enter quantity to convert:");
