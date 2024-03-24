@@ -148,7 +148,7 @@ public class ConversionFrame extends JFrame{
         convertButton.addActionListener(new ActionListener() {
             /**
              * Action listener for a button press. If there is a quantity in the quantField1
-             * and both comboboxes ahve a valid selection (not null or empty) then call
+             * and both comboboxes have a valid selection (not null or empty) then call
              * conversion and populate the quantField2 with the calculation.
              * @param e the event to be processed
              */
@@ -249,8 +249,9 @@ public class ConversionFrame extends JFrame{
     }};
 
     /**
-     *
-     * @return
+     * Creates a filtered JTextField using DocumentFilter. Limits the total number of characters
+     * in the text field to 10, and the total numbers before or after an optional decimal to 6.
+     * @return JTextField with appropriate filtration
      */
     private JTextField createDocumentFilterTF(){
 
@@ -273,8 +274,7 @@ public class ConversionFrame extends JFrame{
 
             public void insertString(FilterBypass fb, int offset, String str, AttributeSet attributes) throws BadLocationException {
 
-                String text = fb.getDocument().getText(0,
-                        fb.getDocument().getLength());
+                String text = fb.getDocument().getText(0, fb.getDocument().getLength());
                 text += str;
                 if ((fb.getDocument().getLength() + str.length()) <= maxLength && text.matches(regex)) {
                     super.insertString(fb, offset, str, attributes);
