@@ -213,7 +213,6 @@ public abstract class Unit {
     public void setQuantity(double quantity)
     {
         //round quantity to 9 digits of precision
-        quantity = (double)Math.round(quantity * 10000000d) / 10000000d;
         this.quantity = quantity;
     }
 
