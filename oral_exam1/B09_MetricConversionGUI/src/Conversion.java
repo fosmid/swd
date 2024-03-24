@@ -14,7 +14,7 @@ public class Conversion {
      * Hashmap stories the multiplying factor for prefix conversion to base unit, for use in
      * unit conversion to base unit. Relative to 1 base unit, i.e. 1 milli-unit is 0.0001 base unit.
      */
-    public static HashMap<String, Double> prefixToBase = new HashMap<String, Double>() {{
+    public static HashMap<String, Double> prefixToBase = new HashMap<>() {{
         put("milli", 0.001);
         put("centi", 0.01);
         put("kilo", 1000.0);
@@ -23,10 +23,10 @@ public class Conversion {
      * Hashmap stories the multiplying factor for base unit conversion to prefix, for use in
      * unit conversion. Relative to 1 base unit, i.e. 1 base unit is 1000.0 milli-units.
      */
-    public static HashMap<String, Double> baseToPrefix = new HashMap<String, Double>() {{
-            put("milli", 1000.0);
-            put("centi", 100.0);
-            put("kilo", 0.001);
+    public static HashMap<String, Double> baseToPrefix = new HashMap<>() {{
+        put("milli", 1000.0);
+        put("centi", 100.0);
+        put("kilo", 0.001);
     }};
 
     /**
@@ -59,7 +59,7 @@ public class Conversion {
                 result = Double.parseDouble(dfSci.format(result));
             }
             else{
-                DecimalFormat df = new DecimalFormat("#.######");;
+                DecimalFormat df = new DecimalFormat("#.######");
                 result = Double.parseDouble(df.format(result));
             }
 
