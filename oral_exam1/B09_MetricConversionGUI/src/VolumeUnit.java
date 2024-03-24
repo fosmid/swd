@@ -34,14 +34,14 @@ public class VolumeUnit extends Unit{
     /**
      * Map of conversion factors FROM liter TO all available volume base units
      */
-   public static Map<String, Double> literTo = new HashMap<>(){{
+   public static final Map<String, Double> literTo = new HashMap<>(){{
         put("liter", 1.0);
         put("gallon", 0.264172);
     }};
     /**
      * Map of conversion factors FROM gallon TO all available volume base units
      */
-    public static Map<String, Double> gallonTo = new HashMap<>(){{
+    public static final Map<String, Double> gallonTo = new HashMap<>(){{
         put("liter", 3.785412);
         put("gallon", 1.0);
     }};
@@ -50,7 +50,7 @@ public class VolumeUnit extends Unit{
      * with string of the volume base unit you're converting TO as keys for the conversion factor.
      * Functions as a 2D map.
      */
-    public static Map<String, Map<String, Double>> conversion = new HashMap<>(){{
+    public static  final Map<String, Map<String, Double>> conversion = new HashMap<>(){{
         put("liter", literTo);
         put("gallon", gallonTo);
     }};
@@ -66,6 +66,6 @@ public class VolumeUnit extends Unit{
     @Override
     public double getFactor(String fromUnitName, String toUnitName){
         return conversion.get(fromUnitName).get(toUnitName);
-    };
+    }
 
 }

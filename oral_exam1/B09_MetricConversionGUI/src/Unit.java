@@ -51,29 +51,6 @@ public abstract class Unit {
         put("centiliters", "centiliter");put("cl", "centiliter");put("centiliter", "centiliter");
         put("kiloliter", "kiloliter");put("kiloliters", "kiloliter");put("kl", "kiloliter");
     }};
-    /**
-     * Hashmap storing all accepted units and their associated abbreviation.
-     */
-    public static HashMap<String, String> unitAbbrevMap = new HashMap<>() {{
-        put("meter", "m");
-        put("millimeter", "mm");
-        put("centimeter", "cm");
-        put("kilometer", "km");
-        put("inch", "in");
-        put("foot", "ft");
-        put("mile", "mi");
-        put("gram", "g");
-        put("centigram", "cg");
-        put("milligram", "mg");
-        put("kilogram", "kg");
-        put("ton", "t");
-        put("pound", "lb");
-        put("liter", "l");
-        put("centiliter", "cl");
-        put("milliliter", "ml");
-        put("kiloliter", "kl");
-        put("gallon", "gal");
-    }};
 
     /**
      * Abstract method for implementation in subclasses; getting the appropriate conversion factor
@@ -143,7 +120,7 @@ public abstract class Unit {
 
     /**
      * Factory method for instantiating the correct Unit subclass based on the user-provided unit name.
-     * Validates and normalizes/standardizes the unit name through a hashmap. Also xtracts and
+     * Validates and normalizes/standardizes the unit name through a hashmap. Also extracts and
      * stores the prefix from the user-provided name. Based on the standardized unit name and prefix,
      * instantiates an object of appropriate Unit subclass and returns that object.
      *
