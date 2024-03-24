@@ -248,6 +248,10 @@ public class ConversionFrame extends JFrame{
         put("milliliter", volumeUnits);put("kiloliter", volumeUnits);put("gallon", volumeUnits);
     }};
 
+    /**
+     *
+     * @return
+     */
     private JTextField createDocumentFilterTF(){
 
         JTextField field = new JTextField();

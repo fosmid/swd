@@ -1,5 +1,5 @@
 /**
- * TODO finish filling this out
+ * Main program for implementing ConversionFrame class, which creates a UI for unit conversion.
  *
  * @author KJ Foster-Middleton
  */
