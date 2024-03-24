@@ -1,5 +1,9 @@
 /**
- * TODO finish filling this out
+ * Primary class for populating the unit conversion JFrame implemented in Main.
+ * Creates a document filtered JTextField and a combobox for the unit to convert FROM,
+ * an uneditable JTextField and self-updating combobox for the unit to convert TO
+ * and provides a button in between to switch the units, and a convert button to perform
+ * the unit conversion.
  *
  * @author KJ Foster-Middleton
  */
@@ -176,6 +180,16 @@ public class ConversionFrame extends JFrame{
 
     }
 
+    /**
+     * Calls the convert method from class Conversion and processes the strings
+     * passed in for appropriate use in
+     * the convert method.
+     * @param fromUnitStr String containing the full unit name selected from the fromUnit combobox
+     * @param toUnitStr String containing  the full unit name selected from the toUnit combobox
+     * @param quantFromStr String containing a double value from the quantField1 textfield
+     * @return double with the converted value between units
+     * @throws InvalidAttributeValueException exception if unit cannot be created
+     */
     private double convertUnits(String fromUnitStr, String toUnitStr, String quantFromStr) throws InvalidAttributeValueException {
         double quantFrom = Double.parseDouble(quantFromStr);
         Unit toUnit = Unit.createUnit(toUnitStr);
