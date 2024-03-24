@@ -6,20 +6,25 @@
 
 import java.awt.*;
 import java.awt.event.*;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.text.ParseException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Objects;
+import javax.management.InvalidAttributeValueException;
 import javax.swing.*;
-import javax.swing.text.MaskFormatter;
+import javax.swing.text.*;
 
 public class ConversionFrame extends JFrame{
     /**
-     * TODO fill out
+     * Layout object of the JFrame
      */
     private final GridBagLayout layout; // layout of this frame
     /**
-     * TODO fill out
+     * Constraints (minimum sizes, max sizes, location, etc) for the layout and components within the layout.
      */
     private final GridBagConstraints constraints; // layout's constraints
     /**
@@ -30,7 +35,11 @@ public class ConversionFrame extends JFrame{
             "gram","centigram", "milligram","kilogram","ton","pound"};
 
     /**
-     * TODO fill out
+     * ConversionFrame constructor. Calling this constructor creates an window for unit conversion,
+     * comprised of two textfields (one editable, one not) and their respective comboboxes. The righthand
+     * combobox autopopulates the list based on the selection in the lefthand combobox. In between the
+     * textfield/combobox pairs is a button to swap units. Underneath that row is a a large "CONVERT"
+     * button that initiates the actual conversion calculation.
      */
     public ConversionFrame(){
 
@@ -47,30 +56,19 @@ public class ConversionFrame extends JFrame{
         Arrays.sort(allUnits);
 
         //Create and set FROM UNIT quantity field
-        MaskFormatter mf;
-        try {
-            mf = new MaskFormatter( "***************" );
-        } catch (ParseException e) {
-            throw new RuntimeException(e);
-        }
-        mf.setValidCharacters(" .0123456789");
-        final JFormattedTextField quantField1 = new JFormattedTextField(mf);
-        //clear the text once clicked into
-        quantField1.addMouseListener(new MouseAdapter(){
+        //only allow numbers of this format, gives it at least two decimal places but up to 10
+        final JTextField quantField1 = createDocumentFilterTF();
+        quantField1.setColumns(10);
 
-            @Override
-            public void mouseClicked(MouseEvent e){
-                quantField1.setText("");
-            }
-        });
+
         //TODO: entry validation
-        constraints.insets = new Insets(0, 30, 1, 1);
-        addComponent(quantField1, 1,1,1,2);
+        constraints.insets = new Insets(0, 25, 1, 1);
+        addComponent(quantField1, 1,1,1,3);
 
         //create and set FROM UNIT combo box selection (full unit list)
         JComboBox<String> fromUnitComboBox = new JComboBox<>(allUnits);
-        constraints.insets = new Insets(0, 1, 1, 30);
-        addComponent(fromUnitComboBox, 1, 2, 1, 2);
+        constraints.insets = new Insets(0, 1, 1, 25);
+        addComponent(fromUnitComboBox, 1, 2, 1, 3);
 
         //create and set button in between from and to units to swap between them
         JButton swapButton = new JButton("⇄");
@@ -80,13 +78,14 @@ public class ConversionFrame extends JFrame{
         //create and set TO UNIT text field that will auto update
         JTextField quantField2 = new JTextField("-");
         quantField2.setEditable(false);
-        constraints.insets = new Insets(0, 30, 1, 1);
-        addComponent(quantField2, 1, 4, 1, 2);
+        quantField2.setColumns(10);
+        constraints.insets = new Insets(0, 25, 1, 1);
+        addComponent(quantField2, 1, 4, 1, 3);
 
         //create and set TO UNIT combobox; will autopopulate based on selection in FROM UNIT combobox
         JComboBox<String> toUnitComboBox = new JComboBox<>();
         constraints.insets = new Insets(1, 1, 1, 30);
-        addComponent(toUnitComboBox, 1, 5, 1, 2);
+        addComponent(toUnitComboBox, 1, 5, 1, 3);
 
         //create and set convert button in between from and to units to swap between them
         JButton convertButton = new JButton("CONVERT");
@@ -95,6 +94,16 @@ public class ConversionFrame extends JFrame{
 
         //look for selection in the to unit box and wait for it to update
 
+        toUnitComboBox.addItemListener(new ItemListener() {
+            /**
+             * TODO FILL OUT
+             * @param e the event to be processed
+             */
+            @Override
+            public void itemStateChanged(ItemEvent e) {
+                quantField2.setText("-");
+            }
+        });
         fromUnitComboBox.addItemListener(new ItemListener() {
             /**
              * TODO FILL OUT
@@ -102,6 +111,7 @@ public class ConversionFrame extends JFrame{
              */
             @Override
             public void itemStateChanged(ItemEvent e) {
+                quantField2.setText("-");
                 if (fromUnitComboBox.getSelectedItem().toString() != null &&
                         !Objects.equals(fromUnitComboBox.getSelectedItem().toString(), "")){
                     String unit = fromUnitComboBox.getSelectedItem().toString();
@@ -143,25 +153,50 @@ public class ConversionFrame extends JFrame{
              */
             @Override
             public void actionPerformed(ActionEvent e) {
-                Object toUnitItem = toUnitComboBox.getSelectedItem();
-                Object fromUnitItem = fromUnitComboBox.getSelectedItem();
-                //if they're both not empty strings, switch em
-                if (toUnitItem != "" && fromUnitItem != "") {
-                    if(!Objects.equals(quantField1.getText(), "")&&
-                            !Objects.equals(quantField1.getText(), null)){
-                        //TODO: CALL CONVERSION CODE
-                        quantField2.setText("success");
+                if (toUnitComboBox.getSelectedItem() != null && fromUnitComboBox.getSelectedItem() != null)
+                {
+                    String toUnitItem = toUnitComboBox.getSelectedItem().toString();
+                    String fromUnitItem = fromUnitComboBox.getSelectedItem().toString();
+                    //if they're both not empty strings, continue
+                    if (toUnitItem != "" && fromUnitItem != "") {
+                        if(!Objects.equals(quantField1.getText(), "")&&
+                                !Objects.equals(quantField1.getText(), null)){
+                            //CALL CONVERSION CODE
+                            double quant2;
+                            try {
+                                quant2 = convertUnits(fromUnitItem, toUnitItem, quantField1.getText());
+                            } catch (InvalidAttributeValueException ex) {
+                                throw new RuntimeException(ex);
+                            }
+
+                            quantField2.setText(Double.toString(quant2));
+                        }
                     }
                 }
             }
         });
 
 
-
-
-
     }
 
+    private double convertUnits(String fromUnitStr, String toUnitStr, String quantFromStr) throws InvalidAttributeValueException {
+        double quantFrom = Double.parseDouble(quantFromStr);
+        Unit toUnit = Unit.createUnit(toUnitStr);
+        Unit fromUnit = Unit.createUnit(fromUnitStr);
+        fromUnit.setQuantity(quantFrom);
+        double quantTo = Conversion.convert(fromUnit, toUnit);
+        return quantTo;
+    }
+
+
+        //clear the text once clicked into
+        /*quantField1.addMouseListener(new MouseAdapter(){
+
+            @Override
+            public void mouseClicked(MouseEvent e){
+                quantField1.setValue(null);
+            }
+        });*/
 
     /**
      * addComponent method modified from fig35_21-22. Provides concise way to
@@ -175,7 +210,9 @@ public class ConversionFrame extends JFrame{
     private void addComponent(Component component,
                               int row, int column, int width, int height)
     {
-        component.setFont(new Font(component.getFont().toString(), Font.PLAIN,20));
+        if (component.getClass().toString() != "JFormattedTextField"){
+            component.setFont(new Font(component.getFont().toString(), Font.PLAIN,18));
+        }
         component.setMinimumSize(new Dimension(30, 20));
         constraints.gridx = column;
         constraints.gridy = row;
@@ -210,4 +247,44 @@ public class ConversionFrame extends JFrame{
         put("pound", weightUnits);put("liter", volumeUnits);put("centiliter", volumeUnits);
         put("milliliter", volumeUnits);put("kiloliter", volumeUnits);put("gallon", volumeUnits);
     }};
+
+    private JTextField createDocumentFilterTF(){
+
+        JTextField field = new JTextField();
+        AbstractDocument document = (AbstractDocument) field.getDocument();
+        final int maxLength = 10;
+        String regex = "^(([0-9]{0,6})+[.])?+[0-9]{0,6}$";
+        document.setDocumentFilter(new DocumentFilter() {
+
+            public void replace(FilterBypass fb, int offset, int length, String str, AttributeSet attributes)
+                    throws BadLocationException {
+                String text = fb.getDocument().getText(0, fb.getDocument().getLength());
+                text += str;
+                if ((fb.getDocument().getLength() + str.length() - length) <= maxLength
+                        && text.matches(regex)) {
+                    super.replace(fb, offset, length, str, attributes);
+                }
+            }
+
+            public void insertString(FilterBypass fb, int offset, String str, AttributeSet attributes) throws BadLocationException {
+
+                String text = fb.getDocument().getText(0,
+                        fb.getDocument().getLength());
+                text += str;
+                if ((fb.getDocument().getLength() + str.length()) <= maxLength && text.matches(regex)) {
+                    super.insertString(fb, offset, str, attributes);
+                } else {
+                    Toolkit.getDefaultToolkit().beep();
+                }
+            }
+        });
+        /*
+        field.addMouseListener(new MouseAdapter(){
+            @Override
+            public void mouseClicked(MouseEvent e){
+                field.setText("");
+            }
+        });*/
+        return field;
+    }
 }

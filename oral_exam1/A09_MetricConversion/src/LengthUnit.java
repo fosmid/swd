@@ -10,17 +10,18 @@ import java.util.Map;
 
 public class LengthUnit extends Unit {
     /**
-     * TODO FILL OUT
-     * @param unitName
+     * Single argument constructor.
+     * @param unitName String with unit name
      */
     LengthUnit(String unitName) {
         super(unitName);
     }
 
     /**
-     * TODO THIS
-     * @param unitName
-     * @param prefix
+     * Two argument constructor. Simply calls the super constructor, but is of
+     * LengthUnit type for conversion validation
+     * @param unitName String containing user defined unit name
+     * @param prefix String for the user defined prefix pulled from user input
      */
     LengthUnit(String unitName, String prefix) {
         super(unitName, prefix);
@@ -74,9 +75,17 @@ public class LengthUnit extends Unit {
         put("foot", footTo);
         put("mile", mileTo);
     }};
+    /**
+     * Method for unit conversion that overrides the abstract method defined in Unit;
+     * uses the subclass-appropriate conversion Hashmap to return the inter-unit conersion
+     * factor for the two unit names provided.
+     * @param fromUnitName String with the name of unit converting FROM
+     * @param toUnitName String with the name of unit converting TO
+     * @return double of appropriate interconversion factor
+     */
     @Override
     public double getFactor(String fromUnitName, String toUnitName){
         return conversion.get(fromUnitName).get(toUnitName);
-    };
+    }
 }
 

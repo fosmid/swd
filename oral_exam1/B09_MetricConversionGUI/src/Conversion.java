@@ -14,8 +14,8 @@ public class Conversion {
      * unit conversion to base unit. Relative to 1 base unit, i.e. 1 milli-unit is 0.0001 base unit.
      */
     public static HashMap<String, Double> prefixToBase = new HashMap<String, Double>() {{
-        put("milli", 0.0001);
-        put("centi", 0.001);
+        put("milli", 0.001);
+        put("centi", 0.01);
         put("kilo", 1000.0);
     }};
     /**
@@ -25,7 +25,7 @@ public class Conversion {
     public static HashMap<String, Double> baseToPrefix = new HashMap<String, Double>() {{
             put("milli", 1000.0);
             put("centi", 100.0);
-            put("kilo", 0.0001);
+            put("kilo", 0.001);
     }};
 
     /**
@@ -53,6 +53,8 @@ public class Conversion {
             if (toUnit.getPrefix() != null){
                 result = result * baseToPrefix.get(toUnit.getPrefix());
             }
+            result = (double)Math.round(result * 1000000d) / 1000000;
+
             return result;
         }
         else{

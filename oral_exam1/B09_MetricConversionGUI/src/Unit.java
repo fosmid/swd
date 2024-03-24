@@ -85,7 +85,7 @@ public abstract class Unit {
      * for the units used.
      * @param fromUnitName
      * @param toUnitName
-     * @return
+     * @return double with conversion factor. Not implemented in this class.
      */
     abstract public double getFactor(String fromUnitName, String toUnitName);
 
@@ -197,15 +197,6 @@ public abstract class Unit {
     }
 
 
-
-    /**
-     * Sets the name of the unit to the String passed in.
-     * @param unitName String containing full, singular name of the unit.
-     */
-    protected void setUnitName(String unitName){
-        this.unitName = unitName;
-    }
-
     /**
      * Getter method for private String object unitName.
      * @return String containing the name of the unit (i.e. foot, gram, gallon)
@@ -213,15 +204,6 @@ public abstract class Unit {
     public String getUnitName()
     {
         return unitName;
-    }
-
-    /**
-     * Getter method for private String object unitAbbrev.
-     * @return String containing the unit name abbreviation (i.e. g, ft, cm)
-     */
-    public String getUnitAbbrev()
-    {
-        return unitAbbrev;
     }
 
     /**
