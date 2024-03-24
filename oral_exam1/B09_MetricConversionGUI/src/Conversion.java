@@ -4,6 +4,7 @@
  * method convert for calculating the actual inter-Unit conversion.
  * @author KJ Foster-Middleton
  */
+import java.text.DecimalFormat;
 import java.util.HashMap;
 
 public class Conversion {
@@ -36,7 +37,7 @@ public class Conversion {
      * @return double integer, result after conversion from one unit to the other
      */
     public static double convert(Unit fromUnit, Unit toUnit){
-        double result = fromUnit.getQuantity();
+        Double result = fromUnit.getQuantity();
         //make absolutely sure they're the same class of unit
         if (fromUnit.getClass() == toUnit.getClass())
         {
@@ -53,7 +54,14 @@ public class Conversion {
             if (toUnit.getPrefix() != null){
                 result = result * baseToPrefix.get(toUnit.getPrefix());
             }
-            result = (double)Math.round(result * 1000000d) / 1000000;
+            if (result.toString().indexOf('E') != -1){
+                DecimalFormat dfSci = new DecimalFormat("0.######E0#");
+                result = Double.parseDouble(dfSci.format(result));
+            }
+            else{
+                DecimalFormat df = new DecimalFormat("#.######");;
+                result = Double.parseDouble(df.format(result));
+            }
 
             return result;
         }

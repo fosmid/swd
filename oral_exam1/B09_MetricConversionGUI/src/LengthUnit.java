@@ -43,7 +43,7 @@ public class LengthUnit extends Unit {
     public static HashMap<String, Double> inchTo = new HashMap<>() {{
             put("meter", 0.0254);
             put("inch", 1.0);
-            put("foot", 0.0833333333);
+            put("foot", 0.08333333);
             put("mile", 0.0000157828);
     }};
     /**
@@ -59,7 +59,7 @@ public class LengthUnit extends Unit {
      * Map of conversion factors FROM mile TO all available length base units
      */
     public static HashMap<String, Double> mileTo = new HashMap<>() {{
-        put("meter", 1609.344);
+        put("meter", 1609.34444);
         put("inch", 63360.0);
         put("foot", 5280.0);
         put("mile", 1.0);

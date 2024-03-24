@@ -56,12 +56,10 @@ public class ConversionFrame extends JFrame{
         Arrays.sort(allUnits);
 
         //Create and set FROM UNIT quantity field
-        //only allow numbers of this format, gives it at least two decimal places but up to 10
+        //only allows numbers and decimals, up to six numbers before and after decimal
         final JTextField quantField1 = createDocumentFilterTF();
         quantField1.setColumns(10);
 
-
-        //TODO: entry validation
         constraints.insets = new Insets(0, 25, 1, 1);
         addComponent(quantField1, 1,1,1,3);
 
@@ -71,7 +69,7 @@ public class ConversionFrame extends JFrame{
         addComponent(fromUnitComboBox, 1, 2, 1, 3);
 
         //create and set button in between from and to units to swap between them
-        JButton swapButton = new JButton("⇄");
+        JButton swapButton = new JButton("⇄"); //opposing direction arrow symbol
         constraints.insets = new Insets(0, 5, 1, 5);
         addComponent(swapButton, 1, 3, 1, 2);
 
