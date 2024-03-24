@@ -31,7 +31,7 @@ public class LengthUnit extends Unit {
     /**
      * Map of conversion factors FROM meter TO all available length base units
      */
-    public static HashMap<String, Double> meterTo = new HashMap<>() {{
+    public static final HashMap<String, Double> meterTo = new HashMap<>() {{
         put("meter", 1.0);
         put("inch", 39.37008);
         put("foot", 3.28084);
@@ -40,7 +40,7 @@ public class LengthUnit extends Unit {
     /**
      * Map of conversion factors FROM inch TO all available length base units
      */
-    public static HashMap<String, Double> inchTo = new HashMap<>() {{
+    public static final HashMap<String, Double> inchTo = new HashMap<>() {{
             put("meter", 0.0254);
             put("inch", 1.0);
             put("foot", 0.08333333);
@@ -49,7 +49,7 @@ public class LengthUnit extends Unit {
     /**
      * Map of conversion factors FROM foot TO all available length base units
      */
-    public static HashMap<String, Double> footTo = new HashMap<>() {{
+    public static final HashMap<String, Double> footTo = new HashMap<>() {{
         put("meter", 0.3048);
         put("inch", 12.0);
         put("foot", 1.0);
@@ -58,7 +58,7 @@ public class LengthUnit extends Unit {
     /**
      * Map of conversion factors FROM mile TO all available length base units
      */
-    public static HashMap<String, Double> mileTo = new HashMap<>() {{
+    public static final HashMap<String, Double> mileTo = new HashMap<>() {{
         put("meter", 1609.344);
         put("inch", 63360.0);
         put("foot", 5280.0);
@@ -69,7 +69,7 @@ public class LengthUnit extends Unit {
      * with string of the length base unit you're converting TO as keys for the conversion factor.
      * Functions as a 2D map.
      */
-    public static HashMap<String, Map<String, Double>> conversion = new HashMap<>() {{
+    public static final HashMap<String, Map<String, Double>> conversion = new HashMap<>() {{
         put("meter", meterTo);
         put("inch", inchTo);
         put("foot", footTo);

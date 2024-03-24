@@ -84,9 +84,9 @@ public abstract class Unit {
     /**
      * Abstract method for implementation in subclasses; getting the appropriate conversion factor
      * for the units used.
-     * @param fromUnitName
-     * @param toUnitName
-     * @return
+     * @param fromUnitName String of base unit converting FROM
+     * @param toUnitName String of base unit convertin gTO
+     * @return conversion factor; implemented in subclass
      */
     abstract public double getFactor(String fromUnitName, String toUnitName);
 
@@ -144,14 +144,8 @@ public abstract class Unit {
         unitName = unitName.toLowerCase(); //just in case there's funky capitalization
         //see if it exists in all the names and abbreviations
         //if it doesn't exist, say it's not valid
-        if (!unitEntryMap.containsKey(unitName)) {
-            return false;
-        }
-
         //if it exists in hash, its valid
-        else {
-            return true;
-        }
+        return unitEntryMap.containsKey(unitName);
     }
 
     /**
@@ -176,23 +170,24 @@ public abstract class Unit {
                     baseUnit = baseUnit.substring(index);
                 }
             }
-            if (baseUnit.equals("meter") || baseUnit.equals("inch") || baseUnit.equals("foot") || baseUnit.equals("mile")) {
-                if (baseUnit.equals("meter") && prefix != null) {
-                    return new LengthUnit(baseUnit, prefix);
+            switch (baseUnit) {
+                case "meter", "inch", "foot", "mile" -> {
+                    if (baseUnit.equals("meter") && prefix != null) {
+                        return new LengthUnit(baseUnit, prefix);
+                    } else return new LengthUnit(baseUnit);
                 }
-                else return new LengthUnit(baseUnit);
+                case "gram", "pound", "ton" -> {
+                    if (baseUnit.equals("gram") && prefix != null) {
+                        return new WeightUnit(baseUnit, prefix);
+                    } else return new WeightUnit(baseUnit);
+                }
+                case "liter", "gallon" -> {
+                    if (baseUnit.equals("liter") && prefix != null) {
+                        return new VolumeUnit(baseUnit, prefix);
+                    } else return new VolumeUnit(baseUnit);
+                }
+                default -> throw new InvalidAttributeValueException("Object not constructed");
             }
-            else if (baseUnit.equals("gram") || baseUnit.equals("pound") || baseUnit.equals("ton")) {
-                if (baseUnit.equals("gram") && prefix != null) {
-                    return new WeightUnit(baseUnit, prefix);
-                } else return new WeightUnit(baseUnit);
-            }
-            else if (baseUnit.equals("liter") || baseUnit.equals("gallon")) {
-                if (baseUnit.equals("liter") && prefix != null) {
-                    return new VolumeUnit(baseUnit, prefix);
-                } else return new VolumeUnit(baseUnit);
-            }
-            else throw new InvalidAttributeValueException("Object not constructed");
         }
      else throw new InvalidAttributeValueException("Object not constructed");
     }
@@ -217,15 +212,6 @@ public abstract class Unit {
     }
 
     /**
-     * Getter method for private String object unitAbbrev.
-     * @return String containing the unit name abbreviation (i.e. g, ft, cm)
-     */
-    public String getUnitAbbrev()
-    {
-        return unitAbbrev;
-    }
-
-    /**
      * Sets the unit quantity to the double passed in.
      * @param quantity Double containing the amount or quantity of the unit.
      */
@@ -238,7 +224,7 @@ public abstract class Unit {
             quantity = Double.parseDouble(dfSci.format(quant));
         }
         else{
-            DecimalFormat df = new DecimalFormat("#.######");;
+            DecimalFormat df = new DecimalFormat("#.######");
             quantity = Double.parseDouble(df.format(quant));
         }
         this.quantity = quantity;
@@ -254,7 +240,6 @@ public abstract class Unit {
     }
     /**
      * Getter method for prefix options for units. If no prefix, is null.
-     * @return String containing the value of the stored unit prefix.
      */
     protected void setPrefix(String prefix)
     {

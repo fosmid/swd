@@ -13,7 +13,7 @@ public class VolumeUnit extends Unit{
     /**
      * One argument constructor. Calls superclass constructor; of subclass for conversion
      * validation.
-     * @param unitName
+     * @param unitName String with unit name validated in factory constructor method
      */
     VolumeUnit(String unitName){
         super(unitName);
@@ -66,6 +66,6 @@ public class VolumeUnit extends Unit{
     @Override
     public double getFactor(String fromUnitName, String toUnitName){
         return conversion.get(fromUnitName).get(toUnitName);
-    };
+    }
 
 }

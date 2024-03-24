@@ -17,11 +17,6 @@ public abstract class Unit {
      */
     private String unitName;
     /**
-     * Unit abbreviation based on the name, i.e. g, ft, l. Can only be set to those contained in private static final
-     * objects metricLenAbbrev, metricWeightAbbrev, metricVolAbbrev, impLenAbbrev, impWeightAbbrev, and impVolAbbrev.
-     */
-    private String unitAbbrev;
-    /**
      * Quantity of the unit. Allows decimals due to double type. Set to 1 to avoid errors in conversion.
      */
     private double quantity = 1;
@@ -128,7 +123,6 @@ public abstract class Unit {
         if (isValidUnit(userUnit)) {
             unitName = userUnit;
             setPrefix(prefix);
-            unitAbbrev = unitAbbrevMap.get(prefix+unitName);
         }
     }
 
@@ -143,14 +137,8 @@ public abstract class Unit {
         unitName = unitName.toLowerCase(); //just in case there's funky capitalization
         //see if it exists in all the names and abbreviations
         //if it doesn't exist, say it's not valid
-        if (!unitEntryMap.containsKey(unitName)) {
-            return false;
-        }
-
         //if it exists in hash, its valid
-        else {
-            return true;
-        }
+        return unitEntryMap.containsKey(unitName);
     }
 
     /**

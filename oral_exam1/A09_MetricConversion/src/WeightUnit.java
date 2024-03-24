@@ -5,7 +5,6 @@
  *
  * @author KJ Foster-Middleton
  */
-import java.lang.reflect.Array;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -33,7 +32,7 @@ public class WeightUnit extends Unit{
     /**
      *Map of conversion factors FROM pound TO all available weight/mass base units
      */
-    private static Map<String, Double> poundTo = new HashMap<>(){{
+    private static final Map<String, Double> poundTo = new HashMap<>(){{
         put("pound", 1.0);
         put("gram", 453.5924);
         put("ton", 0.0005);
@@ -41,7 +40,7 @@ public class WeightUnit extends Unit{
     /**
      * Map of conversion factors FROM ton TO all available weight/mass base units
      */
-    private static Map<String, Double> tonTo = new HashMap<>(){{
+    private static final Map<String, Double> tonTo = new HashMap<>(){{
         put("pound",2000.0);
         put("gram", 907184.7);
         put("ton", 1.0);}
@@ -49,7 +48,7 @@ public class WeightUnit extends Unit{
     /**
      * Map of conversion factors FROM gram TO all available weight/mass base units
      */
-    private static Map<String, Double> gramTo = new HashMap<>(){{
+    private static final Map<String, Double> gramTo = new HashMap<>(){{
         put("pound", 0.002204623);
         put("gram", 1.0);
         put("ton", 0.0000011023);
@@ -59,7 +58,7 @@ public class WeightUnit extends Unit{
      * with string of the weight base unit you're converting TO as keys for the conversion factor.
      * Functions as a 2D map.
      */
-    private static Map<String, Map<String, Double>> conversion = new HashMap<>(){{
+    private static final Map<String, Map<String, Double>> conversion = new HashMap<>(){{
         put("gram", gramTo);
         put("pound", poundTo);
         put("ton", tonTo);
@@ -76,6 +75,6 @@ public class WeightUnit extends Unit{
     @Override
     public double getFactor(String fromUnitName, String toUnitName){
         return conversion.get(fromUnitName).get(toUnitName);
-    };
+    }
 
 }
