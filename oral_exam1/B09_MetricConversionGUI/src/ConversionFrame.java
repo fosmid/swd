@@ -97,7 +97,9 @@ public class ConversionFrame extends JFrame{
         });
         fromUnitComboBox.addItemListener(new ItemListener() {
             /**
-             * TODO FILL OUT
+             * Item listener looking for a change in the fromUnit combobox selection.
+             * If the selection changes, then resets the toUnit quantity field (quantField2)
+             * and updates the toUnit combobox model to the appropriate unit list.
              * @param e the event to be processed
              */
             @Override
@@ -118,7 +120,7 @@ public class ConversionFrame extends JFrame{
         //if switch button is pressed
         swapButton.addActionListener(new ActionListener() {
             /**
-             * Listener for button click; if the button is clicked and both unitcomboBoxes
+             * Listener for button click; if the button is clicked and both unit comboBoxes
              * have a selection, then swap the selections.
              * @param e the event to be processed
              */
@@ -246,8 +248,7 @@ public class ConversionFrame extends JFrame{
                     throws BadLocationException {
                 String text = fb.getDocument().getText(0, fb.getDocument().getLength());
                 text += str;
-                if ((fb.getDocument().getLength() + str.length() - length) <= maxLength
-                        && text.matches(regex)) {
+                if ((fb.getDocument().getLength() + str.length() - length) <= maxLength && text.matches(regex)) {
                     super.replace(fb, offset, length, str, attributes);
                 }
             }
