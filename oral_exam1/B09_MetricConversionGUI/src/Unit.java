@@ -227,7 +227,6 @@ public abstract class Unit {
     }
     /**
      * Getter method for prefix options for units. If no prefix, is null.
-     * @return String containing the value of the stored unit prefix.
      */
     protected void setPrefix(String prefix)
     {
