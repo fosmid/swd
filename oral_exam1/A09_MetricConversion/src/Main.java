@@ -7,6 +7,7 @@
 import javax.management.InvalidAttributeValueException;
 import java.util.Objects;
 import java.util.Scanner;
+import java.lang.Double;
 
 public class Main {
     public static void main(String[] args) throws InvalidAttributeValueException {
@@ -14,10 +15,23 @@ public class Main {
         boolean valid;
         String userToUnit;
         String userFromUnit;
+        String userQuantity;
+        double userFromQuant;
 
         //read in the quantity for conversion
-        System.out.println("Enter quantity to convert:");
-        double userFromQuant = s.nextDouble();
+        while (true) {
+            System.out.println("Enter quantity to convert:");
+            userQuantity = s.next();
+            try{
+                userFromQuant = Double.parseDouble(userQuantity);
+                break;
+            }
+            catch(NumberFormatException e){
+                System.out.println("Not a valid quantity. Please enter a number:");
+                userQuantity = s.next();
+
+            }
+        }
 
         //make sure it's a valid unit; if not, keep asking for input until it is
         while (true) {

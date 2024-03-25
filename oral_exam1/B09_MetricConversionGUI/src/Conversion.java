@@ -55,11 +55,13 @@ public class Conversion {
                 result = result * baseToPrefix.get(toUnit.getPrefix());
             }
             if (result.toString().indexOf('E') != -1){
-                DecimalFormat dfSci = new DecimalFormat("0.######E0#");
+                DecimalFormat dfSci = new DecimalFormat("0.####E0#");
+                dfSci.setMaximumFractionDigits(4);
                 result = Double.parseDouble(dfSci.format(result));
             }
             else{
-                DecimalFormat df = new DecimalFormat("#.######");
+                DecimalFormat df = new DecimalFormat("#.####");
+                df.setMaximumFractionDigits(4);
                 result = Double.parseDouble(df.format(result));
             }
 

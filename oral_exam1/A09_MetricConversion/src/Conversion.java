@@ -55,11 +55,11 @@ public class Conversion {
                 result = result * baseToPrefix.get(toUnit.getPrefix());
             }
             if (result.toString().indexOf('E') != -1){
-                DecimalFormat dfSci = new DecimalFormat("0.######E0#");
+                DecimalFormat dfSci = new DecimalFormat("0.###E0#");
                 result = Double.parseDouble(dfSci.format(result));
             }
             else{
-                DecimalFormat df = new DecimalFormat("#.######");;
+                DecimalFormat df = new DecimalFormat("#0.####");
                 result = Double.parseDouble(df.format(result));
             }
             return result;
@@ -69,12 +69,5 @@ public class Conversion {
             return -1;
         }
     }
-
-
-
-
-
-
-
 
 }

@@ -85,7 +85,7 @@ public abstract class Unit {
      * Abstract method for implementation in subclasses; getting the appropriate conversion factor
      * for the units used.
      * @param fromUnitName String of base unit converting FROM
-     * @param toUnitName String of base unit convertin gTO
+     * @param toUnitName String of base unit converting TO
      * @return conversion factor; implemented in subclass
      */
     abstract public double getFactor(String fromUnitName, String toUnitName);
@@ -109,7 +109,7 @@ public abstract class Unit {
      * @param userUnit String containing user-input unit name
      * @param quant Double of user-input unit quantity.
      */
-    public Unit(String userUnit, double quant) {
+    public Unit(String userUnit, double quant){
         if (isValidUnit(userUnit)) {
             unitName = userUnit;
             //pass to setter because it contains validation/manages doubles
@@ -150,7 +150,7 @@ public abstract class Unit {
 
     /**
      * Factory method for instantiating the correct Unit subclass based on the user-provided unit name.
-     * Validates and normalizes/standardizes the unit name through a hashmap. Also xtracts and
+     * Validates and normalizes/standardizes the unit name through a hashmap. Also extracts and
      * stores the prefix from the user-provided name. Based on the standardized unit name and prefix,
      * instantiates an object of appropriate Unit subclass and returns that object.
      *
@@ -217,17 +217,18 @@ public abstract class Unit {
      */
     public void setQuantity(double quantity)
     {
-        Double quant = quantity;
-        //round quantity to 9 digits of precision
-        if (quant.toString().indexOf('E') != -1){
-            DecimalFormat dfSci = new DecimalFormat("0.######E0#");
-            quantity = Double.parseDouble(dfSci.format(quant));
-        }
-        else{
-            DecimalFormat df = new DecimalFormat("#.######");
-            quantity = Double.parseDouble(df.format(quant));
-        }
-        this.quantity = quantity;
+            Double quant = quantity;
+            //round quantity to 9 digits of precision
+            if (quant.toString().indexOf('E') != -1){
+                DecimalFormat dfSci = new DecimalFormat("0.#####E0#");
+                dfSci.setMaximumFractionDigits(6);
+                this.quantity = Double.parseDouble(dfSci.format(quant));
+            }
+            else{
+                DecimalFormat df = new DecimalFormat("#.######");
+                df.setMaximumFractionDigits(6);
+                this.quantity = Double.parseDouble(df.format(quant));
+            }
     }
 
     /**

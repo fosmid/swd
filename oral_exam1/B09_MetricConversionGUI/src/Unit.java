@@ -4,6 +4,7 @@
  */
 
 import javax.management.InvalidAttributeValueException;
+import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -178,7 +179,17 @@ public abstract class Unit {
      */
     public void setQuantity(double quantity)
     {
-        //round quantity to 9 digits of precision
+        Double quant = quantity;
+        if (quant.toString().indexOf('E') != -1){
+            DecimalFormat dfSci = new DecimalFormat("0.####E0#");
+            dfSci.setMaximumFractionDigits(4);
+            quantity = Double.parseDouble(dfSci.format(quant));
+        }
+        else{
+            DecimalFormat df = new DecimalFormat("#.####");
+            df.setMaximumFractionDigits(4);
+            quantity = Double.parseDouble(df.format(quant));
+        }
         this.quantity = quantity;
     }
 
