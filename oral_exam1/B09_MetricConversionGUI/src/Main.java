@@ -1,10 +1,9 @@
+import javax.swing.*;
 /**
  * Main program for implementing ConversionFrame class, which creates a UI for unit conversion.
  *
  * @author KJ Foster-Middleton
  */
-import javax.swing.*;
-
 public class Main {
     public static void main(String[] args) {
 

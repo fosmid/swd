@@ -1,3 +1,11 @@
+import java.awt.*;
+import java.awt.event.*;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Objects;
+import javax.management.InvalidAttributeValueException;
+import javax.swing.*;
+import javax.swing.text.*;
 /**
  * Primary class for populating the unit conversion JFrame implemented in Main.
  * Creates a document filtered JTextField and a combobox for the unit to convert FROM,
@@ -7,16 +15,6 @@
  *
  * @author KJ Foster-Middleton
  */
-
-import java.awt.*;
-import java.awt.event.*;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Objects;
-import javax.management.InvalidAttributeValueException;
-import javax.swing.*;
-import javax.swing.text.*;
-
 public class ConversionFrame extends JFrame{
     /**
      * Layout object of the JFrame

@@ -1,3 +1,6 @@
+
+import java.util.HashMap;
+import java.util.Map;
 /**
  * WeightUnit class, a subclass of Unit, represents all allowed units that measure weight or mass.
  * It overrides the abstract method getFactor defined in Unit for providing a base (prefixless)
@@ -5,9 +8,6 @@
  *
  * @author KJ Foster-Middleton
  */
-import java.util.HashMap;
-import java.util.Map;
-
 public class WeightUnit extends Unit{
     //CONSTRUCTORS - no constructors with quant because quantity is set after unit creation.
     /**

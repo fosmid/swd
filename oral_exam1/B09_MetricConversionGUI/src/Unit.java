@@ -1,15 +1,13 @@
-/**
- * Unit is the main object class: it constructs appropriate subclass objects, validates possible user input for units
- * @author KJ Foster-Middleton
- */
 
 import javax.management.InvalidAttributeValueException;
 import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-
-
+/**
+ * Unit is the main object class: it constructs appropriate subclass objects, validates possible user input for units
+ * @author KJ Foster-Middleton
+ */
 public abstract class Unit {
     //OBJECT DESCRIPTION MEMBER VARS
     /**

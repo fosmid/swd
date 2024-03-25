@@ -1,12 +1,11 @@
+import java.text.DecimalFormat;
+import java.util.HashMap;
 /**
  * Conversion class with only static methods for interconverting Unit subclasses between each other.
  * Contains two static hashmaps mapping the prefix name to the quantity (relative to 1), and one static
  * method convert for calculating the actual inter-Unit conversion.
  * @author KJ Foster-Middleton
  */
-import java.text.DecimalFormat;
-import java.util.HashMap;
-
 public class Conversion {
     private Conversion(){}
 
