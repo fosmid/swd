@@ -11,9 +11,9 @@ import java.util.Map;
 public class VolumeUnit extends Unit{
     //CONSTRUCTORS
     /**
-     * One argument constructor. Calls superclass constructor; of subclass for conversion
-     * validation.
-     * @param unitName
+     * One argument constructor. Calls superclass constructor, but is of subclass type
+     * for unit validation.
+     * @param unitName String with validated unit name
      */
     VolumeUnit(String unitName){
         super(unitName);

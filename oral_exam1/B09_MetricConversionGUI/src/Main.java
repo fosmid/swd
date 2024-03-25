@@ -1,6 +1,6 @@
 import javax.swing.*;
 /**
- * Main program for implementing ConversionFrame class, which creates a UI for unit conversion.
+ * Main driver class for implementing ConversionFrame class, which creates a UI for unit conversion.
  *
  * @author KJ Foster-Middleton
  */

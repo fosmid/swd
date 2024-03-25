@@ -7,8 +7,6 @@ import java.util.HashMap;
  * @author KJ Foster-Middleton
  */
 public class Conversion {
-    private Conversion(){}
-
     /**
      * Hashmap stories the multiplying factor for prefix conversion to base unit, for use in
      * unit conversion to base unit. Relative to 1 base unit, i.e. 1 milli-unit is 0.0001 base unit.
