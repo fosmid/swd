@@ -139,8 +139,9 @@ public abstract class Unit {
      * Validates and normalizes/standardizes the unit name through a hashmap. Also extracts and
      * stores the prefix from the user-provided name. Based on the standardized unit name and prefix,
      * instantiates an object of appropriate Unit subclass and returns that object.
-     *
+     * @param unitName String containing the full user-defined unit name, including any prefix
      * @return Unit object of a subclass type.
+     * @throws InvalidAttributeValueException if a Unit cannot be created due to invalid unitName
      */
     public static Unit createUnit(String unitName) throws InvalidAttributeValueException {
         String prefix = null;
@@ -227,6 +228,7 @@ public abstract class Unit {
     }
     /**
      * Getter method for prefix options for units. If no prefix, is null.
+     * @param prefix String containing valid prefix that modifies the base unit
      */
     protected void setPrefix(String prefix)
     {

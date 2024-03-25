@@ -1,14 +1,13 @@
-/**
- * Main driver class that implements and acquires user input for Unit class and subclasses and
- *
- * @author KJ Foster-Middletom
- */
-
 import javax.management.InvalidAttributeValueException;
 import java.util.Objects;
 import java.util.Scanner;
 import java.lang.Double;
 
+/**
+ * Main driver class that implements and acquires user input for Unit class and subclasses and
+ *
+ * @author KJ Foster-Middletom
+ */
 public class Main {
     public static void main(String[] args) throws InvalidAttributeValueException {
         Scanner s = new Scanner(System.in);

@@ -1,3 +1,6 @@
+
+import java.util.HashMap;
+import java.util.Map;
 /**
  * LengthUnit class, a subclass of Unit, represents all allowed units that measure length or distance.
  * It overrides the abstract method getFactor defined in Unit for providing a base (prefixless)
@@ -5,9 +8,6 @@
  *
  * @author KJ Foster-Middleton
  */
-import java.util.HashMap;
-import java.util.Map;
-
 public class LengthUnit extends Unit {
     /**
      * Single argument constructor.
