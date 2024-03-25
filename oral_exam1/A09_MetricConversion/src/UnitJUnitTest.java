@@ -53,14 +53,6 @@ public class UnitJUnitTest {
         unit.setQuantity(quantity);
         assertEquals(unit.getQuantity(), actual);
     }
-    /*/test setQuantity
-    @ParameterizedTest(name="run #{index} with [{arguments}]")
-    @CsvSource({"jdfkj"})
-    void setInvalidQuantity(String invalidQuantity) throws InvalidAttributeValueException {
-        Unit unit = Unit.createUnit("meter");
-        unit.setQuantity(invalidQuantity);
-        Assertions.assertThrows(InvalidAttributeValueException.class, () -> Unit.createUnit(unitName));
-    }*/
 
     //CONVERSION TESTING
     @ParameterizedTest(name="run #{index} with [{arguments}]")
