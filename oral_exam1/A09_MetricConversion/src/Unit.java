@@ -102,20 +102,6 @@ public abstract class Unit {
         unitName = userUnit;
     }
 
-    /**
-     * Two parameter constructor; if userUnit is valid, sets the
-     * unit name and sets quantity.
-     *
-     * @param userUnit String containing user-input unit name
-     * @param quant Double of user-input unit quantity.
-     */
-    public Unit(String userUnit, double quant){
-        if (isValidUnit(userUnit)) {
-            unitName = userUnit;
-            //pass to setter because it contains validation/manages doubles
-            setQuantity(quant);
-        }
-    }
 
     /**
      * Two parameter constructor; if userUnit is valid, sets the
