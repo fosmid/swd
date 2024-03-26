@@ -21,13 +21,14 @@ public class Main {
         while (true) {
             System.out.println("Enter quantity to convert:");
             userQuantity = s.next();
+
             try{
                 userFromQuant = Double.parseDouble(userQuantity);
                 break;
             }
             catch(NumberFormatException e){
-                System.out.println("Not a valid quantity. Please enter a number:");
-                userQuantity = s.next();
+                System.out.println("Not a valid quantity.");
+                continue;
 
             }
         }
