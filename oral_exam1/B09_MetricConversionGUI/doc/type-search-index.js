@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"<Unnamed>","l":"Conversion"},{"p":"<Unnamed>","l":"ConversionFrame"},{"p":"<Unnamed>","l":"LengthUnit"},{"p":"<Unnamed>","l":"Main"},{"p":"<Unnamed>","l":"Unit"},{"p":"<Unnamed>","l":"VolumeUnit"},{"p":"<Unnamed>","l":"WeightUnit"}];updateSearchResults();
