@@ -27,29 +27,6 @@ public abstract class Unit {
      * List stores valid prefixes. May be appended.
      */
     public static List<String> validPrefix = Arrays.asList("milli", "centi", "kilo");
-    /**
-     * Hashmap containing all valid entry for units as keys, returning value of the units stores as names.
-     */
-    public static HashMap<String, String> unitEntryMap = new HashMap<>() {{
-        put("inch", "inch");put("in", "inch");put("inches", "inch");
-        put("feet", "foot");put("ft", "foot");put("foot", "foot");
-        put("mile", "mile");put("miles", "mile");put("mi", "mile");
-        put("m", "meter");put("meters", "meter");put("meter", "meter");
-        put("km", "kilometer");put("kilometers", "kilometer");put("kilometer", "kilometer");
-        put("cm", "centimeter");put("centimeters", "centimeter");put("centimeter", "centimeter");
-        put("mm", "millimeter");put("millimeters", "millimeter");put("millimeter", "millimeter");
-        put("lb", "pound");put("pounds", "pound");put("pound", "pound");
-        put("milligrams", "milligram");put("milligram", "milligram");put("mg", "milligram");
-        put("centigrams", "centigram");put("centigram", "centigram");put("cg", "centigram");
-        put("gram", "gram");put("grams", "gram");put("g", "gram");
-        put("gal", "gallon");put("gallons", "gallon");put("gallon", "gallon");
-        put("kilogram", "kilogram");put("kg", "kilogram");put("kilograms", "kilogram");
-        put("ton", "ton");put("tonne", "ton");put("t", "ton");
-        put("liter", "liter");put("liters", "liter");put("l", "liter");
-        put("milliliter", "milliliter");put("ml", "milliliter");put("milliliters", "milliliter");
-        put("centiliters", "centiliter");put("cl", "centiliter");put("centiliter", "centiliter");
-        put("kiloliter", "kiloliter");put("kiloliters", "kiloliter");put("kl", "kiloliter");
-    }};
 
     /**
      * Abstract method for implementation in subclasses; getting the appropriate conversion factor
@@ -80,11 +57,9 @@ public abstract class Unit {
      * @param quant Double of user-input unit quantity.
      */
     public Unit(String userUnit, double quant) {
-        if (isValidUnit(userUnit)) {
             unitName = userUnit;
             //pass to setter because it contains validation/manages doubles
             setQuantity(quant);
-        }
     }
 
     /**
@@ -96,25 +71,8 @@ public abstract class Unit {
      * @param prefix String of user-input prefix
      */
     public Unit(String userUnit, String prefix) {
-        if (isValidUnit(userUnit)) {
-            unitName = userUnit;
-            setPrefix(prefix);
-        }
-    }
-
-    /**
-     * Validates that the unit provided by user entry is a valid unit; unit is converted to lowercase,
-     * and must be contained within the unit entry hashmap, which contains all valid entries as keys.
-     *
-     * @param unitName A string containing the user-provided unit name.
-     * @return whether unit is valid and contained in the unitEntryMap.
-     */
-    public static boolean isValidUnit(String unitName) {
-        unitName = unitName.toLowerCase(); //just in case there's funky capitalization
-        //see if it exists in all the names and abbreviations
-        //if it doesn't exist, say it's not valid
-        //if it exists in hash, its valid
-        return unitEntryMap.containsKey(unitName);
+        unitName = userUnit;
+        setPrefix(prefix);
     }
 
     /**
@@ -128,18 +86,18 @@ public abstract class Unit {
      */
     public static Unit createUnit(String unitName) throws InvalidAttributeValueException {
         String prefix = null;
-        //check if the unit is valid and contained in hashmap
-        if (isValidUnit(unitName)) {
-            String baseUnit = unitEntryMap.get(unitName);
-            //if in the hashmap, see if it contains a prefix from the acceptable prefix hash
-            for (String key : validPrefix) {
-                //if it does, store the prefix and store the string after the base unit
-                if (baseUnit.contains(key)) {
-                    prefix = key;
-                    int index = key.length();
-                    baseUnit = baseUnit.substring(index);
-                }
+        String baseUnit = unitName;
+        //must be valid in this implementation;
+        // String baseUnit = unitEntryMap.get(unitName);
+        //if in the hashmap, see if it contains a prefix from the acceptable prefix hash
+        for (String key : validPrefix) {
+            //if it does, store the prefix and store the string after the base unit
+            if (baseUnit.contains(key)) {
+                prefix = key;
+                int index = key.length();
+                baseUnit = baseUnit.substring(index);
             }
+        }
             switch (baseUnit) {
                 case "meter", "inch", "foot", "mile" -> {
                     if (baseUnit.equals("meter") && prefix != null) {
@@ -158,8 +116,6 @@ public abstract class Unit {
                 }
                 default -> throw new InvalidAttributeValueException("Object not constructed");
             }
-        }
-     else throw new InvalidAttributeValueException("Object not constructed");
     }
 
 

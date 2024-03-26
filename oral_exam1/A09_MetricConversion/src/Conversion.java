@@ -53,6 +53,7 @@ public class Conversion {
             if (toUnit.getPrefix() != null){
                 result = result * baseToPrefix.get(toUnit.getPrefix());
             }
+            //round number
             if (result.toString().indexOf('E') != -1){
                 DecimalFormat dfSci = new DecimalFormat("0.###E0#");
                 result = Double.parseDouble(dfSci.format(result));
