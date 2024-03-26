@@ -62,9 +62,11 @@ public class Main {
                     throw new InvalidTypeException();
                 }
             }
+            //if they're not of the same type
             catch(InvalidTypeException e){
                 System.out.println("Incompatible types. Must be of " + fromUnit.getClass() + ". Please enter unit to convert TO:");
             }
+            //if the unit is invalid
             catch(InvalidAttributeValueException e){
                 System.out.println("Not a valid unit. Please enter valid unit of " + fromUnit.getClass());
             }
