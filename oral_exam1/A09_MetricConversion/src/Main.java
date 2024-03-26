@@ -63,10 +63,10 @@ public class Main {
                 }
             }
             catch(InvalidTypeException e){
-                System.out.println("Incompatible types. Must be a " + fromUnit.getClass() + ". Please enter unit to convert TO:");
+                System.out.println("Incompatible types. Must be of " + fromUnit.getClass() + ". Please enter unit to convert TO:");
             }
             catch(InvalidAttributeValueException e){
-                System.out.println("Not a valid unit. Please enter valid unit of type " + fromUnit.getClass());
+                System.out.println("Not a valid unit. Please enter valid unit of " + fromUnit.getClass());
             }
         }
         //user factory method to create object of appropriate Unit subclass
