@@ -1,3 +1,5 @@
+import com.sun.jdi.InvalidTypeException;
+
 import javax.management.InvalidAttributeValueException;
 import java.util.Objects;
 import java.util.Scanner;
@@ -44,21 +46,30 @@ public class Main {
                 System.out.println("Not a valid unit. Please enter valid unit.");
             }
         }
-
+        Unit fromUnit = Unit.createUnit(userFromUnit);
+        Unit toUnit;
         //get unit to convert to and make sure it's valid. if not valid, keep asking for input until it is.
         while (true) {
             System.out.println("Unit to convert TO:");
             userToUnit = s.next();
 
-            if (Unit.isValidUnit(userToUnit)) {
-                break;
-            } else {
-                System.out.println("Not a valid unit. Please enter valid unit.");
+            try{
+                toUnit = Unit.createUnit(userToUnit);
+                if (fromUnit.getClass() == toUnit.getClass()){
+                    break;
+                }
+                else{
+                    throw new InvalidTypeException();
+                }
+            }
+            catch(InvalidTypeException e){
+                System.out.println("Incompatible types. Must be a " + fromUnit.getClass() + ". Please enter unit to convert TO:");
+            }
+            catch(InvalidAttributeValueException e){
+                System.out.println("Not a valid unit. Please enter valid unit of type " + fromUnit.getClass());
             }
         }
         //user factory method to create object of appropriate Unit subclass
-        Unit toUnit = Unit.createUnit(userToUnit);
-        Unit fromUnit = Unit.createUnit(userFromUnit);
 
         //Set the first unit to quantity from user
         fromUnit.setQuantity(userFromQuant);
