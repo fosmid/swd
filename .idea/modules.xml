@@ -2,8 +2,11 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/oral_exam2/A02_QuizGUI/A02_QuizGUI.iml" filepath="$PROJECT_DIR$/oral_exam2/A02_QuizGUI/A02_QuizGUI.iml" />
+      <module fileurl="file://$PROJECT_DIR$/oral_exam2/A06_MorseCode/A06_MorseCode.iml" filepath="$PROJECT_DIR$/oral_exam2/A06_MorseCode/A06_MorseCode.iml" />
       <module fileurl="file://$PROJECT_DIR$/oral_exam1/A09_MetricConversion/A09_MetricConversion.iml" filepath="$PROJECT_DIR$/oral_exam1/A09_MetricConversion/A09_MetricConversion.iml" />
       <module fileurl="file://$PROJECT_DIR$/textbook_examples/ch29/AddressBook/AddressBook.iml" filepath="$PROJECT_DIR$/textbook_examples/ch29/AddressBook/AddressBook.iml" />
+      <module fileurl="file://$PROJECT_DIR$/oral_exam2/B04_AnimalZoo/B04_AnimalZoo.iml" filepath="$PROJECT_DIR$/oral_exam2/B04_AnimalZoo/B04_AnimalZoo.iml" />
       <module fileurl="file://$PROJECT_DIR$/oral_exam1/B09_MetricConversionGUI/B09_MetricConversionGUI.iml" filepath="$PROJECT_DIR$/oral_exam1/B09_MetricConversionGUI/B09_MetricConversionGUI.iml" />
       <module fileurl="file://$PROJECT_DIR$/textbook_examples/ch22/BallAnimationTimer/BallAnimationTimer.iml" filepath="$PROJECT_DIR$/textbook_examples/ch22/BallAnimationTimer/BallAnimationTimer.iml" />
       <module fileurl="file://$PROJECT_DIR$/textbook_examples/ch22/BasicShapes/BasicShapes.iml" filepath="$PROJECT_DIR$/textbook_examples/ch22/BasicShapes/BasicShapes.iml" />
