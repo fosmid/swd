@@ -92,27 +92,22 @@ public class Client extends JFrame {
       englishToMorse_button.addActionListener(new ActionListener() {
          @Override
          public void actionPerformed(ActionEvent e) {
-            enterField = createDocumentFilterTF("",englishToMorse_DF);
+            enterField.setText("");
+            AbstractDocument document = (AbstractDocument) enterField.getDocument();
+            document.setDocumentFilter(englishToMorse_DF);
          }
       });
-      if (englishToMorse_button.isSelected()){
-         //enterField.setDocumentFilter;
-      }
       addComponent(englishToMorse_button,1,2,1,1);
 
       group.add(morseToEnglish_button);
       morseToEnglish_button.addActionListener(new ActionListener() {
          @Override
          public void actionPerformed(ActionEvent e) {
-            enterField = createDocumentFilterTF("",morseToEnglish_DF);
-
+            enterField.setText("");
+            AbstractDocument document = (AbstractDocument) enterField.getDocument();
+            document.setDocumentFilter(morseToEnglish_DF);
          }
       });
-      if (morseToEnglish_button.isSelected()){
-
-         AbstractDocument document = (AbstractDocument) enterField.getDocument();
-         document.setDocumentFilter(morseToEnglish_DF);
-      }
       addComponent(morseToEnglish_button,1,3,1,1);
 
 
