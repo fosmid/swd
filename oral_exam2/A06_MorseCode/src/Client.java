@@ -20,7 +20,7 @@ public class Client extends JFrame {
    private JTextArea displayArea; // for displaying messages
    private DatagramSocket socket; // socket to connect to server
    private GridBagLayout layout;
-   private final GridBagConstraints constraints; // layout's constraints
+   private final GridBagConstraints c; // layout's constraints
 
    int maxLength = 30;
    String ETM_regex = "[a-z\\d ]+";
@@ -31,16 +31,15 @@ public class Client extends JFrame {
    // set up GUI and DatagramSocket
    public Client()
    {
-      super("Client");
+      super("Morse-English Translator");
 
       layout = new GridBagLayout();
-
       setLayout(layout); // set frame layout
-      constraints = new GridBagConstraints(); // instantiate constraints
-      constraints.fill = GridBagConstraints.HORIZONTAL;
+      c = new GridBagConstraints(); // instantiate constraints
+      c.anchor = GridBagConstraints.FIRST_LINE_START;
+      c.fill = GridBagConstraints.HORIZONTAL;
 
-      constraints.weightx = 10;
-      constraints.weighty = 2;
+
 
       enterField = createDocumentFilterTF("type message here",englishToMorse_DF);
       englishToMorse_button.setSelected(true);
@@ -83,9 +82,28 @@ public class Client extends JFrame {
             } 
          } 
       );
-      addComponent(enterField, 0,1,3,1);
+      c.fill = GridBagConstraints.HORIZONTAL;
+      c.gridx = 0;
+      c.gridy = 0;
+      c.gridwidth = 3;
+      c.insets = new Insets(20,20,10,20);
+      enterField.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,16));
+      add(enterField, c);
+
       JTextArea text = new JTextArea("Convert from...");
-      addComponent(text, 1,1,1,1);
+      text.setEditable(false);
+      c.gridx = 0;
+      c.gridy = 1;
+      c.weightx = 0;
+      c.gridwidth = 1;
+      c.gridheight = 2;
+      c.insets = new Insets(0,20,0,0);
+      layout.setConstraints(text, c); // set constraints
+      text.setFont(new Font(Font.SANS_SERIF,Font.ITALIC,16));
+      add(text); // add component
+
+      //reset insets
+      c.insets = new Insets(0,0,0,0);
 
       ButtonGroup group = new ButtonGroup();
       group.add(englishToMorse_button);
@@ -97,7 +115,14 @@ public class Client extends JFrame {
             document.setDocumentFilter(englishToMorse_DF);
          }
       });
-      addComponent(englishToMorse_button,1,2,1,1);
+      c.gridx = 1;
+      c.gridy = 1;
+      c.weightx = 1;
+      c.gridwidth = 1;
+      c.gridheight = 2;
+      englishToMorse_button.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,16));
+      layout.setConstraints(englishToMorse_button, c); // set constraints
+      add(englishToMorse_button); // add component
 
       group.add(morseToEnglish_button);
       morseToEnglish_button.addActionListener(new ActionListener() {
@@ -108,14 +133,32 @@ public class Client extends JFrame {
             document.setDocumentFilter(morseToEnglish_DF);
          }
       });
-      addComponent(morseToEnglish_button,1,3,1,1);
+      c.gridx = 2;
+      c.gridy = 1;
+      c.weightx = 1;
+      c.gridwidth = 1;
+      c.gridheight = 2;
+      c.insets = new Insets(0,0,0,20);
+      morseToEnglish_button.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,16));
+      layout.setConstraints(morseToEnglish_button, c); // set constraints
+      add(morseToEnglish_button); // add component
 
 
       displayArea = new JTextArea();
-      //add(new JScrollPane(displayArea), BorderLayout.CENTER);
+      displayArea.setEditable(false);
+      displayArea.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,16));
+      JScrollPane scrollPane = new JScrollPane(displayArea);
+      c.fill = GridBagConstraints.BOTH;
+      addComponent(scrollPane, 2,1,3,3);
+      c.weighty = 0.8;   //request any extra vertical space
+      c.weightx = 1.0; //request any extra horizontal space
+      c.anchor = GridBagConstraints.PAGE_END; //bottom of space
+      c.insets = new Insets(40,20,20,20);  //top padding
+      c.gridx = 0;       //aligned with first column
+      c.gridwidth = 3;   //3 columns wide
+      c.gridy = 2;       //third row
+      add(scrollPane, c);
 
-      setSize(400, 300); // set window size
-      setVisible(true); // show window
 
       try // create DatagramSocket for sending and receiving packets
       {
@@ -200,11 +243,11 @@ public class Client extends JFrame {
    private void addComponent(Component component,
                              int row, int column, int width, int height)
    {
-      constraints.gridx = column;
-      constraints.gridy = row;
-      constraints.gridwidth = width;
-      constraints.gridheight = height;
-      layout.setConstraints(component, constraints); // set constraints
+      c.gridx = column;
+      c.gridy = row;
+      c.gridwidth = width;
+      c.gridheight = height;
+      layout.setConstraints(component, c); // set constraints
       add(component); // add component
    }
 

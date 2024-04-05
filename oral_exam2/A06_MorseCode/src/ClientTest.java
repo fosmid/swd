@@ -9,6 +9,8 @@ public class ClientTest
    {
       Client application = new Client(); // create client
       application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      application.setVisible(true);
+      application.setSize(500, 500);
       application.waitForPackets(); // run client application
    } 
 }  // end class ClientTest
