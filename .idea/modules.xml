@@ -82,6 +82,7 @@
       <module fileurl="file://$PROJECT_DIR$/textbook_examples/supplemental/Time2WithTesting/Time2WithTesting.iml" filepath="$PROJECT_DIR$/textbook_examples/supplemental/Time2WithTesting/Time2WithTesting.iml" />
       <module fileurl="file://$PROJECT_DIR$/textbook_examples/ch22/TimelineAnimation/TimelineAnimation.iml" filepath="$PROJECT_DIR$/textbook_examples/ch22/TimelineAnimation/TimelineAnimation.iml" />
       <module fileurl="file://$PROJECT_DIR$/textbook_examples/ch12/TipCalculator/TipCalculator.iml" filepath="$PROJECT_DIR$/textbook_examples/ch12/TipCalculator/TipCalculator.iml" />
+      <module fileurl="file://$PROJECT_DIR$/scratch/TipCalculatorEx/TipCalculatorEx.iml" filepath="$PROJECT_DIR$/scratch/TipCalculatorEx/TipCalculatorEx.iml" />
       <module fileurl="file://$PROJECT_DIR$/textbook_examples/ch22/TransitionAnimations/TransitionAnimations.iml" filepath="$PROJECT_DIR$/textbook_examples/ch22/TransitionAnimations/TransitionAnimations.iml" />
       <module fileurl="file://$PROJECT_DIR$/textbook_examples/ch22/VideoPlayer/VideoPlayer.iml" filepath="$PROJECT_DIR$/textbook_examples/ch22/VideoPlayer/VideoPlayer.iml" />
       <module fileurl="file://$PROJECT_DIR$/textbook_examples/ch12/Welcome/Welcome.iml" filepath="$PROJECT_DIR$/textbook_examples/ch12/Welcome/Welcome.iml" />

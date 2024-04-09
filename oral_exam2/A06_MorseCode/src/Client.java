@@ -149,7 +149,6 @@ public class Client extends JFrame {
       displayArea.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,16));
       JScrollPane scrollPane = new JScrollPane(displayArea);
       c.fill = GridBagConstraints.BOTH;
-      addComponent(scrollPane, 2,1,3,3);
       c.weighty = 0.8;   //request any extra vertical space
       c.weightx = 1.0; //request any extra horizontal space
       c.anchor = GridBagConstraints.PAGE_END; //bottom of space
