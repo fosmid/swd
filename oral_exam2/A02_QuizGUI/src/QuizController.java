@@ -3,31 +3,17 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-
-import javax.swing.text.html.ImageView;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import java.io.File;
 
 public class QuizController {
 
     @FXML
-    private Button continueButton;
-
-    @FXML
-    private ImageView earthImg;
+    public ImageView imgView;
 
     @FXML
     private ToggleGroup q1AnswerGroup;
-
-    @FXML
-    private Button q1NextButton;
-
-    @FXML
-    private Button q1prevButton;
-
-    @FXML
-    private Tab q1tab;
-
-    @FXML
-    private Button q2NextButton;
 
     @FXML
     private CheckBox q2ans1;
@@ -40,15 +26,6 @@ public class QuizController {
 
     @FXML
     private CheckBox q2ans4;
-
-    @FXML
-    private Button q2nextButton;
-
-    @FXML
-    private Button q2prevButton;
-
-    @FXML
-    private Tab q2tab;
 
     // Weekdays
     ObservableList<String> q3answers = FXCollections.observableArrayList("Hawaii", "tectonic", "magma", "Pacific");
@@ -68,35 +45,7 @@ public class QuizController {
     //private final ArrayList question3 = new String[]{"","Hawaii", "magma", "tectonic", ""};
 
     @FXML
-    private Button q3nextButton;
-
-    @FXML
-    private Button q3prevButton;
-
-    @FXML
-    private Tab q3tab;
-
-    @FXML
     private ToggleGroup q4AnswerGroup;
-
-    @FXML
-    private Button q4prevButton;
-
-    @FXML
-    private Tab q4tab;
-
-    @FXML
-    private TreeView<?> q5answerTree;
-
-
-    @FXML
-    private Button q5prevButton;
-
-    @FXML
-    private Tab q5tab;
-
-    @FXML
-    private Button returnButton;
 
     @FXML
     private Tab submitTab;
@@ -110,9 +59,8 @@ public class QuizController {
         switch(index){
             case 0:
                 //first question is single choice
-                if (q1AnswerGroup.getSelectedToggle().toString() != null){
-                    return true;
-                }
+                if (q1AnswerGroup.getSelectedToggle() != null){
+                    return true;}
                 else return false;
             case 1:
                 //second question is multiple choice
@@ -122,10 +70,15 @@ public class QuizController {
                 else return false;
             case 2:
                //third question is drop down menu
+                if (q3box1.getValue() != null && q3box2.getValue() != null &&
+                        q3box3.getValue() != null && q3box4.getValue() != null){
+                    return true;
+                }
+                else return false;
 
             case 3:
                 //fourth question is single choice
-                if (q4AnswerGroup.getSelectedToggle().toString() != null){
+                if (q4AnswerGroup.getSelectedToggle() != null){
                     return true;
                 }
                 else return false;
@@ -179,11 +132,16 @@ public class QuizController {
 
     // called by FXMLLoader to initialize the controller
     public void initialize() {
+        //initialize q3 comboboxes
         q3box1.setItems(q3answers);
         q3box2.setItems(q3answers);
         q3box3.setItems(q3answers);
         q3box4.setItems(q3answers);
 
+        //initialize q5 image
+        File file = new File("oral_exam2/A02_QuizGUI/src/earthlayers.png");
+        Image image = new Image(file.toURI().toString());
+        imgView.setImage(image);
 
     }
 }

@@ -102,9 +102,9 @@
                   <Button fx:id="continueButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#continuePressed" text="Continue&gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="Arrange the layers of the earth from outermost to innermost." textAlignment="JUSTIFY" wrapText="true" />
                   <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="0.8" />
-                  <ImageView fitHeight="195.0" fitWidth="267.0" layoutX="47.0" layoutY="87.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="imgView" fitHeight="195.0" fitWidth="267.0" layoutX="47.0" layoutY="87.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../../../../../../nfs/s-l011/local/vol01/f/fostermiddleton/IdeaProjects/fostermiddleton_sp24/oral_exam2/A02_QuizGUI/src/earthlayers.png" />
+                        <Image url="@earthlayers.png" />
                      </image>
                   </ImageView>
                   <TreeView fx:id="q5answerTree" layoutX="340.0" layoutY="87.0" prefHeight="200.0" prefWidth="135.0" showRoot="false" />
