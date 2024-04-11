@@ -1,4 +1,6 @@
+import javafx.beans.InvalidationListener;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -6,8 +8,21 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import java.io.File;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
 
 public class QuizController {
+    @FXML
+    private ListView q5answerList;
+    @FXML
+    private Button upButton;
+    @FXML
+    private Button downButton;
+
+    @FXML
+    private CheckBox promiseCheckBox;
 
     @FXML
     public ImageView imgView;
@@ -42,8 +57,6 @@ public class QuizController {
     @FXML
     private ComboBox<String> q3box4;
 
-    //private final ArrayList question3 = new String[]{"","Hawaii", "magma", "tectonic", ""};
-
     @FXML
     private ToggleGroup q4AnswerGroup;
 
@@ -52,6 +65,16 @@ public class QuizController {
 
     @FXML
     private TabPane tabPane;
+    @FXML
+    private Tab q1tab;
+    @FXML
+    private Tab q2tab;
+    @FXML
+    private Tab q3tab;
+    @FXML
+    private Tab q4tab;
+    @FXML
+    private Tab q5tab;
 
 
     @FXML
@@ -89,8 +112,7 @@ public class QuizController {
         }
     }
 
-    @FXML
-    private void submitTabViewable(){
+    private boolean allAnswered(){
         boolean allAnswered = true;
         for (int i=0; i<5; i++){
             if (!questionAnswered(i)){
@@ -98,12 +120,38 @@ public class QuizController {
             }
         }
         if (allAnswered == true){
+            return true;
+        }
+        else return false;
+    }
+    @FXML
+    private void submitTabViewable(){
+        boolean allAnswered = allAnswered();
+        if (allAnswered == true){
             submitTab.setDisable(false);
         }
     }
 
     @FXML
     void quizSubmit(ActionEvent event) {
+       if (!promiseCheckBox.isSelected()){
+           promiseCheckBox.requestFocus();
+           return;
+       }
+       if (!allAnswered()){
+           //produce warning? submit anyway?
+
+       }
+       else{
+           //int score = scoreQuiz();
+           q1tab.setDisable(true);
+           q2tab.setDisable(true);
+           q3tab.setDisable(true);
+           q4tab.setDisable(true);
+           q5tab.setDisable(true);
+           //or remove the tabs?
+           //TODO: add another pane
+       }
 
     }
 
@@ -126,8 +174,48 @@ public class QuizController {
     }
     @FXML
     public void continuePressed(ActionEvent event){
+        if (submitTab.isDisabled()){
+            //warning if not all answered, perhaps continue anyway?
+        }
+        else{
+            tabPane.getSelectionModel().select(5);
+        }
+    }
 
+    @FXML
+    public void upPressed(ActionEvent e){
+        if (q5answerList.getSelectionModel().getSelectedIndex() == -1){
+            q5answerList.requestFocus();
+        }
+        else{
+            int currentIndex = q5answerList.getSelectionModel().getSelectedIndex();
+            if (currentIndex == 0){ return;}
 
+            String currentItem = (String) q5answerList.getSelectionModel().getSelectedItem();
+            String swappedItem = (String) q5answerList.getItems().get(currentIndex-1);
+
+            q5answerList.getItems().set(currentIndex-1, currentItem);
+            q5answerList.getSelectionModel().select(currentItem);
+            q5answerList.getItems().set(currentIndex, swappedItem);
+        }
+    }
+
+    @FXML
+    public void downPressed(ActionEvent e){
+        if (q5answerList.getSelectionModel().getSelectedIndex() == -1){
+            q5answerList.requestFocus();
+        }
+        else{
+            int currentIndex = q5answerList.getSelectionModel().getSelectedIndex();
+            if (currentIndex == q5answerList.getItems().size()-1){ return;}
+
+            String currentItem = (String) q5answerList.getSelectionModel().getSelectedItem();
+            String swappedItem = (String) q5answerList.getItems().get(currentIndex+1);
+
+            q5answerList.getItems().set(currentIndex+1, currentItem);
+            q5answerList.getItems().set(currentIndex, swappedItem);
+            q5answerList.getSelectionModel().select(currentItem);
+        }
     }
 
     // called by FXMLLoader to initialize the controller
@@ -143,5 +231,12 @@ public class QuizController {
         Image image = new Image(file.toURI().toString());
         imgView.setImage(image);
 
-    }
+        ObservableList<String> q5Answers = FXCollections.observableArrayList();
+        q5Answers.add("Inner core");
+        q5Answers.add("Outer core");
+        q5Answers.add("Crust");
+        q5Answers.add("Mantle");
+        q5answerList.setItems(q5Answers);
+
+;    }
 }

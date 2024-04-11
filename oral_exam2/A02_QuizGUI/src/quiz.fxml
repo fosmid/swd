@@ -4,13 +4,15 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.effect.Reflection?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -23,7 +25,7 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="q1prevButton" disable="true" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" text="&lt;&lt; Previous" />
-                  <Button fx:id="q1NextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" text="Next &gt;&gt;" />
+                  <Button fx:id="q1NextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" onMouseClicked="#submitTabViewable" text="Next &gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="The ancient supercontinent that existed 250 million years ago is named:" textAlignment="JUSTIFY" wrapText="true" />
                   <RadioButton layoutX="89.0" layoutY="104.0" mnemonicParsing="false" text="Frank">
                      <toggleGroup>
@@ -42,7 +44,7 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="q2prevButton" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; Previous" />
-                  <Button fx:id="q2nextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" text="Next &gt;&gt;" />
+                  <Button fx:id="q2nextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" onMouseClicked="#submitTabViewable" text="Next &gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="What are the classifications or types of rock? Select three answers." textAlignment="JUSTIFY" wrapText="true" />
                   <CheckBox fx:id="q2ans1" layoutX="92.0" layoutY="104.0" mnemonicParsing="false" text="Igneous" />
                   <CheckBox fx:id="q2ans2" layoutX="92.0" layoutY="154.0" mnemonicParsing="false" text="Transformic" />
@@ -58,17 +60,17 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="q3prevButton" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; Previous" />
-                  <Button fx:id="q3nextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" text="Next &gt;&gt;" />
+                  <Button fx:id="q3nextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" onMouseClicked="#submitTabViewable" text="Next &gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="Select the word/phrase from the drop down to fill in the blanks." textAlignment="JUSTIFY" wrapText="true" />
-                  <TextArea editable="false" layoutX="33.0" layoutY="78.0" prefHeight="198.0" prefWidth="529.0" text="A volcano is an opening in the earth's crust, usually between _________________ plates. &#10;When they erupt, they spew __________________ and poisonous gasses into the air. &#10;Over time, eruptions can create volcanic islands. __________________ is an example of a volcanic landmass. &#10;On Earth, most volcanoes are around the __________________ Ocean, in a big circle called The Ring of Fire. &#10;" wrapText="true">
+                  <TextArea editable="false" layoutX="33.0" layoutY="78.0" prefHeight="231.0" prefWidth="529.0" text="A volcano is an opening in the earth's crust, usually between &#10;                            plates. &#10;When they erupt, they spew                               and poisonous gasses into the air. &#10;Over time, eruptions can create volcanic islands.   &#10;  &#10;                           is an example of a volcanic landmass. &#10;&#10;On Earth, most volcanoes are around the                          Ocean, in a big circle called The Ring of Fire. &#10;" wrapText="true">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </TextArea>
                   <ComboBox fx:id="q3box1" layoutX="48.0" layoutY="101.0" maxHeight="18.0" prefHeight="18.0" prefWidth="126.0" />
                   <ComboBox fx:id="q3box2" layoutX="284.0" layoutY="120.0" maxHeight="18.0" prefHeight="18.0" prefWidth="126.0" />
-                  <ComboBox fx:id="q3box3" layoutX="45.0" layoutY="180.0" maxHeight="18.0" prefHeight="18.0" prefWidth="126.0" />
-                  <ComboBox fx:id="q3box4" layoutX="388.0" layoutY="201.0" maxHeight="18.0" prefHeight="18.0" prefWidth="126.0" />
+                  <ComboBox fx:id="q3box3" layoutX="45.0" layoutY="197.0" maxHeight="18.0" prefHeight="18.0" prefWidth="126.0" />
+                  <ComboBox fx:id="q3box4" layoutX="381.0" layoutY="237.0" maxHeight="18.0" prefHeight="18.0" prefWidth="126.0" />
                   <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="0.4" />
                </children>
             </AnchorPane>
@@ -79,7 +81,7 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="q4prevButton" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; Previous" />
-                  <Button fx:id="q2NextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" text="Next &gt;&gt;" />
+                  <Button fx:id="q2NextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" onMouseClicked="#submitTabViewable" text="Next &gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="The earth has how many major tectonic plates? Which is the largest?" textAlignment="JUSTIFY" wrapText="true" />
                   <RadioButton layoutX="89.0" layoutY="104.0" mnemonicParsing="false" text="There are 7 major plates; the largest is the Pacific plate">
                      <toggleGroup>
@@ -99,7 +101,7 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="q5prevButton" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; Previous" />
-                  <Button fx:id="continueButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#continuePressed" text="Continue&gt;&gt;" />
+                  <Button fx:id="continueButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#continuePressed" onMouseClicked="#submitTabViewable" text="Continue&gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="Arrange the layers of the earth from outermost to innermost." textAlignment="JUSTIFY" wrapText="true" />
                   <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="0.8" />
                   <ImageView fx:id="imgView" fitHeight="195.0" fitWidth="267.0" layoutX="47.0" layoutY="87.0" pickOnBounds="true" preserveRatio="true">
@@ -107,7 +109,9 @@
                         <Image url="@earthlayers.png" />
                      </image>
                   </ImageView>
-                  <TreeView fx:id="q5answerTree" layoutX="340.0" layoutY="87.0" prefHeight="200.0" prefWidth="135.0" showRoot="false" />
+                  <ListView fx:id="q5answerList" layoutX="329.0" layoutY="85.0" prefHeight="200.0" prefWidth="160.0" />
+                  <Button fx:id="upButton" layoutX="498.0" layoutY="137.0" mnemonicParsing="false" onAction="#upPressed" prefHeight="40.0" prefWidth="38.0" text="↑" />
+                  <Button fx:id="downButton" layoutX="498.0" layoutY="192.0" mnemonicParsing="false" onAction="#downPressed" prefHeight="40.0" prefWidth="38.0" text="↓" />
                </children>
             </AnchorPane>
          </content>
@@ -129,6 +133,80 @@
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </TextArea>
+               </children>
+            </AnchorPane>
+         </content>
+      </Tab>
+      <Tab fx:id="resultsTab" closable="false" text="RESULTS">
+         <content>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0">
+               <children>
+                  <ScrollPane layoutX="23.0" layoutY="56.0" pannable="true" prefHeight="263.0" prefWidth="447.0" vbarPolicy="ALWAYS">
+                    <content>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="540.0" prefWidth="429.0">
+                           <children>
+                              <Label layoutX="10.0" layoutY="-1.0" prefHeight="81.0" prefWidth="413.0" text="1. The ancient supercontinent that existed 250 million years ago is named:" textAlignment="JUSTIFY" wrapText="true" />
+                              <Label layoutX="30.0" layoutY="58.0" text="Your answer:">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="14.0" layoutY="134.0" prefHeight="41.0" prefWidth="399.0" text="2. What are the classifications or types of rock? Select three answers." textAlignment="JUSTIFY" wrapText="true" />
+                              <Label layoutX="11.0" layoutY="81.0" text="Correct answer:">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="12.0" layoutY="215.0" prefHeight="86.0" prefWidth="399.0" text="3. Select the word/phrase from the drop down to fill in the blanks." wrapText="true">
+                                 <effect>
+                                    <Reflection />
+                                 </effect>
+                              </Label>
+                              <Label layoutX="30.0" layoutY="175.0" text="Your answer:">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="11.0" layoutY="198.0" text="Correct answer:">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="30.0" layoutY="270.0" text="Your answer:">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="11.0" layoutY="294.0" text="Correct answer:">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="17.0" layoutY="314.0" prefHeight="41.0" prefWidth="400.0" text="4. The earth has how many major tectonic plates? Which is the largest?" textAlignment="JUSTIFY" wrapText="true" />
+                              <Label layoutX="39.0" layoutY="357.0" text="Your answer:">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="20.0" layoutY="380.0" text="Correct answer:">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </AnchorPane>
+                    </content>
+                  </ScrollPane>
+                  <Label layoutX="510.0" layoutY="95.0" text="SCORE:">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="scoreLabel" layoutX="510.0" layoutY="159.0">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
                </children>
             </AnchorPane>
          </content>
