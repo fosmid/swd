@@ -1,6 +1,5 @@
-import javafx.beans.InvalidationListener;
+
 import javafx.collections.FXCollections;
-import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -8,18 +7,10 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import java.io.File;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
 
 public class QuizController {
     @FXML
     private ListView q5answerList;
-    @FXML
-    private Button upButton;
-    @FXML
-    private Button downButton;
 
     @FXML
     private CheckBox promiseCheckBox;
