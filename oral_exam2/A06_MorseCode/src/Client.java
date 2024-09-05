@@ -184,11 +184,8 @@ public class Client extends JFrame {
             socket.receive(receivePacket); // wait for packet
 
             // display packet contents
-            displayMessage("\nPacket received:" + 
-               "\nFrom host: " + receivePacket.getAddress() + 
-               "\nHost port: " + receivePacket.getPort() + 
-               "\nLength: " + receivePacket.getLength() + 
-               "\nContaining:\n\t" + new String(receivePacket.getData(), 
+            displayMessage("\nTranslation: " +
+                new String(receivePacket.getData(),
                   0, receivePacket.getLength()));
          } 
          catch (IOException exception) 

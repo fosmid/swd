@@ -2,6 +2,7 @@
 // Server side of connectionless client/server computing with datagrams.
 
 import javax.swing.*;
+import javax.xml.crypto.Data;
 import java.awt.*;
 import java.io.IOException;
 import java.net.DatagramPacket;
@@ -47,15 +48,18 @@ public class Server extends JFrame
 
             socket.receive(receivePacket); // wait to receive packet
 
+            String message = new String(receivePacket.getData(),
+                    0, receivePacket.getLength())
             // translate information from received packet to morse code
-            displayMessage("\nPacket received:" +
-               "\nFrom host: " + receivePacket.getAddress() + 
-               "\nHost port: " + receivePacket.getPort() + 
-               "\nLength: " + receivePacket.getLength() + 
-               "\nContaining:\n\t" + new String(receivePacket.getData(), 
-                  0, receivePacket.getLength()));
+            displayMessage("\nMessage to translate:" + message);
 
-            sendPacketToClient(receivePacket); // send packet to client
+            String translatedMessage = Morse.encode(message);
+
+            data = translatedMessage.getBytes();
+
+            DatagramPacket translatedPacket = new DatagramPacket(data, data.length, receivePacket.getAddress(), receivePacket.getPort());
+
+            sendPacketToClient(translatedPacket); // send packet to client
          } 
          catch (IOException ioException)
          {

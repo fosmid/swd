@@ -3,7 +3,40 @@ import java.util.Map;
 import java.util.Objects;
 
 public class Morse {
-    public static void code(String englishString){
+    public static String encode(String str){
+        StringBuilder encodedSB = new StringBuilder("");
+        if (str.isEmpty()){
+            return "Error: please enter a valid phrase";
+        }
+        else if (isalpha(str)){
+            String[] word_array = str.split(" ");
+            for (int i=0; i<str.length();i++){
+                for (int j=0; j<word_array[i].length(); j++){
+                    encodedSB.append(morseConversion.get(word_array[i].charAt(j));
+                    encodedSB.append(" ");
+                }
+                encodedSB.append("   ");
+            }
+            return encodedSB.toString();
+        }
+        else{
+            //it's morse
+            try{
+                String[] words_split = str.split(" {3}");
+                for (int i=0; i<words_split.length;i++){
+                    String[] chars_in_word = words_split[i].split(" ");
+                    for (int j=0; j<chars_in_word.length; j++){
+
+                    }
+                }
+
+
+            }
+            catch{
+
+            }
+
+        }
 
 
     }
@@ -54,5 +87,25 @@ public class Morse {
             }
         }
         return null;
+    }
+
+    /**
+     * Checks to see if string is composed of
+     * alphabetic characters.
+     * @param str The string to be checked
+     * @return true if character is all alphabetic, false if not
+     */
+    public static boolean isalpha(String str){
+        int strLen = str.length();
+        if (str == "" || str == null)
+        {
+            return false;
+        }
+        for (int i=0; i<strLen; i++) {
+            if (Character.isLetter(str.charAt(i)) != true) {
+                return false;
+            }
+        }
+        return true;
     }
 }

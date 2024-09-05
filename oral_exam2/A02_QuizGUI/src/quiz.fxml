@@ -7,35 +7,38 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.RadioButton?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.effect.Reflection?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<TabPane fx:id="tabPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#submitTabViewable" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="QuizController">
+<TabPane fx:id="tabPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="QuizController">
   <tabs>
     <Tab fx:id="q1tab" closable="false" text="Question 1">
          <content>
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
+                  <Rectangle fx:id="q1correct2" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="43.0" layoutX="70.0" layoutY="142.0" stroke="#4dbf00" strokeWidth="2.0" visible="false" width="200.0" />
                   <Button fx:id="q1prevButton" disable="true" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" text="&lt;&lt; Previous" />
-                  <Button fx:id="q1NextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" onMouseClicked="#submitTabViewable" text="Next &gt;&gt;" />
+                  <Button fx:id="q1NextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" text="Next &gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="The ancient supercontinent that existed 250 million years ago is named:" textAlignment="JUSTIFY" wrapText="true" />
                   <RadioButton layoutX="89.0" layoutY="104.0" mnemonicParsing="false" text="Frank">
                      <toggleGroup>
                         <ToggleGroup fx:id="q1AnswerGroup" />
                      </toggleGroup>
                   </RadioButton>
-                  <RadioButton layoutX="89.0" layoutY="254.0" mnemonicParsing="false" text="Nuna" toggleGroup="$q1AnswerGroup" />
                   <RadioButton layoutX="89.0" layoutY="154.0" mnemonicParsing="false" text="Pangaea" toggleGroup="$q1AnswerGroup" />
                   <RadioButton layoutX="89.0" layoutY="204.0" mnemonicParsing="false" text="Gondwana" toggleGroup="$q1AnswerGroup" />
+                  <RadioButton layoutX="89.0" layoutY="254.0" mnemonicParsing="false" text="Nuna" toggleGroup="$q1AnswerGroup" />
                   <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="0.0" />
+                  <Rectangle fx:id="q1wrong4" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="43.0" layoutX="70.0" layoutY="242.0" stroke="#e10000" strokeWidth="2.0" visible="false" width="200.0" />
+                  <Rectangle fx:id="q1wrong3" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="43.0" layoutX="70.0" layoutY="192.0" stroke="#e10000" strokeWidth="2.0" visible="false" width="200.0" />
+                  <Rectangle fx:id="q1wrong1" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="43.0" layoutX="70.0" layoutY="92.0" stroke="#e10000" strokeWidth="2.0" visible="false" width="200.0" />
                </children>
             </AnchorPane>
          </content></Tab>
@@ -44,13 +47,17 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="q2prevButton" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; Previous" />
-                  <Button fx:id="q2nextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" onMouseClicked="#submitTabViewable" text="Next &gt;&gt;" />
+                  <Button fx:id="q2nextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" text="Next &gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="What are the classifications or types of rock? Select three answers." textAlignment="JUSTIFY" wrapText="true" />
                   <CheckBox fx:id="q2ans1" layoutX="92.0" layoutY="104.0" mnemonicParsing="false" text="Igneous" />
                   <CheckBox fx:id="q2ans2" layoutX="92.0" layoutY="154.0" mnemonicParsing="false" text="Transformic" />
                   <CheckBox fx:id="q2ans3" layoutX="92.0" layoutY="204.0" mnemonicParsing="false" text="Metamorphic" />
                   <CheckBox fx:id="q2ans4" layoutX="92.0" layoutY="254.0" mnemonicParsing="false" text="Sedimentary" />
                   <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="0.2" />
+                  <Rectangle fx:id="q2cor1" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="43.0" layoutX="78.0" layoutY="92.0" stroke="#4dbf00" strokeWidth="2.0" visible="false" width="200.0" />
+                  <Rectangle fx:id="q2cor3" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="43.0" layoutX="78.0" layoutY="242.0" stroke="#4dbf00" strokeWidth="2.0" visible="false" width="200.0" />
+                  <Rectangle fx:id="q2cor2" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="43.0" layoutX="78.0" layoutY="192.0" stroke="#4dbf00" strokeWidth="2.0" visible="false" width="200.0" />
+                  <Rectangle fx:id="q2wrong" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="43.0" layoutX="78.0" layoutY="142.0" stroke="#e10000" strokeWidth="2.0" visible="false" width="200.0" />
                </children>
             </AnchorPane>
          </content>
@@ -60,7 +67,7 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="q3prevButton" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; Previous" />
-                  <Button fx:id="q3nextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" onMouseClicked="#submitTabViewable" text="Next &gt;&gt;" />
+                  <Button fx:id="q3nextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" text="Next &gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="Select the word/phrase from the drop down to fill in the blanks." textAlignment="JUSTIFY" wrapText="true" />
                   <TextArea editable="false" layoutX="33.0" layoutY="78.0" prefHeight="231.0" prefWidth="529.0" text="A volcano is an opening in the earth's crust, usually between &#10;                            plates. &#10;When they erupt, they spew                               and poisonous gasses into the air. &#10;Over time, eruptions can create volcanic islands.   &#10;  &#10;                           is an example of a volcanic landmass. &#10;&#10;On Earth, most volcanoes are around the                          Ocean, in a big circle called The Ring of Fire. &#10;" wrapText="true">
                      <font>
@@ -72,6 +79,11 @@
                   <ComboBox fx:id="q3box3" layoutX="45.0" layoutY="197.0" maxHeight="18.0" prefHeight="18.0" prefWidth="126.0" />
                   <ComboBox fx:id="q3box4" layoutX="381.0" layoutY="237.0" maxHeight="18.0" prefHeight="18.0" prefWidth="126.0" />
                   <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="0.4" />
+                  <Rectangle fx:id="q3box4correct" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="26.0" layoutX="380.0" layoutY="235.0" stroke="#4dbf00" strokeWidth="2.0" visible="false" width="128.0" />
+                  <Rectangle fx:id="q3box1correct" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="26.0" layoutX="47.0" layoutY="100.0" stroke="#4dbf00" strokeWidth="2.0" visible="false" width="128.0" />
+                  <Rectangle fx:id="q3box2correct" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="26.0" layoutX="283.0" layoutY="119.0" stroke="#4dbf00" strokeWidth="2.0" visible="false" width="128.0" />
+                  <Rectangle fx:id="q3box3correct" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="26.0" layoutX="44.0" layoutY="196.0" stroke="#4dbf00" strokeWidth="2.0" visible="false" width="128.0" />
+                  <Label fx:id="q3correctAnsList" layoutX="57.0" layoutY="28.0" text="Correct answers: tectonic; magma; Hawaii; Pacific" textFill="#e10000" visible="false" />
                </children>
             </AnchorPane>
          </content>
@@ -81,17 +93,21 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="q4prevButton" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; Previous" />
-                  <Button fx:id="q2NextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" onMouseClicked="#submitTabViewable" text="Next &gt;&gt;" />
+                  <Button fx:id="q2NextButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#nextButtonPressed" text="Next &gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="The earth has how many major tectonic plates? Which is the largest?" textAlignment="JUSTIFY" wrapText="true" />
-                  <RadioButton layoutX="89.0" layoutY="104.0" mnemonicParsing="false" text="There are 7 major plates; the largest is the Pacific plate">
+                  <RadioButton fx:id="q4ans1" layoutX="89.0" layoutY="104.0" mnemonicParsing="false" text="There are 7 major plates; the largest is the Pacific plate">
                      <toggleGroup>
                         <ToggleGroup fx:id="q4AnswerGroup" />
                      </toggleGroup>
                   </RadioButton>
-                  <RadioButton layoutX="89.0" layoutY="254.0" mnemonicParsing="false" text="There are 5 major plates; the largest is the South American plate" toggleGroup="$q4AnswerGroup" />
-                  <RadioButton layoutX="89.0" layoutY="154.0" mnemonicParsing="false" text="There are 5 major plates; the largest is the Pacific plate" toggleGroup="$q4AnswerGroup" />
-                  <RadioButton layoutX="89.0" layoutY="204.0" mnemonicParsing="false" text="There are 7 major plates; the largest is the South American plate" toggleGroup="$q4AnswerGroup" />
+                  <RadioButton fx:id="q4ans2" layoutX="89.0" layoutY="154.0" mnemonicParsing="false" text="There are 5 major plates; the largest is the Pacific plate" toggleGroup="$q4AnswerGroup" />
+                  <RadioButton fx:id="q4ans3" layoutX="89.0" layoutY="204.0" mnemonicParsing="false" text="There are 7 major plates; the largest is the South American plate" toggleGroup="$q4AnswerGroup" />
+                  <RadioButton fx:id="q4ans4" layoutX="89.0" layoutY="254.0" mnemonicParsing="false" text="There are 5 major plates; the largest is the South American plate" toggleGroup="$q4AnswerGroup" />
                   <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="0.6" />
+                  <Rectangle fx:id="q4wrong2" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="45.0" layoutX="78.0" layoutY="141.0" stroke="#e10000" strokeWidth="2.0" visible="false" width="410.0" />
+                  <Rectangle fx:id="q4wrong3" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="48.0" layoutX="78.0" layoutY="190.0" stroke="#e10000" strokeWidth="2.0" visible="false" width="470.0" />
+                  <Rectangle fx:id="q4correct" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="45.0" layoutX="78.0" layoutY="91.0" stroke="#4dbf00" strokeWidth="2.0" visible="false" width="410.0" />
+                  <Rectangle fx:id="q4wrong4" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="48.0" layoutX="78.0" layoutY="242.0" stroke="#e10000" strokeWidth="2.0" visible="false" width="470.0" />
                </children>
             </AnchorPane>
          </content>
@@ -101,7 +117,7 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="q5prevButton" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; Previous" />
-                  <Button fx:id="continueButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#continuePressed" onMouseClicked="#submitTabViewable" text="Continue&gt;&gt;" />
+                  <Button fx:id="continueButton" layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#continuePressed" text="Continue&gt;&gt;" />
                   <Label layoutX="57.0" layoutY="52.0" text="Arrange the layers of the earth from outermost to innermost." textAlignment="JUSTIFY" wrapText="true" />
                   <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="0.8" />
                   <ImageView fx:id="imgView" fitHeight="195.0" fitWidth="267.0" layoutX="47.0" layoutY="87.0" pickOnBounds="true" preserveRatio="true">
@@ -112,18 +128,23 @@
                   <ListView fx:id="q5answerList" layoutX="329.0" layoutY="85.0" prefHeight="200.0" prefWidth="160.0" />
                   <Button fx:id="upButton" layoutX="498.0" layoutY="137.0" mnemonicParsing="false" onAction="#upPressed" prefHeight="40.0" prefWidth="38.0" text="↑" />
                   <Button fx:id="downButton" layoutX="498.0" layoutY="192.0" mnemonicParsing="false" onAction="#downPressed" prefHeight="40.0" prefWidth="38.0" text="↓" />
+                  <Rectangle fx:id="q5cor1" arcHeight="5.0" arcWidth="5.0" fill="#4fbd004f" height="25.0" layoutX="329.0" layoutY="86.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" visible="false" width="160.0" />
+                  <Rectangle fx:id="q5cor2" arcHeight="5.0" arcWidth="5.0" fill="#4fbd004f" height="25.0" layoutX="329.0" layoutY="111.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" visible="false" width="160.0" />
+                  <Rectangle fx:id="q5cor3" arcHeight="5.0" arcWidth="5.0" fill="#4fbd004f" height="25.0" layoutX="329.0" layoutY="136.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" visible="false" width="160.0" />
+                  <Rectangle fx:id="q5cor4" arcHeight="5.0" arcWidth="5.0" fill="#4fbd004f" height="25.0" layoutX="329.0" layoutY="161.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" visible="false" width="160.0" />
                </children>
             </AnchorPane>
          </content>
       </Tab>
-      <Tab fx:id="submitTab" closable="false" disable="true" text="Submit">
+      <Tab fx:id="submitTab" closable="false" text="Submit">
          <content>
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="returnButton" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; RETURN" />
                   <Button layoutX="479.0" layoutY="319.0" minHeight="24.0" minWidth="100.0" mnemonicParsing="false" onAction="#quizSubmit" text="SUBMIT &gt;&gt;" />
                   <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="1.0" />
-                  <CheckBox layoutX="178.0" layoutY="194.0" mnemonicParsing="false" text="I promise this is my own work">
+                  <Rectangle fx:id="promiseHighlight" arcHeight="5.0" arcWidth="5.0" fill="#ff3f2100" height="37.0" layoutX="163.0" layoutY="185.0" stroke="#ed050580" strokeType="OUTSIDE" strokeWidth="3.0" visible="false" width="270.0" />
+                  <CheckBox fx:id="promiseCheckBox" layoutX="178.0" layoutY="194.0" mnemonicParsing="false" onAction="#promiseChecked" text="I promise this is my own work">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -133,78 +154,35 @@
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </TextArea>
+                  <CheckBox fx:id="submitAnyway" layoutX="212.0" layoutY="276.0" mnemonicParsing="false" text="Yes, submit anyway." textFill="#eb0202" visible="false">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </CheckBox>
+                  <Label fx:id="submitAnywayText" layoutX="89.0" layoutY="249.0" text="WAIT! You haven't answered all the questions. Submit anyway?" textFill="#e10000" visible="false" />
                </children>
             </AnchorPane>
          </content>
       </Tab>
-      <Tab fx:id="resultsTab" closable="false" text="RESULTS">
+      <Tab fx:id="scoreTab" closable="false" disable="true" text="SCORE">
          <content>
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
-                  <ScrollPane layoutX="23.0" layoutY="56.0" pannable="true" prefHeight="263.0" prefWidth="447.0" vbarPolicy="ALWAYS">
-                    <content>
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="540.0" prefWidth="429.0">
-                           <children>
-                              <Label layoutX="10.0" layoutY="-1.0" prefHeight="81.0" prefWidth="413.0" text="1. The ancient supercontinent that existed 250 million years ago is named:" textAlignment="JUSTIFY" wrapText="true" />
-                              <Label layoutX="30.0" layoutY="58.0" text="Your answer:">
-                                 <font>
-                                    <Font name="System Bold" size="13.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="14.0" layoutY="134.0" prefHeight="41.0" prefWidth="399.0" text="2. What are the classifications or types of rock? Select three answers." textAlignment="JUSTIFY" wrapText="true" />
-                              <Label layoutX="11.0" layoutY="81.0" text="Correct answer:">
-                                 <font>
-                                    <Font name="System Bold" size="13.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="12.0" layoutY="215.0" prefHeight="86.0" prefWidth="399.0" text="3. Select the word/phrase from the drop down to fill in the blanks." wrapText="true">
-                                 <effect>
-                                    <Reflection />
-                                 </effect>
-                              </Label>
-                              <Label layoutX="30.0" layoutY="175.0" text="Your answer:">
-                                 <font>
-                                    <Font name="System Bold" size="13.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="11.0" layoutY="198.0" text="Correct answer:">
-                                 <font>
-                                    <Font name="System Bold" size="13.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="30.0" layoutY="270.0" text="Your answer:">
-                                 <font>
-                                    <Font name="System Bold" size="13.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="11.0" layoutY="294.0" text="Correct answer:">
-                                 <font>
-                                    <Font name="System Bold" size="13.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="17.0" layoutY="314.0" prefHeight="41.0" prefWidth="400.0" text="4. The earth has how many major tectonic plates? Which is the largest?" textAlignment="JUSTIFY" wrapText="true" />
-                              <Label layoutX="39.0" layoutY="357.0" text="Your answer:">
-                                 <font>
-                                    <Font name="System Bold" size="13.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="20.0" layoutY="380.0" text="Correct answer:">
-                                 <font>
-                                    <Font name="System Bold" size="13.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </AnchorPane>
-                    </content>
-                  </ScrollPane>
-                  <Label layoutX="510.0" layoutY="95.0" text="SCORE:">
+                  <Button fx:id="returnButton1" layoutX="27.0" layoutY="319.0" mnemonicParsing="false" onAction="#prevButtonPressed" text="&lt;&lt; RETURN" />
+                  <ProgressBar layoutX="200.0" layoutY="321.0" prefWidth="200.0" progress="1.0" />
+                  <Label layoutX="252.0" layoutY="107.0" text="Your score:">
                      <font>
-                        <Font size="14.0" />
+                        <Font size="20.0" />
                      </font>
                   </Label>
-                  <Label fx:id="scoreLabel" layoutX="510.0" layoutY="159.0">
+                  <Label layoutX="308.0" layoutY="157.0" text="/10">
                      <font>
-                        <Font name="System Bold" size="18.0" />
+                        <Font size="30.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="scoreBox" centerShape="false" contentDisplay="RIGHT" layoutX="166.0" layoutY="157.0" nodeOrientation="RIGHT_TO_LEFT" prefHeight="36.0" prefWidth="135.0" text="10" textAlignment="RIGHT" underline="true">
+                     <font>
+                        <Font size="30.0" />
                      </font>
                   </Label>
                </children>

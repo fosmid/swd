@@ -1,3 +1,9 @@
+/**
+ * Main driver class for implementing QuizController class, which creates a UI for a simple
+ * quiz about geology and global tectonics, intended for a young middle school learner.
+ *
+ * @author KJ Foster-Middleton
+ */
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
