@@ -49,14 +49,14 @@ public class Server extends JFrame
             socket.receive(receivePacket); // wait to receive packet
 
             String message = new String(receivePacket.getData(),
-                    0, receivePacket.getLength())
+                    0, receivePacket.getLength());
             // translate information from received packet to morse code
             displayMessage("\nMessage to translate:" + message);
 
             String translatedMessage = Morse.encode(message);
 
             data = translatedMessage.getBytes();
-
+            displayMessage("got data");
             DatagramPacket translatedPacket = new DatagramPacket(data, data.length, receivePacket.getAddress(), receivePacket.getPort());
 
             sendPacketToClient(translatedPacket); // send packet to client

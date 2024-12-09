@@ -2,43 +2,43 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-public class Morse {
-    public static String encode(String str){
-        StringBuilder encodedSB = new StringBuilder("");
-        if (str.isEmpty()){
+public class Morse{
+
+    public static String encode(String str) {
+        StringBuilder encodedString = new StringBuilder("");
+        if (str.isEmpty()) {
             return "Error: please enter a valid phrase";
-        }
-        else if (isalpha(str)){
+        } else if (isalpha(str)) {
             String[] word_array = str.split(" ");
-            for (int i=0; i<str.length();i++){
-                for (int j=0; j<word_array[i].length(); j++){
-                    encodedSB.append(morseConversion.get(word_array[i].charAt(j));
-                    encodedSB.append(" ");
+            for (int i = 0; i < word_array.length; i++) {
+                for (int j = 0; j < word_array[i].length(); j++) {
+                    String charTrans = morseConversion.get(String.valueOf(word_array[i].charAt(j)));
+                    encodedString.append(charTrans);
+                    encodedString.append(" ");
                 }
-                encodedSB.append("   ");
+                encodedString.append("   ");
             }
-            return encodedSB.toString();
-        }
-        else{
+            return encodedString.toString();
+        } else {
             //it's morse
-            try{
+            //Split all morse into words
+                System.out.println("made it to morse");
                 String[] words_split = str.split(" {3}");
-                for (int i=0; i<words_split.length;i++){
-                    String[] chars_in_word = words_split[i].split(" ");
-                    for (int j=0; j<chars_in_word.length; j++){
-
+                for (int i = 0; i < words_split.length; i++) {
+                    //split words into characters
+                    String[] char_in_word = words_split[i].split(" ");
+                    for (int j = 0; j < char_in_word.length; j++) {
+                        System.out.println(char_in_word[j]);
+                        for(Map.Entry<String, String> entry : morseConversion.entrySet()) {
+                            if (Objects.equals(entry.getValue(), char_in_word[j])){
+                                encodedString.append(entry.getKey());
+                            }
+                        }
                     }
+                    encodedString.append(" ");
                 }
-
-
-            }
-            catch{
-
-            }
-
+                return encodedString.toString();
         }
-
-
     }
 
     public static HashMap<String, String> morseConversion = new HashMap<>() {{
