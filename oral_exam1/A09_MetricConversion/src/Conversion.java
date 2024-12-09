@@ -10,7 +10,7 @@ import java.util.HashMap;
 public class Conversion {
 
     /**
-     * Hashmap stories the multiplying factor for prefix conversion to base unit, for use in
+     * Hashmap stores the multiplying factor for prefix conversion to base unit, for use in
      * unit conversion to base unit. Relative to 1 base unit, i.e. 1 milli-unit is 0.0001 base unit.
      */
     public static HashMap<String, Double> prefixToBase = new HashMap<String, Double>() {{
@@ -19,7 +19,7 @@ public class Conversion {
         put("kilo", 1000.0);
     }};
     /**
-     * Hashmap stories the multiplying factor for base unit conversion to prefix, for use in
+     * Hashmap stores the multiplying factor for base unit conversion to prefix, for use in
      * unit conversion. Relative to 1 base unit, i.e. 1 base unit is 1000.0 milli-units.
      */
     public static HashMap<String, Double> baseToPrefix = new HashMap<String, Double>() {{
