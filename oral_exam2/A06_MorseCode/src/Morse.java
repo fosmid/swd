@@ -10,12 +10,21 @@ import java.util.regex.Pattern;
  * @author fostermiddleton
  */
 public class Morse{
-
+    /**
+     *
+     */
     static Pattern special = Pattern.compile ("[!@#$%&*()_+=|<>?{}\\[\\]~]");
 
+    /**
+     *
+     * @param str
+     * @return
+     */
     public static String encode(String str) {
+        //build matching pattern for special characters
         StringBuilder encodedString = new StringBuilder("");
         Matcher hasSpecial = special.matcher(str);
+        //check if string is empty or has special characters; toss if so
         if (str.isEmpty() || hasSpecial.find()) {
             return "Error: please enter a valid phrase";
         } else if (isalphanum(str)) {
@@ -50,8 +59,6 @@ public class Morse{
                             }
                         }
                         else return "Error: please enter a valid Morse phrase";
-
-
                     }
                     encodedString.append(" ");
                 }
@@ -60,6 +67,9 @@ public class Morse{
         }
     }
 
+    /**
+     *
+     */
     public static HashMap<String, String> morseConversion = new HashMap<>() {{
         put("a", ".-");
         put("b", "-...");
@@ -98,15 +108,6 @@ public class Morse{
         put("9", "----.");
         put("0", "-----");
     }};
-
-    public static <K, V> K getKeyByValue(HashMap<K, V> map, V value) {
-        for (HashMap.Entry<K, V> entry : map.entrySet()) {
-            if (Objects.equals(value, entry.getValue())) {
-                return entry.getKey();
-            }
-        }
-        return null;
-    }
 
     /**
      * Checks to see if string is composed of alphanumeric characters.

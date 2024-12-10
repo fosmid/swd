@@ -20,10 +20,19 @@ import java.net.SocketException;
  */
 public class Server extends JFrame 
 {
+   /**
+    *
+    */
    private JTextArea displayArea; // displays packets received
+   /**
+    *
+    */
    private DatagramSocket socket; // socket to connect to client
 
-   // set up GUI and DatagramSocket
+   /**
+    *
+    */
+   //set up GUI and DatagramSocket
    public Server()
    {
       super("Server");
@@ -44,7 +53,10 @@ public class Server extends JFrame
       } 
    }
 
-   // wait for packets to arrive, display data and echo packet to client
+   /**
+    *
+     */
+   //wait for packets to arrive, display data and echo packet to client
    public void waitForPackets()
    {
       while (true) 
@@ -78,7 +90,10 @@ public class Server extends JFrame
       } 
    }
 
-   // echo packet to client
+   /**
+    *
+    */
+   //echo packet to client
    private void sendPacketToClient(DatagramPacket receivePacket) 
       throws IOException
    {
@@ -93,6 +108,10 @@ public class Server extends JFrame
       displayMessage("Packet sent\n");
    }
 
+   /**
+    *
+    * @param messageToDisplay
+    */
    // manipulates displayArea in the event-dispatch thread
    private void displayMessage(final String messageToDisplay)
    {

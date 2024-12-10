@@ -21,28 +21,68 @@ import java.net.SocketException;
  *
  */
 public class Client extends JFrame {
+   /**
+    *
+    */
    private JTextField enterField; // for entering messages
    //buttons to swap between translation modes
+   /**
+    *
+    */
    private JToggleButton englishToMorse_button = new JToggleButton("English");
+   /**
+    *
+    */
    private JToggleButton morseToEnglish_button=new JToggleButton("Morse");
-
+   /**
+    *
+    */
    private JTextArea displayArea; // for displaying messages
+   /**
+    *
+    */
    private DatagramSocket socket; // socket to connect to server
+   /**
+    *
+    */
    private GridBagLayout layout;
+   /**
+    *
+    */
    private final GridBagConstraints c; // layout's constraints
 
    //max length of the message for translation
+   /**
+    *
+    */
    int maxLength = 100;
    //regex for filtering the textfield for english-to-morse translation
+   /**
+    *
+    */
    String ETM_regex = "[A-Za-z\\d ]+";
    //regex for filtering the textfield for morse to english translation
+   /**
+    *
+    */
    String MTE_regex = "[. -]+";
+   /**
+    *
+    */
    DocumentFilter englishToMorse_DF = createDF(ETM_regex);
+   /**
+    *
+    */
    DocumentFilter morseToEnglish_DF = createDF(MTE_regex);
 
    // set up GUI and DatagramSocket
+
+   /**
+    *
+    */
    public Client()
    {
+      //set name
       super("Morse-English Translator");
 
       layout = new GridBagLayout();
@@ -184,6 +224,10 @@ public class Client extends JFrame {
    } 
 
    // wait for packets to arrive from Server, display packet contents
+
+   /**
+    *
+    */
    public void waitForPackets()
    {
       while (true) 
@@ -210,6 +254,11 @@ public class Client extends JFrame {
    }
 
    // manipulates displayArea in the event-dispatch thread
+
+   /**
+    *
+    * @param messageToDisplay
+    */
    private void displayMessage(final String messageToDisplay)
    {
       SwingUtilities.invokeLater(
@@ -260,6 +309,11 @@ public class Client extends JFrame {
       add(component); // add component
    }
 
+   /**
+    *
+    * @param regex
+    * @return
+    */
    private DocumentFilter createDF(String regex){
        return new DocumentFilter(){
          public void replace(FilterBypass fb, int offset, int length, String str, AttributeSet attributes)
@@ -283,8 +337,6 @@ public class Client extends JFrame {
 
    }
 }
-
-
 
 
 /**************************************************************************
