@@ -6,13 +6,13 @@ public class Morse{
 
     public static String encode(String str) {
         StringBuilder encodedString = new StringBuilder("");
-        if (str.isEmpty()) {
+        if (str.isEmpty() || !isalphanum(str)) {
             return "Error: please enter a valid phrase";
-        } else if (isalpha(str)) {
+        } else if (isalphanum(str)) {
             String[] word_array = str.split(" ");
             for (int i = 0; i < word_array.length; i++) {
                 for (int j = 0; j < word_array[i].length(); j++) {
-                    String charTrans = morseConversion.get(String.valueOf(word_array[i].charAt(j)));
+                    String charTrans = morseConversion.get(String.valueOf(word_array[i].charAt(j)).toLowerCase());
                     encodedString.append(charTrans);
                     encodedString.append(" ");
                 }
@@ -55,7 +55,7 @@ public class Morse{
         put("k", "-.-");
         put("l", ".-..");
         put("m", "--");
-        put("n", "-n");
+        put("n", "-.");
         put("o", "---");
         put("p", ".--.");
         put("q", "--.-");
@@ -90,19 +90,18 @@ public class Morse{
     }
 
     /**
-     * Checks to see if string is composed of
-     * alphabetic characters.
+     * Checks to see if string is composed of alphanumeric characters.
      * @param str The string to be checked
-     * @return true if character is all alphabetic, false if not
+     * @return true if character is all alphanumeric, false if not
      */
-    public static boolean isalpha(String str){
+    public static boolean isalphanum(String str){
         int strLen = str.length();
         if (str == "" || str == null)
         {
             return false;
         }
         for (int i=0; i<strLen; i++) {
-            if (Character.isLetter(str.charAt(i)) != true) {
+            if (!Character.isLetter(str.charAt(i)) && !Character.isDigit(str.charAt(i)) && !Character.isWhitespace(str.charAt(i))) {
                 return false;
             }
         }

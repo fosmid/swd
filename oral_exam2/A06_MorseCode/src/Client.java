@@ -23,7 +23,7 @@ public class Client extends JFrame {
    private final GridBagConstraints c; // layout's constraints
 
    int maxLength = 30;
-   String ETM_regex = "[a-z\\d ]+";
+   String ETM_regex = "[A-Za-z\\d ]+";
    String MTE_regex = "[. -]+";
    DocumentFilter englishToMorse_DF = createDF(ETM_regex);
    DocumentFilter morseToEnglish_DF = createDF(MTE_regex);
@@ -41,7 +41,7 @@ public class Client extends JFrame {
 
 
 
-      enterField = createDocumentFilterTF("type message here",englishToMorse_DF);
+      enterField = createDocumentFilterTF("",englishToMorse_DF);
       englishToMorse_button.setSelected(true);
       enterField.addMouseListener(
         new MouseAdapter(){
@@ -60,8 +60,7 @@ public class Client extends JFrame {
                {
                   // get message from textfield 
                   String message = event.getActionCommand();
-                  displayArea.append("\nSending message: " +
-                     message + "\n");
+                  displayArea.append("\nTranslating... \n");
 
                   byte[] data = message.getBytes(); // convert to bytes
          
@@ -70,7 +69,6 @@ public class Client extends JFrame {
                      data.length, InetAddress.getLocalHost(), 5000);
 
                   socket.send(sendPacket); // send packet
-                  displayArea.append("Message sent\n");
                   displayArea.setCaretPosition(
                      displayArea.getText().length());
                } 
@@ -145,9 +143,12 @@ public class Client extends JFrame {
 
 
       displayArea = new JTextArea();
+      displayArea.setWrapStyleWord(true);
+      displayArea.setLineWrap(true);
+
       displayArea.setEditable(false);
-      displayArea.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,16));
-      JScrollPane scrollPane = new JScrollPane(displayArea);
+      displayArea.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,20));
+      JScrollPane scrollPane = new JScrollPane(displayArea, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
       c.fill = GridBagConstraints.BOTH;
       c.weighty = 0.8;   //request any extra vertical space
       c.weightx = 1.0; //request any extra horizontal space
@@ -184,8 +185,8 @@ public class Client extends JFrame {
             socket.receive(receivePacket); // wait for packet
 
             // display packet contents
-            displayMessage("\nTranslation: " +
-                new String(receivePacket.getData(),
+            displayArea.setText("");
+            displayMessage(new String(receivePacket.getData(),
                   0, receivePacket.getLength()));
          } 
          catch (IOException exception) 
