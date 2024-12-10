@@ -12,8 +12,17 @@ import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.SocketException;
 
+/**
+ * Client class for building the English-Morse translator client window.
+ *
+ * Modified from the examples provided in the Java textbook by
+ * Deitel & Associates, Inc. and published by
+ * Pearson Education, Inc. All Rights Reserved.
+ *
+ */
 public class Client extends JFrame {
    private JTextField enterField; // for entering messages
+   //buttons to swap between translation modes
    private JToggleButton englishToMorse_button = new JToggleButton("English");
    private JToggleButton morseToEnglish_button=new JToggleButton("Morse");
 
@@ -22,8 +31,11 @@ public class Client extends JFrame {
    private GridBagLayout layout;
    private final GridBagConstraints c; // layout's constraints
 
-   int maxLength = 30;
+   //max length of the message for translation
+   int maxLength = 100;
+   //regex for filtering the textfield for english-to-morse translation
    String ETM_regex = "[A-Za-z\\d ]+";
+   //regex for filtering the textfield for morse to english translation
    String MTE_regex = "[. -]+";
    DocumentFilter englishToMorse_DF = createDF(ETM_regex);
    DocumentFilter morseToEnglish_DF = createDF(MTE_regex);

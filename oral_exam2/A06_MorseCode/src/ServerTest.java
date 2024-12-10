@@ -3,6 +3,15 @@
 
 import javax.swing.*;
 
+/**
+ * ServerTest class instantiates a Server application window
+ * for English-Morse translator back end.
+ *
+ * Modified from the examples provided in the Java textbook by
+ * Deitel & Associates, Inc. and published by
+ * Pearson Education, Inc. All Rights Reserved.
+ *
+ */
 public class ServerTest
 {
    public static void main(String[] args)

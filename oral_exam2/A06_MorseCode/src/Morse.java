@@ -1,12 +1,22 @@
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+/**
+ * Morse is a class of exclusively static methods for Morse-English interconversion and validation
+ *
+ * @author fostermiddleton
+ */
 public class Morse{
+
+    static Pattern special = Pattern.compile ("[!@#$%&*()_+=|<>?{}\\[\\]~]");
 
     public static String encode(String str) {
         StringBuilder encodedString = new StringBuilder("");
-        if (str.isEmpty() || !isalphanum(str)) {
+        Matcher hasSpecial = special.matcher(str);
+        if (str.isEmpty() || hasSpecial.find()) {
             return "Error: please enter a valid phrase";
         } else if (isalphanum(str)) {
             String[] word_array = str.split(" ");
@@ -16,27 +26,36 @@ public class Morse{
                     encodedString.append(charTrans);
                     encodedString.append(" ");
                 }
-                encodedString.append("   ");
+                if (i != word_array.length-1){
+                    encodedString.append("  ");
+                }
             }
+            encodedString.deleteCharAt(encodedString.length()-1); //remove trailing space
             return encodedString.toString();
         } else {
             //it's morse
             //Split all morse into words
-                System.out.println("made it to morse");
+
                 String[] words_split = str.split(" {3}");
                 for (int i = 0; i < words_split.length; i++) {
                     //split words into characters
                     String[] char_in_word = words_split[i].split(" ");
                     for (int j = 0; j < char_in_word.length; j++) {
-                        System.out.println(char_in_word[j]);
-                        for(Map.Entry<String, String> entry : morseConversion.entrySet()) {
-                            if (Objects.equals(entry.getValue(), char_in_word[j])){
-                                encodedString.append(entry.getKey());
+                        if (morseConversion.values().contains(char_in_word[j])){
+
+                            for(Map.Entry<String, String> entry : morseConversion.entrySet()) {
+                                if (Objects.equals(entry.getValue(), char_in_word[j])){
+                                    encodedString.append(entry.getKey());
+                                }
                             }
                         }
+                        else return "Error: please enter a valid Morse phrase";
+
+
                     }
                     encodedString.append(" ");
                 }
+                encodedString.deleteCharAt(encodedString.length()-1); //remove trailing space
                 return encodedString.toString();
         }
     }

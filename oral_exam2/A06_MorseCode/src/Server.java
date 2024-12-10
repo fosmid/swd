@@ -9,6 +9,15 @@ import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.SocketException;
 
+/**
+ * ServerTest class instantiates a Server application window
+ * for English-Morse translator back end.
+ *
+ * Modified from the examples provided in the Java textbook by
+ * Deitel & Associates, Inc. and published by
+ * Pearson Education, Inc. All Rights Reserved.
+ *
+ */
 public class Server extends JFrame 
 {
    private JTextArea displayArea; // displays packets received

@@ -3,6 +3,15 @@
 
 import javax.swing.*;
 
+/**
+ * ClientTest class instantiates a Client application window
+ * for English-Morse translator.
+ *
+ * Modified from the examples provided in the Java textbook by
+ * Deitel & Associates, Inc. and published by
+ * Pearson Education, Inc. All Rights Reserved.
+ *
+ */
 public class ClientTest
 {
    public static void main(String[] args)
