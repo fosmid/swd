@@ -8,7 +8,7 @@ import javax.swing.*;
  * for English-Morse translator back end.
  *
  * Modified from the examples provided in the Java textbook by
- * Deitel & Associates, Inc. and published by
+ * Deitel and Associates, Inc. and published by
  * Pearson Education, Inc. All Rights Reserved.
  *
  */

@@ -11,14 +11,17 @@ import java.util.regex.Pattern;
  */
 public class Morse{
     /**
-     *
+     * Pattern for making sure there are no special characters. These are filtered out by a document filter
+     * in the client class, but allows for greater versatility of this class for other projects.
      */
     static Pattern special = Pattern.compile ("[!@#$%&*()_+=|<>?{}\\[\\]~]");
 
     /**
-     *
-     * @param str
-     * @return
+     * Detects if the string passed in is either in morse or English or returns an error
+     * if the phrase is not in a valid format. If the entry is valid, it converts from one
+     * to the other.
+     * @param str String containing the phrase to be translated
+     * @return String with the translated message.
      */
     public static String encode(String str) {
         //build matching pattern for special characters
@@ -58,7 +61,7 @@ public class Morse{
                                 }
                             }
                         }
-                        else return "Error: please enter a valid Morse phrase";
+                        else return "Error: please enter a valid Morse phrase. Separate letters by one space and words by three spaces.";
                     }
                     encodedString.append(" ");
                 }
@@ -68,7 +71,8 @@ public class Morse{
     }
 
     /**
-     *
+     * Hashmap for storing the translation between English and Morse character-by-character.
+     * Only alphanumerica characters can be translated, as Morse lacks special characters.
      */
     public static HashMap<String, String> morseConversion = new HashMap<>() {{
         put("a", ".-");

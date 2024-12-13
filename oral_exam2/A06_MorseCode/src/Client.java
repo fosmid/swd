@@ -16,69 +16,67 @@ import java.net.SocketException;
  * Client class for building the English-Morse translator client window.
  *
  * Modified from the examples provided in the Java textbook by
- * Deitel & Associates, Inc. and published by
+ * Deitel and Associates, Inc. and published by
  * Pearson Education, Inc. All Rights Reserved.
  *
  */
 public class Client extends JFrame {
    /**
-    *
+    * Enter field for the message to be translated
     */
    private JTextField enterField; // for entering messages
    //buttons to swap between translation modes
    /**
-    *
+    * Button to select the language to translate FROM. This button is for "from English"
     */
    private JToggleButton englishToMorse_button = new JToggleButton("English");
    /**
-    *
+    * Button to select the language to translate FROM. This button is for "from Morse"
     */
    private JToggleButton morseToEnglish_button=new JToggleButton("Morse");
    /**
-    *
+    * Area to display translated messages. Fairly large to accommodate large strings.
     */
    private JTextArea displayArea; // for displaying messages
    /**
-    *
+    * Socket for connecting to server
     */
    private DatagramSocket socket; // socket to connect to server
    /**
-    *
+    * Layout for arranging all elements on the frame
     */
    private GridBagLayout layout;
    /**
-    *
+    * Constraints for the arrangement layout
     */
    private final GridBagConstraints c; // layout's constraints
 
-   //max length of the message for translation
+
    /**
-    *
+    * Integer constraining the length of the message for translation
     */
-   int maxLength = 100;
+   int maxLength = 200;
    //regex for filtering the textfield for english-to-morse translation
    /**
-    *
+    * Regular expression for filtering the textfield for english-to-morse translation
     */
    String ETM_regex = "[A-Za-z\\d ]+";
    //regex for filtering the textfield for morse to english translation
    /**
-    *
+    * Regular expression for filtering the textfield for morse-to-english translation
     */
    String MTE_regex = "[. -]+";
    /**
-    *
+    * DocumentFilter to only allow alphanumeric characters and spaces
     */
    DocumentFilter englishToMorse_DF = createDF(ETM_regex);
    /**
-    *
+    * DocumentFilter to only allow . - and spaces.
     */
    DocumentFilter morseToEnglish_DF = createDF(MTE_regex);
 
-   // set up GUI and DatagramSocket
-
    /**
-    *
+    * Constructor to build the client window components and set up the data socket
     */
    public Client()
    {
@@ -223,10 +221,9 @@ public class Client extends JFrame {
       } 
    } 
 
-   // wait for packets to arrive from Server, display packet contents
 
    /**
-    *
+    * Method to wait for packets to arrive from Server, display packet contents
     */
    public void waitForPackets()
    {
@@ -256,8 +253,8 @@ public class Client extends JFrame {
    // manipulates displayArea in the event-dispatch thread
 
    /**
-    *
-    * @param messageToDisplay
+    * Manipulates the displayArea in the event-dispatch thread, displays the message
+    * @param messageToDisplay String containing the message to dispatch to the displayArea
     */
    private void displayMessage(final String messageToDisplay)
    {
@@ -310,9 +307,9 @@ public class Client extends JFrame {
    }
 
    /**
-    *
-    * @param regex
-    * @return
+    * Creates a document filter based on the String with a regular expression for allowed characters
+    * @param regex String containing a regular expression of allowed characters
+    * @return DocumentFilter that will filter the text field it's applied to
     */
    private DocumentFilter createDF(String regex){
        return new DocumentFilter(){

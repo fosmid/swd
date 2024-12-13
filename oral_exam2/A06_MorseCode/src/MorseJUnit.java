@@ -14,8 +14,10 @@ public class MorseJUnit {
     }
 
     @ParameterizedTest(name = "run #{index} with [{arguments}]")
-    @CsvSource({"------------------, Error: please enter a valid Morse phrase", ".........., Error: please enter a valid Morse phrase",
-            "-- .-- ...   ---- ..- -----, Error: please enter a valid Morse phrase", ".-.-.-.--.-.-.-.-.-.-.-.--., Error: please enter a valid Morse phrase"})
+    @CsvSource({"------------------, Error: please enter a valid Morse phrase. Separate letters by one space and words by three spaces.",
+            ".........., Error: please enter a valid Morse phrase. Separate letters by one space and words by three spaces.",
+            "-- .-- ...   ---- ..- -----, Error: please enter a valid Morse phrase. Separate letters by one space and words by three spaces.",
+            ".-.-.-.--.-.-.-.-.-.-.-.--., Error: please enter a valid Morse phrase. Separate letters by one space and words by three spaces."})
     void invalidMorse(String invalidString, String error) {
         assertEquals(Morse.encode(invalidString), error);
     }

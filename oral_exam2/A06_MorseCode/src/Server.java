@@ -14,23 +14,23 @@ import java.net.SocketException;
  * for English-Morse translator back end.
  *
  * Modified from the examples provided in the Java textbook by
- * Deitel & Associates, Inc. and published by
- * Pearson Education, Inc. All Rights Reserved.
+ * Deitel and Associates, Inc. and published by
+ * Pearson Education, Inc. All Rights Reserved
  *
  */
 public class Server extends JFrame 
 {
    /**
-    *
+    * Display area for the messages received for debugging in the server class
     */
    private JTextArea displayArea; // displays packets received
    /**
-    *
+    * Datagram socket to connect to clients
     */
    private DatagramSocket socket; // socket to connect to client
 
    /**
-    *
+    * Server constructor that sets up the server window and the socket for data connection
     */
    //set up GUI and DatagramSocket
    public Server()
@@ -54,9 +54,8 @@ public class Server extends JFrame
    }
 
    /**
-    *
+    * Wait for packets to arrive, displays data, calls the Morse encoder, then sends it back to the client
      */
-   //wait for packets to arrive, display data and echo packet to client
    public void waitForPackets()
    {
       while (true) 
@@ -91,13 +90,14 @@ public class Server extends JFrame
    }
 
    /**
-    *
+    * Sends the specified packet to the client.
+    * @param receivePacket the packet specified for sending
     */
    //echo packet to client
    private void sendPacketToClient(DatagramPacket receivePacket) 
       throws IOException
    {
-      displayMessage("\n\nEcho data to client...");
+      displayMessage("\n\nSending data to client...");
 
       // create packet to send
       DatagramPacket sendPacket = new DatagramPacket(
@@ -109,8 +109,8 @@ public class Server extends JFrame
    }
 
    /**
-    *
-    * @param messageToDisplay
+    * Manipulates the displayArea in the event-dispatch thread, displays the message
+    * @param messageToDisplay String containing the message to dispatch to the displayArea
     */
    // manipulates displayArea in the event-dispatch thread
    private void displayMessage(final String messageToDisplay)
