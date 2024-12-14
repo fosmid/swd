@@ -13,7 +13,7 @@ public class Producer implements Runnable {
 
    // store values from 1 to 10 in sharedLocation
    @Override
-   public void run() {                           
+   public void run() {
       int sum = 0;
 
       for (int count = 1; count <= 10; count++) {

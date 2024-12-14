@@ -13,7 +13,7 @@ public class Consumer implements Runnable {
 
    // read sharedLocation's value 10 times and sum the values
    @Override
-   public void run() {                                       
+   public void run() {
       int sum = 0;
 
       for (int count = 1; count <= 10; count++) {

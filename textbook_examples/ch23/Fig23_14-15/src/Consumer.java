@@ -24,7 +24,7 @@ public class Consumer implements Runnable {
          } 
          catch (InterruptedException exception) {
             Thread.currentThread().interrupt(); 
-         } 
+         }
       } 
 
       System.out.printf("%n%s %d%n%s%n", 
