@@ -52,5 +52,5 @@ public class Fish {
     public double getLength() { return length;}
 
     public String info() { return fishName + "\t" + fishType + "\t" + weight + "\t" + length
-    + "\t" + dock + "\t" + plant + "\t" + truck + "\t" + defects + "\n";}
+    + "\t" + dock + "\t" + plant + "\t" + truck + "\t" + defects;}
 }

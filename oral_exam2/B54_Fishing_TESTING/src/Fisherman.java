@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.TimeUnit;
 
 public class Fisherman implements Runnable {
     private final ArrayBlockingQueue<Fish> dock1Buffer;// reference to shared object
@@ -66,19 +67,19 @@ public class Fisherman implements Runnable {
                     for (Fish newFish : boatStock) {
                         if (newFish.getType().equals("Salmonidae")) {
                             newFish.setDock(1);
-                            dock1Buffer.offer(newFish);
+                            dock1Buffer.offer(newFish, 15, TimeUnit.SECONDS);
                             //System.out.println(newFish.getType() + " went to Dock 1");
                         } else if (newFish.getType().equals("Scombridae")) {
                             newFish.setDock(2);
-                            dock2Buffer.offer(newFish);
+                            dock2Buffer.offer(newFish, 15, TimeUnit.SECONDS);
                             //System.out.println(newFish.getType() + " went to Dock 2");
                         } else if (newFish.getType().equals("Cod")) {
                             newFish.setDock(3);
-                            dock3Buffer.offer(newFish);
+                            dock3Buffer.offer(newFish, 15, TimeUnit.SECONDS);
                             //System.out.println(newFish.getType() + " went to Dock 3");
                         } else if (newFish.getType().equals("Perch")) {
                             newFish.setDock(4);
-                            dock4Buffer.offer(newFish);
+                            dock4Buffer.offer(newFish, 15, TimeUnit.SECONDS);
                             //System.out.println(newFish.getType() + " went to Dock 4");
                         }
                     }

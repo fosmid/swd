@@ -27,38 +27,30 @@ public class FishPlant implements Runnable{
 
     @Override
     public void run(){
-        while (!exit){
+        label: while (!exit){
             while (Truck.finished.contains(false)) {
                 try {
                     Fish newFish = plantBuffer.take();
-                    while (Objects.isNull(newFish) || newFish.getDefect()) {
-                        //just keep tossing the defective fish
-                        //System.out.println("FISH TOSSED");
-                        newFish = plantBuffer.take();
-                        System.out.println("FISH TAKEN FROM PLANT BUFFER");
-                    }
                     //set plantnumber
                     newFish.setPlant(plantNum);
                     //sleep while processing
                     //System.out.println("PLANT SLEEPING WHILE PROCESSING");
                     Thread.sleep(generator.nextInt(3000));
-
-                    if (newFish.getType().equals("DONE")){
+                    if (newFish.getDefect()){
+                    }
+                    else if (newFish.getType().equals("DONE") && !doneReceived){
                         doneReceived = true;
-                        Thread.sleep(7000);
-                    } else if (newFish.getWeight() > 5.00 && newFish.getLength() > 19.00) {
-                        System.out.println("FISH TO TRUCK 1");
+                        Thread.sleep(3000);
+                    }
+                    else if (newFish.getType().equals("DONE") && doneReceived){
+                        truck1Buffer.offer(newFish);
+                        truck2Buffer.offer(newFish);
+                    }else if (newFish.getWeight() > 5.00 && newFish.getLength() > 19.00) {
+                        //System.out.println("FISH TO TRUCK 1");
                         truck1Buffer.offer(newFish);
                     } else {
-                        System.out.println("FISH TO TRUCK 2");
+                        //System.out.println("FISH TO TRUCK 2");
                         truck2Buffer.offer(newFish);
-                    }
-
-                    if (doneReceived && truck1Buffer.isEmpty() && truck2Buffer.isEmpty()){
-                        newFish = new Fish("DONE");
-                        truck1Buffer.offer(newFish);
-                        truck2Buffer.offer(newFish);
-                        exit = true;
                     }
 
                 } catch (InterruptedException e) {
