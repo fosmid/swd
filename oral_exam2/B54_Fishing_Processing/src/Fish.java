@@ -16,16 +16,10 @@ public class Fish {
             this.fishName = info[0];
 
             switch (info[0]) {
-                case "Salmon" -> fishType = "Salmonidae";
-                case "Rainbow Trout" -> fishType = "Salmonidae";
-                case "Lake Whitefish" -> fishType = "Salmonidae";
-                case "Tuna" -> fishType = "Scombridae";
-                case "Mackerel" -> fishType = "Scombridae";
-                case "Atlantic Cod" -> fishType = "Cod";
-                case "Haddock" -> fishType = "Cod";
-                case "Yellow Perch" -> fishType = "Perch";
-                case "Tilapia" -> fishType = "Perch";
-                case "Walleye" -> fishType = "Perch";
+                case "Salmon", "Lake Whitefish", "Rainbow Trout" -> fishType = "Salmonidae";
+                case "Tuna", "Mackerel" -> fishType = "Scombridae";
+                case "Atlantic Cod", "Haddock" -> fishType = "Cod";
+                case "Yellow Perch", "Tilapia", "Walleye" -> fishType = "Perch";
             }
 
             this.weight = Double.parseDouble(info[1]);
@@ -56,4 +50,7 @@ public class Fish {
 
     public double getWeight() { return weight;}
     public double getLength() { return length;}
+
+    public String info() { return fishName + "\t" + fishType + "\t" + weight + "\t" + length
+    + "\t" + dock + "\t" + plant + "\t" + truck + "\t" + defects;}
 }

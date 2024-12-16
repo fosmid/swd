@@ -1,29 +1,36 @@
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.TimeUnit;
 
-public class Dock implements Runnable{
-    private final Buffer dockLoader;
+public class Dock implements Runnable {
+    private final ArrayBlockingQueue<Fish> dockLoader;
     private final int dockSize = 3;
-    private final Buffer plantBuffer;
+    private final ArrayBlockingQueue<Fish> plantBuffer;
     private final int dockNumber;
+    private boolean exit = false;
 
-    Dock(Buffer dockBuffer, Buffer plantBuffer, int dockNum){
+    Dock(ArrayBlockingQueue<Fish> dockBuffer, ArrayBlockingQueue<Fish> plantBuffer, int dockNum) {
         this.dockLoader = dockBuffer;
         this.plantBuffer = plantBuffer;
         this.dockNumber = dockNum;
     }
-    @Override
-    public void run(){
-        try{
-            Fish newFish = dockLoader.blockingGet();
-            plantBuffer.blockingPut(newFish);
-            if (newFish.getType().equals("DONE")){
-                System.out.println("DOCK THREAD INTERRUPTED ON PURPOSE");
-                Thread.currentThread().interrupt();
-            }
-        }
-        catch (InterruptedException e){
-            Thread.currentThread().interrupt();
-        }
 
+    @Override
+    public void run() {
+        while (!exit){
+            while (Truck.finished.contains(false)) {
+                try {
+                    Fish newFish = dockLoader.take();
+                    newFish.setDock(dockNumber);
+                    //System.out.println("FISH TAKEN FROM DOCK");
+                    plantBuffer.offer(newFish, 15, TimeUnit.SECONDS);
+                    //System.out.println("FISH PUT IN PLANT");
+
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            exit = true;
+            break;
+        }
     }
 }
