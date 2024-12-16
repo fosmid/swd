@@ -30,7 +30,8 @@ public class DockManager implements Runnable{
                     dock2Buffer.blockingPut(newFish);
                     dock3Buffer.blockingPut(newFish);
                     dock4Buffer.blockingPut(newFish);
-                    break;
+                    System.out.println("DOCK MANAGER THREAD INTERRUPTED ON PURPOSE");
+                    Thread.currentThread().interrupt();
                 }
                 else if (newFish.getType().equals("Salmonidae")) {
                     newFish.setDock(1);
@@ -54,7 +55,5 @@ public class DockManager implements Runnable{
                 Thread.currentThread().interrupt();
             }
         }
-        System.out.println("DOCK MANAGER THREAD INTERRUPTED ON PURPOSE");
-        Thread.currentThread().interrupt();
     }
 }

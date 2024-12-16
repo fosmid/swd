@@ -21,9 +21,9 @@ public class BoatBuffer implements Buffer {
             }
             if (fish.getType().equals("DONE")){
                 moreFish = false;
-                System.out.println("SLEEPING");
-                Thread.sleep(generator.nextInt(4000-1000+1)+1000);
                 docking = true;
+                System.out.println("FISH DONE");
+                boat.put(fish);
                 notifyAll();
             }
             boat.put(fish);// add fish to the buffer

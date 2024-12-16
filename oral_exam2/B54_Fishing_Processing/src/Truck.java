@@ -4,10 +4,9 @@ import java.util.concurrent.ArrayBlockingQueue;
 public class Truck implements Runnable{
     private int truckNum;
     private Buffer truckBuffer;
-    private final ArrayBlockingQueue<Fish> truckload;
+    private final ArrayList<Fish> truckload = new ArrayList<>();
 
     Truck(Buffer input, int num){
-        truckload = new ArrayBlockingQueue<>(4);
         truckBuffer = input;
         truckNum = num;
     }
@@ -16,9 +15,9 @@ public class Truck implements Runnable{
     public void run(){
         try{
             Fish newFish = truckBuffer.blockingGet();
-            while ((!truckload.isEmpty() || truckload.size() != 4) && newFish.getType().equals("DONE")){
+            while (!newFish.getType().equals("DONE")){
                 newFish.setTruck(truckNum);
-                truckload.put(newFish);
+                truckload.add(newFish);
                 newFish = truckBuffer.blockingGet();
             }
             //display the fish we have

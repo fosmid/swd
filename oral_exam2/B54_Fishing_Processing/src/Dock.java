@@ -16,6 +16,10 @@ public class Dock implements Runnable{
         try{
             Fish newFish = dockLoader.blockingGet();
             plantBuffer.blockingPut(newFish);
+            if (newFish.getType().equals("DONE")){
+                System.out.println("DOCK THREAD INTERRUPTED ON PURPOSE");
+                Thread.currentThread().interrupt();
+            }
         }
         catch (InterruptedException e){
             Thread.currentThread().interrupt();

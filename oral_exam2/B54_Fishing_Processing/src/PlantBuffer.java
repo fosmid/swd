@@ -3,11 +3,29 @@ import java.util.concurrent.ArrayBlockingQueue;
 public class PlantBuffer implements Buffer{
     private final ArrayBlockingQueue<Fish> plantStorage;
     private boolean unloading = false;
+    private int PLANT_SIZE = 5;
 
     PlantBuffer(){
-        plantStorage = new ArrayBlockingQueue<Fish>(20);
+        plantStorage = new ArrayBlockingQueue<Fish>(PLANT_SIZE);
     }
 
+    @Override
+    public void blockingPut(Fish fish)
+            throws InterruptedException {
+
+        plantStorage.put(fish);// add fish to the buffer
+        System.out.println("FISH PUT IN PLANT");
+
+    } // end method blockingPut; releases lock on SynchronizedBuffer
+
+    // return value from buffer
+    @Override
+    public Fish blockingGet() throws InterruptedException {
+        System.out.println("GETTING FROM PLANT");
+        return plantStorage.take();
+
+    } // end method blockingGet; releases lock on SynchronizedBuffer
+    /*@Override
     // place value into buffer
     public synchronized void blockingPut(Fish fish)
             throws InterruptedException {
@@ -18,15 +36,12 @@ public class PlantBuffer implements Buffer{
         }
         plantStorage.put(fish);// add fish to the buffer
         System.out.println("FISH PUT IN PLANT");
-        // indicate fisherman cannot store more fish
-        // until the docks retrieve the fish
+
         if (!plantStorage.isEmpty()){
-            //when the buffer is full, wait 1-4 seconds of a random amount of time
             //tell all the trucks to come get
             unloading = true;
             System.out.println("NOTIFYING TRUCK TO GET FROM PLANT");
-            notifyAll();
-            wait();// tell waiting thread(s) to enter runnable state
+            notifyAll();// tell waiting thread(s) to enter runnable state
         }
 
     } // end method blockingPut; releases lock on SynchronizedBuffer
@@ -37,7 +52,7 @@ public class PlantBuffer implements Buffer{
         // while no data to read, place thread in waiting state
         while (!unloading) {
             // output thread information and buffer information, then wait
-            System.out.println("waiting to get from plantbuffer");
+            System.out.println("WAITING TO TAKE FROM PLANT");
             wait();
         }
 
@@ -45,10 +60,11 @@ public class PlantBuffer implements Buffer{
         if (plantStorage.isEmpty()) {
             unloading = false;
             // tell waiting thread(s) to enter runnable state
-            System.out.println("notifying that plant buffer is empty");
+            System.out.println("PLANT EMPTY");
             notifyAll();
-            wait();
         }
+
+        System.out.println("TAKEN FROM PLANT");
         return plantStorage.take();
-    }
+    }*/
 }
