@@ -7,11 +7,11 @@ public class Fish {
     private int dock = -1;
     private int plant = -1;
     private int truck = -1;
+
     public Fish(String line) {
-        if (line.equals("DONE")){
+        if (line.equals("DONE")) {
             this.fishType = "DONE";
-        }
-        else{
+        } else {
             String info[] = line.split(",");
             this.fishName = info[0];
 
@@ -25,32 +25,47 @@ public class Fish {
             this.weight = Double.parseDouble(info[1]);
             this.length = Double.parseDouble(info[2]);
 
-            if (info[3].equals("Y")){defects = true;}
-            else if (info[3].equals("N")){ defects = false;}
+            if (info[3].equals("Y")) {
+                defects = true;
+            } else if (info[3].equals("N")) {
+                defects = false;
+            }
 
         }
     }
 
-    public void setDock(int number){
+    public void setDock(int number) {
         this.dock = number;
     }
 
-    public void setPlant(int number){
+    public void setPlant(int number) {
         this.plant = number;
     }
 
-    public void setTruck(int number){
+    public void setTruck(int number) {
         this.truck = number;
     }
 
-    public String getType(){
+    public String getType() {
         return fishType;
     }
-    public boolean getDefect() { return defects; };
 
-    public double getWeight() { return weight;}
-    public double getLength() { return length;}
+    public boolean getDefect() {
+        return defects;
+    }
 
-    public String info() { return fishName + "\t" + fishType + "\t" + weight + "\t" + length
-    + "\t" + dock + "\t" + plant + "\t" + truck;};
+    ;
+
+    public double getWeight() {
+        return weight;
+    }
+
+    public double getLength() {
+        return length;
+    }
+
+    public String info() {
+        return fishName + "\t" + fishType + "\t" + weight + "\t" + length
+                + "\t" + dock + "\t" + plant + "\t" + truck;
+    }
 }

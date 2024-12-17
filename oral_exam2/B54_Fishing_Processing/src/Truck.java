@@ -2,14 +2,12 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class Truck implements Runnable{
     private int truckNum;
     private ArrayBlockingQueue<Fish> truckBuffer;
     private final ArrayList<Fish> truckload = new ArrayList<>();
     public volatile static List<Boolean> finished = new ArrayList<>(List.of(false, false, false, false));
-    //private volatile boolean printed;
     private static final Object lock = new Object();
 
     Truck(ArrayBlockingQueue<Fish> input, int num){
@@ -35,10 +33,14 @@ public class Truck implements Runnable{
                 }
             }
            printFish();
+            //System.out.println("TRUCK THREAD INTERRUPTED");
+
+            Thread.currentThread().interrupt();
 
         } catch(InterruptedException e){
-            throw new RuntimeException(e);
+            //System.out.println("TRUCK THREAD INTERRUPTED");
 
+            Thread.currentThread().interrupt();
         }
     }
 
@@ -52,7 +54,6 @@ public class Truck implements Runnable{
                 System.out.println(fish.info());
             }
         }
-        Thread.currentThread().interrupt();
     }
 }
 

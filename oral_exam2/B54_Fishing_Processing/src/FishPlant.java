@@ -24,8 +24,7 @@ public class FishPlant implements Runnable{
 
     @Override
     public void run(){
-        label: while (!exit){
-            while (Truck.finished.contains(false)) {
+            while (true) {
                 try {
                     Fish newFish = plantBuffer.take();
                     //set plantnumber
@@ -41,6 +40,8 @@ public class FishPlant implements Runnable{
                     else if (newFish.getType().equals("DONE") && doneReceived){
                         truck1Buffer.put(newFish);
                         truck2Buffer.put(newFish);
+                        Thread.currentThread().interrupt();
+                        break;
                     }else if (newFish.getWeight() > 5.00 && newFish.getLength() > 19.00) {
                         //System.out.println("FISH TO TRUCK 1");
                         truck1Buffer.put(newFish);
@@ -49,13 +50,9 @@ public class FishPlant implements Runnable{
                         truck2Buffer.put(newFish);
                     }
 
-
                 } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
+                    System.out.println("PLANT THREAD INTERRUPTED");
                 }
             }
-            break;
-        }
-        //Thread.currentThread().interrupt();
     }
 }

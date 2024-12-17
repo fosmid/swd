@@ -47,7 +47,6 @@ public class Main {
         service.execute(new Truck(truckBuffer4, 4));
 
         service.shutdown();
-        service.awaitTermination(30, TimeUnit.SECONDS);
-
+        service.awaitTermination(10, TimeUnit.SECONDS);
     }
 }

@@ -85,13 +85,16 @@ public class Fisherman implements Runnable {
                     }
                     boatStock.clear();
                 }
-                System.out.println("FINISHED WITH FISH");
+                //]System.out.println("FINISHED WITH FISH");
                 Fish newFish = new Fish("DONE");
                 dock1Buffer.offer(newFish);
                 dock2Buffer.offer(newFish);
                 dock3Buffer.offer(newFish);
                 dock4Buffer.offer(newFish);
                 exit = true;
+                //System.out.println("TRUCK THREAD INTERRUPTED");
+
+                Thread.currentThread().interrupt();
             } catch (InterruptedException e) {
                 System.out.println("FISHERMAN THREAD INTERRUPTED");
 
@@ -99,6 +102,5 @@ public class Fisherman implements Runnable {
             }
             break;
         }
-        Thread.currentThread().interrupt();
     }
 }
