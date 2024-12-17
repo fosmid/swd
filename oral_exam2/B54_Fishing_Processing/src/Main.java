@@ -1,13 +1,15 @@
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Scanner;
+
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 
-
+/**
+ * Main class for running fish processing. Creates all objects, executor service, and defines the size
+ * of the buffers.
+ * @author fostermiddleton
+ */
 public class Main {
     public static void main(String[] args) throws InterruptedException {
 
