@@ -22,7 +22,7 @@ public class Dock implements Runnable {
                     Fish newFish = dockLoader.take();
                     newFish.setDock(dockNumber);
                     //System.out.println("FISH TAKEN FROM DOCK");
-                    plantBuffer.offer(newFish, 15, TimeUnit.SECONDS);
+                    plantBuffer.offer(newFish, 20, TimeUnit.SECONDS);
                     //System.out.println("FISH PUT IN PLANT");
 
                 } catch (InterruptedException e) {
@@ -32,5 +32,6 @@ public class Dock implements Runnable {
             exit = true;
             break;
         }
+        Thread.currentThread().interrupt();
     }
 }

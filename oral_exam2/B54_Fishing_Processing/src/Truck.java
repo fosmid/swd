@@ -2,13 +2,15 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class Truck implements Runnable{
     private int truckNum;
     private ArrayBlockingQueue<Fish> truckBuffer;
     private final ArrayList<Fish> truckload = new ArrayList<>();
-    public static List<Boolean> finished = new ArrayList<>(List.of(false, false, false, false));
-    boolean exit = false;
+    public volatile static List<Boolean> finished = new ArrayList<>(List.of(false, false, false, false));
+    //private volatile boolean printed;
+    private static final Object lock = new Object();
 
     Truck(ArrayBlockingQueue<Fish> input, int num){
         truckBuffer = input;
@@ -17,42 +19,41 @@ public class Truck implements Runnable{
 
     @Override
     public void run(){
-            while (finished.contains(false)){
-                try
-                {
-                    Fish newFish = truckBuffer.take();
-                    newFish.setTruck(truckNum);
+        try {
+            while (!finished.get(truckNum - 1)) {
+                Fish newFish = truckBuffer.take();
+                newFish.setTruck(truckNum);
 
-                    //if it says done, store it
-                    if (newFish.getType().equals("DONE")){
-                        finished.set(truckNum-1,true);
+                //if it says done, store it
+                if (newFish.getType().equals("DONE")) {
+                    synchronized (finished){
+                        finished.set(truckNum - 1, true);
                     }
-                    else{
-                        truckload.add(newFish);
-                        //safePrintln("FISH ADDED TO TRUCKLOAD " + truckNum);
-                        //safePrintln(finished.toString());
-                    }
-
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
+                    //System.out.println(finished);
+                } else {
+                    truckload.add(newFish);
                 }
             }
-            while (!exit) {
-                //display the fish we have
-                //then terminate
+           printFish();
 
-                safePrintln("TRUCK " + truckNum + "\n" + "fish" + "\t\t" + "type" + "\t\t" + "weight" + "\t" + "length"
-                    + "\t" + "dock" + "\t" + "plant" + "\t" + "truck" + "\n");
-                for (Fish fish : truckload) {
-                safePrintln(fish.info());
-                }
-                exit = true;
-            }
-            Thread.currentThread().interrupt();
-    }
-    public void safePrintln(String s) {
-        synchronized (System.out) {
-            System.out.printf(s + "\n");
+        } catch(InterruptedException e){
+            throw new RuntimeException(e);
+
         }
     }
+
+    public void printFish() throws InterruptedException
+    {
+        synchronized (lock)
+        {
+            System.out.println("TRUCK " + truckNum + "\n" + "fish" + "\t" + "type" + "\t" + "weight" + "\t" + "length"
+                    + "\t" + "dock" + "\t" + "plant" + "\t" + "truck");
+            for (Fish fish : truckload) {
+                System.out.println(fish.info());
+            }
+        }
+        Thread.currentThread().interrupt();
+    }
 }
+
+

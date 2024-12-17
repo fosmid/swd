@@ -1,8 +1,5 @@
 import java.security.SecureRandom;
-import java.sql.Time;
-import java.util.Objects;
 import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.TimeUnit;
 
 public class FishPlant implements Runnable{
     private ArrayBlockingQueue<Fish> plantBuffer;
@@ -36,27 +33,29 @@ public class FishPlant implements Runnable{
                     //sleep while processing
                     //System.out.println("PLANT SLEEPING WHILE PROCESSING");
                     Thread.sleep(generator.nextInt(3000));
-                    if (newFish.getDefect()){
-                    }
+                    if (newFish.getDefect()){}
                     else if (newFish.getType().equals("DONE") && !doneReceived){
+                        Thread.sleep(generator.nextInt(500));
                         doneReceived = true;
-                        Thread.sleep(3000);
                     }
                     else if (newFish.getType().equals("DONE") && doneReceived){
-                        truck1Buffer.offer(newFish);
-                        truck2Buffer.offer(newFish);
+                        truck1Buffer.put(newFish);
+                        truck2Buffer.put(newFish);
                     }else if (newFish.getWeight() > 5.00 && newFish.getLength() > 19.00) {
                         //System.out.println("FISH TO TRUCK 1");
-                        truck1Buffer.offer(newFish);
+                        truck1Buffer.put(newFish);
                     } else {
                         //System.out.println("FISH TO TRUCK 2");
-                        truck2Buffer.offer(newFish);
+                        truck2Buffer.put(newFish);
                     }
+
 
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 }
             }
+            break;
         }
+        //Thread.currentThread().interrupt();
     }
 }

@@ -97,6 +97,8 @@ public class Fisherman implements Runnable {
 
                 Thread.currentThread().interrupt();
             }
+            break;
         }
+        Thread.currentThread().interrupt();
     }
 }

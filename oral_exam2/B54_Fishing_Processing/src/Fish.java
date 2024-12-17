@@ -25,8 +25,8 @@ public class Fish {
             this.weight = Double.parseDouble(info[1]);
             this.length = Double.parseDouble(info[2]);
 
-            if (info[3] == "Y"){defects = true;}
-            else if (info[3] == "N" ){ defects = false;}
+            if (info[3].equals("Y")){defects = true;}
+            else if (info[3].equals("N")){ defects = false;}
 
         }
     }
@@ -52,5 +52,5 @@ public class Fish {
     public double getLength() { return length;}
 
     public String info() { return fishName + "\t" + fishType + "\t" + weight + "\t" + length
-    + "\t" + dock + "\t" + plant + "\t" + truck + "\t" + defects;}
+    + "\t" + dock + "\t" + plant + "\t" + truck;};
 }
