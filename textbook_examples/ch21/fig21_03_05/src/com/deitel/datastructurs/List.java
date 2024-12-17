@@ -134,20 +134,31 @@ public class List<T> {
     }
 
     /**
-     *  21.21 (Recursively Search a List) Modify the List class of Fig. 21.3 to include method search that
-     *  recursively searches a linked-list object for a specified value. The method should return a reference
-     *  to the value if it’s found; otherwise, it should return null. Use your method in a test program that
-     *  creates a list of integers.
-     *  The program should prompt the user for a value to locate in the list.
+     * 21.21 (Recursively Search a List) Modify the List class of Fig. 21.3 to include method search that
+     * recursively searches a linked-list object for a specified value. The method should return a reference
+     * to the value if it’s found; otherwise, it should return null. Use your method in a test program that
+     * creates a list of integers.
+     * The program should prompt the user for a value to locate in the list.
      */
-    public ListNode<T> search(T searchItem, ListNode node){
+    public T search(T searchItem){
+        //private search function that starts at the first node of the list
+        return search(searchItem,firstNode);
+    }
+    private T search(T searchItem, ListNode node){
+        //if there's nothing in the list, there's nothing there
         if (isEmpty()){
             return null;
         }
-        else if (node == searchItem){
-            return node;
+        //if the node IS the search item, then it's there.
+        else if (node.data.equals(searchItem)){
+            return (T) node.data;
         }
-        else{ return search(searchItem, firstNode.nextNode);}
+        //if we've reached the end of the list
+        else if (node.nextNode == null){
+            return null;
+        }
+        //keep going down the list
+        else{ return search(searchItem, node.nextNode);}
     }
 } // end class List<T>
 

@@ -4,6 +4,10 @@
 import com.deitel.datastructurs.EmptyListException;
 import com.deitel.datastructurs.List;
 
+import java.security.SecureRandom;
+import java.util.Scanner;
+
+
 public class ListTest {
     public static void main(String[] args) {
         List<Integer> list = new List<>();
@@ -18,16 +22,52 @@ public class ListTest {
         list.insertAtBack(5);
         list.print();
 
-        // remove objects from list; print after each removal
+        //test the search out
         try {
-            int searchItem = 2;
-            list.search(2,list.getFirstNode());
-            System.out.printf("%n%d search%n", searchItem);
+            list.print();
+            int searchItem = 7;
+            Integer result = list.search(searchItem);
+            System.out.printf("%n%d search: result %d%n", searchItem, result);
             list.print();
 
         } catch (EmptyListException emptyListException) {
             emptyListException.printStackTrace();
         }
+
+        List<Integer> randomList = new List<>();
+        SecureRandom generator = new SecureRandom();
+        //get user searches
+        for (int i=0; i<25; i++){
+            randomList.insertAtFront(generator.nextInt(99));
+
+        }
+
+        Scanner sc = new Scanner(System.in);
+        String input="";
+        System.out.println("");
+        Integer searchInt = null;
+        while (!input.equalsIgnoreCase("exit")){
+            System.out.println("What number would you like to search the list for? Type 'exit' to stop searching.");
+            input = sc.nextLine();
+            if (input.equalsIgnoreCase("exit")){break;}
+            try{
+                searchInt = Integer.parseInt(input);
+            }
+            catch(NumberFormatException e){
+
+               System.out.println("Please enter digits only.");
+               continue;
+            }
+
+            Integer result = randomList.search(searchInt);
+            System.out.printf("%nYou searched for %d. Result: %d%n", searchInt, result);
+            if (result == null){
+                System.out.println("Number not found.");
+            }
+            else { System.out.println("Number found!");}
+
+        }
+
     }
 } // end class ListTest
 
