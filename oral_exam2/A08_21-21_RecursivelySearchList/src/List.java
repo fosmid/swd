@@ -128,9 +128,6 @@ public class List<T> {
         System.out.println();
     }
 
-    public ListNode<T> getFirstNode() {
-        return firstNode;
-    }
 
     /**
      * 21.21 (Recursively Search a List) Modify the List class of Fig. 21.3 to include method search that

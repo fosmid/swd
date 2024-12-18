@@ -87,8 +87,6 @@ public class ListTest {
             else { System.out.println("Number found!");}
 
         }
-
-        System.out.println("The list was: ");
         randomList.print();
     }
 } // end class ListTest
