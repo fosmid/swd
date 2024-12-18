@@ -26,7 +26,7 @@ public class Truck implements Runnable{
     /**
      * Object for synchronizing the printFish method.
      */
-    private static final Object lock = new Object();
+    private static volatile Object lock = new Object();
 
     /**
      * Truck constructor; takes the buffer that connects it to the plant and the number of the truck

@@ -46,7 +46,7 @@ public class Dock implements Runnable {
                 Fish newFish = dockLoader.take();
                 newFish.setDock(dockNumber);
                 //System.out.println("FISH TAKEN FROM DOCK");
-                plantBuffer.offer(newFish, 15, TimeUnit.SECONDS);
+                plantBuffer.put(newFish);
                 //System.out.println("FISH PUT IN PLANT");
                 if (newFish.getType().equals("DONE")){
                     //System.out.println("DOCK THREAD INTERRUPTED");

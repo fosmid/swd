@@ -108,19 +108,19 @@ public class Fisherman implements Runnable {
                     for (Fish newFish : boatStock) {
                         if (newFish.getType().equals("Salmonidae")) {
                             newFish.setDock(1);
-                            dock1Buffer.offer(newFish, 15, TimeUnit.SECONDS);
+                            dock1Buffer.put(newFish);
                             //System.out.println(newFish.getType() + " went to Dock 1");
                         } else if (newFish.getType().equals("Scombridae")) {
                             newFish.setDock(2);
-                            dock2Buffer.offer(newFish, 15, TimeUnit.SECONDS);
+                            dock2Buffer.put(newFish);
                             //System.out.println(newFish.getType() + " went to Dock 2");
                         } else if (newFish.getType().equals("Cod")) {
                             newFish.setDock(3);
-                            dock3Buffer.offer(newFish, 15, TimeUnit.SECONDS);
+                            dock3Buffer.put(newFish);
                             //System.out.println(newFish.getType() + " went to Dock 3");
                         } else if (newFish.getType().equals("Perch")) {
                             newFish.setDock(4);
-                            dock4Buffer.offer(newFish, 15, TimeUnit.SECONDS);
+                            dock4Buffer.put(newFish);
                             //System.out.println(newFish.getType() + " went to Dock 4");
                         }
                     }
