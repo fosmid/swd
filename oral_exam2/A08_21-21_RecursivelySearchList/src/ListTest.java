@@ -7,7 +7,15 @@ import com.deitel.datastructurs.List;
 import java.security.SecureRandom;
 import java.util.Scanner;
 
-
+/**
+ * ListTest class modified from that class by Deitel and Associates, Inc. that
+ * implements and tests the List class, also by Deitel, from Fig. 21.3.
+ * This class tests the list constructed with print statements,
+ * and then also acquries user input for search items for a randomly constructed
+ * List.
+ *
+ * @author
+ */
 public class ListTest {
     public static void main(String[] args) {
         List<Integer> list = new List<>();
@@ -24,11 +32,15 @@ public class ListTest {
 
         //test the search out
         try {
+            //not present
             list.print();
             int searchItem = 7;
             Integer result = list.search(searchItem);
+            //should be null
             System.out.printf("%n%d search: result %d%n", searchItem, result);
             list.print();
+
+            //
 
         } catch (EmptyListException emptyListException) {
             emptyListException.printStackTrace();
@@ -49,7 +61,9 @@ public class ListTest {
         while (!input.equalsIgnoreCase("exit")){
             System.out.println("What number would you like to search the list for? Type 'exit' to stop searching.");
             input = sc.nextLine();
+            //quit if user requests to quit
             if (input.equalsIgnoreCase("exit")){break;}
+            //validate input
             try{
                 searchInt = Integer.parseInt(input);
             }
@@ -58,7 +72,7 @@ public class ListTest {
                System.out.println("Please enter digits only.");
                continue;
             }
-
+            //search the list
             Integer result = randomList.search(searchInt);
             System.out.printf("%nYou searched for %d. Result: %d%n", searchInt, result);
             if (result == null){
@@ -68,6 +82,8 @@ public class ListTest {
 
         }
 
+        System.out.println("The list was: ");
+        randomList.print();
     }
 } // end class ListTest
 
