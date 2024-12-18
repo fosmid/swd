@@ -128,10 +128,10 @@ public class Fisherman implements Runnable {
                 }
                 //]System.out.println("FINISHED WITH FISH");
                 Fish newFish = new Fish("DONE");
-                dock1Buffer.offer(newFish);
-                dock2Buffer.offer(newFish);
-                dock3Buffer.offer(newFish);
-                dock4Buffer.offer(newFish);
+                dock1Buffer.put(newFish);
+                dock2Buffer.put(newFish);
+                dock3Buffer.put(newFish);
+                dock4Buffer.put(newFish);
                 //System.out.println("TRUCK THREAD INTERRUPTED");
 
                 Thread.currentThread().interrupt();
