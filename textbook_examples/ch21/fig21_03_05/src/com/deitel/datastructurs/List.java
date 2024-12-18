@@ -129,21 +129,36 @@ public class List<T> {
         System.out.println();
     }
 
-    public ListNode<T> getFirstNode() {
-        return firstNode;
-    }
-
-    /**
+    /*
      * 21.21 (Recursively Search a List) Modify the List class of Fig. 21.3 to include method search that
      * recursively searches a linked-list object for a specified value. The method should return a reference
      * to the value if it’s found; otherwise, it should return null. Use your method in a test program that
      * creates a list of integers.
      * The program should prompt the user for a value to locate in the list.
      */
+
+    /**
+     * Public version of the search function. Takes just the thing to be searched
+     * and then passes it to the inner class search function that accesses
+     * the first list node.
+     * @param searchItem item to be searched for; in the ListTest case, an Integer
+     * @return the T object received from the private recursive search function
+     */
     public T search(T searchItem){
         //private search function that starts at the first node of the list
         return search(searchItem,firstNode);
     }
+
+    /**
+     * Private inner class search function. Accesses the firstNode private item
+     * of a list class to begin the search. Returns null if: the list is empty,
+     * the current node is the last node. Returns the node data if the current node is
+     * equal to the search term. Calls the function again on the next node if none of
+     * the above apply, going through the whole list recursively.
+     * @param searchItem term to be searched for
+     * @param node listnode object to be searched
+     * @return null, the node data that is equal to the search term, or a recursive function call to search next node.
+     */
     private T search(T searchItem, ListNode node){
         //if there's nothing in the list, there's nothing there
         if (isEmpty()){

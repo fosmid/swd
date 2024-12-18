@@ -14,7 +14,7 @@ import java.util.Scanner;
  * and then also acquries user input for search items for a randomly constructed
  * List.
  *
- * @author
+ * @author KJ Foster-Middleton
  */
 public class ListTest {
     public static void main(String[] args) {
@@ -22,13 +22,13 @@ public class ListTest {
 
         // insert integers in list
         list.insertAtFront(-1);
-        list.print();
+        //list.print();
         list.insertAtFront(0);
-        list.print();
+        //list.print();
         list.insertAtBack(1);
-        list.print();
+        //list.print();
         list.insertAtBack(5);
-        list.print();
+        //list.print();
 
         //test the search out
         try {
@@ -40,7 +40,13 @@ public class ListTest {
             System.out.printf("%n%d search: result %d%n", searchItem, result);
             list.print();
 
-            //
+            //present
+            list.print();
+            searchItem = -1;
+            result = list.search(searchItem);
+            //should be -1
+            System.out.printf("%n%d search: result %d%n", searchItem, result);
+            list.print();
 
         } catch (EmptyListException emptyListException) {
             emptyListException.printStackTrace();
