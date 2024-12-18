@@ -296,6 +296,11 @@ public class QuizController {
      */
     @FXML
     private Label scoreBox;
+    /**
+     * Tab to refer to the scoring tab, enabled after submission.
+     */
+    @FXML
+    private Tab scoreTab;
 
 
     /**
@@ -458,6 +463,10 @@ public class QuizController {
             {q5Correct.get(i).setVisible(true); score+=0.5;}
             else{q5Correct.get(i).setFill(Paint.valueOf("e100004f")); q5Correct.get(i).setVisible(true); }
         }
+
+        //make scoretab visible and move to it
+        scoreTab.setDisable(false);
+        tabPane.getSelectionModel().select(6);
 
         String score_string = String.format("%.2f", score);
         scoreBox.setText(score_string);
