@@ -18,6 +18,11 @@ public class Main {
     public static void main(String[] args) {
         //initialize static zoo object
         myZoo = new Zoo();
+        myZoo.addAnimal(new Bird("Sweetie", "7", Bird.allowed_species[0]));
+        myZoo.addAnimal(new Zebra("Fiona", "16", Zebra.allowed_species[1], "apples"));
+        myZoo.addAnimal(new Lion("Jeremy", "10", "male", "old tires"));
+        myZoo.addAnimal(new Snake("Popcorn", "2", "14 in", "hognose"));
+
         //instantiate scanner for user input
         Scanner scan = new Scanner(System.in);
 

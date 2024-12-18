@@ -23,10 +23,6 @@ public class Zoo {
      */
     Zoo(){
         animals = new ArrayList<>();
-        animals.add(new Bird("Sweetie", "7", Bird.allowed_species[0]));
-        animals.add(new Zebra("Fiona", "16", Zebra.allowed_species[1], "apples"));
-        animals.add(new Lion("Jeremy", "10", "male", "old tires"));
-        animals.add(new Snake("Popcorn", "2", "14 in", "hognose"));
     }
 
     /**
