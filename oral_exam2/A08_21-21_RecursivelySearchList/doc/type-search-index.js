@@ -1,1 +1,1 @@
-typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"com.deitel.datastructurs","l":"List"},{"p":"com.deitel.datastructurs","l":"ListNode"}];updateSearchResults();
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"<Unnamed>","l":"List"},{"p":"<Unnamed>","l":"ListNode"},{"p":"<Unnamed>","l":"ListTest"}];updateSearchResults();
