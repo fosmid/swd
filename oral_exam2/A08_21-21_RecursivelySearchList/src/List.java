@@ -138,7 +138,11 @@ public class List<T> {
      */
     public T search(T searchItem){
         //private search function that starts at the first node of the list
-        return search(searchItem,firstNode);
+        if (isEmpty()){
+            return null;
+        }
+        else{
+        return search(searchItem,firstNode);}
     }
     private T search(T searchItem, ListNode node){
         //if there's nothing in the list, there's nothing there
