@@ -2,7 +2,7 @@
  * Reptile class that extends Animal. Contains the class specific String objects of color and origin, which
  * describe the kind of reptile it is.
  */
-public class Reptile extends Animal{
+abstract class Reptile extends Animal{
     /**
      * String containing the descriptive color of the Reptile
      */

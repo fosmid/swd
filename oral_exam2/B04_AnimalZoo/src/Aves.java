@@ -2,7 +2,7 @@
  * Aves class that extends Animal. Contains the class specific String objects of wingspan and habitat, which
  * describe the kind of avian it is.
  */
-public class Aves extends Animal{
+abstract class Aves extends Animal{
     /**
      * String containing the expected wingspan of the avian, including units.
      */

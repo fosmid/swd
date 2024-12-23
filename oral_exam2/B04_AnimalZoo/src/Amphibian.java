@@ -3,7 +3,7 @@
  *
  * describe the kind of reptile it is
  * */
-public class Amphibian extends Animal{
+abstract class Amphibian extends Animal{
     /**
      * String containing the order of the Amphibian; for example, Caudata is the order of salamanders
      */

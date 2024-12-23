@@ -2,7 +2,7 @@
  * Mammal class that extends Animal. Contains the class specific String objects of environment and type, which
  * describe the kind of mammal it is.
  */
-public class Mammal extends Animal{
+abstract class Mammal extends Animal{
     /**
      * String containing the expected biome/environment of the Mammal. e.g., "grasslands", "forests"
      */

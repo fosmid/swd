@@ -5,7 +5,7 @@
  *
  * @author fostermiddleton
  */
-public class Animal {
+abstract class Animal {
     /**
      * String containing the noise the animal makes. Should be present tense, eg. "hisses", "roars"
      */
